@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Articles, Tools &amp; Reference | The Mule Force</title>
+    <meta name="description" content="Everything on The Mule Force by topic: MuleSoft and Salesforce guides, an Apex and SOQL toolkit, integration patterns and developer references.">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hub-intro { text-align: center; padding: 3rem 0 1.5rem; }
+        .hub-intro p { max-width: 640px; margin: 0 auto; }
+        .hub-jump { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1.5rem; }
+        .hub-jump a { padding: 0.35rem 1rem; border: 1px solid var(--border-color); border-radius: 999px; background: var(--bg-white); color: var(--text-medium); font-weight: 500; }
+        .hub-jump a:hover { border-color: var(--primary-color); color: var(--primary-color); }
+        .hub-section { padding: 2.5rem 0; scroll-margin-top: 5.5rem; }
+        .hub-section:nth-of-type(even) { background: var(--bg-white); }
+        .hub-section .section-title { margin-bottom: 0.75rem; }
+        .hub-lead { text-align: center; max-width: 640px; margin: 0 auto 2rem; }
+        .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 275px)); justify-content: center; gap: 1rem; }
+        @media (max-width: 600px) { .hub-grid { grid-template-columns: 1fr; } }
+        .hub-item { display: block; background: var(--bg-white); border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 1.1rem 1.25rem; transition: var(--transition); }
+        .hub-section:nth-of-type(even) .hub-item { background: var(--bg-light); }
+        .hub-item:hover { border-color: var(--primary-color); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+        .hub-item .kind { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--primary-color); }
+        .hub-item h3 { font-size: 1.05rem; margin: 0.25rem 0 0.4rem; color: var(--text-dark); }
+        .hub-item p { font-size: 0.9rem; margin: 0; color: var(--text-light); }
+        .hub-empty { text-align: center; color: var(--text-light); margin: 0; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">The Mule Force</a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html#tools">Tools</a></li>
+                <li><a href="categories.html" style="color: var(--primary-color);">Categories</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hub-intro">
+        <div class="container">
+            <h1>Articles, Tools &amp; Reference</h1>
+            <p>Everything on The Mule Force, grouped by topic. A page can appear under more than one topic.</p>
+            <div class="hub-jump" aria-label="Jump to a topic">
+                <a href="#tools">Tools</a>
+                <a href="#mulesoft">MuleSoft</a>
+                <a href="#salesforce">Salesforce</a>
+                <a href="#integration">Integration Patterns</a>
+                <a href="#dataweave">DataWeave</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Each topic below is counted on the home page ("Browse by Category"). Keep the numbers there in step with the items here. -->
+
+    <section id="tools" class="hub-section">
+        <div class="container">
+            <h2 class="section-title">Tools</h2>
+            <p class="hub-lead">Interactive helpers for everyday Salesforce work.</p>
+            <div class="hub-grid">
+                <a class="hub-item" href="soql-builder.html">
+                    <span class="kind">Interactive tool</span>
+                    <h3>SOQL Query Builder</h3>
+                    <p>Compose SOQL queries with best practices built in, as raw SOQL or an Apex List or Map.</p>
+                </a>
+                <a class="hub-item" href="apex-builder.html">
+                    <span class="kind">Code generator</span>
+                    <h3>Apex Class Builder</h3>
+                    <p>Generate service, batch, REST, queueable, LWC controller and schedulable classes from templates, then copy them into your IDE.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="mulesoft" class="hub-section">
+        <div class="container">
+            <h2 class="section-title">MuleSoft</h2>
+            <p class="hub-lead">Guides for connecting MuleSoft and Salesforce.</p>
+            <div class="hub-grid">
+                <a class="hub-item" href="blog/mulesoft-salesforce-oauth.html">
+                    <span class="kind">Article</span>
+                    <h3>OAuth 2.0 Between MuleSoft and Salesforce</h3>
+                    <p>Connected App setup, the JWT Bearer Token flow and the common authentication errors, with code samples.</p>
+                </a>
+                <a class="hub-item" href="mulesoft-handbook.html">
+                    <span class="kind">Handbook</span>
+                    <h3>MuleSoft &harr; Salesforce Handbook</h3>
+                    <p>Edge cases, pitfalls and battle-tested patterns, and what to solve in Mule versus Salesforce.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="salesforce" class="hub-section">
+        <div class="container">
+            <h2 class="section-title">Salesforce</h2>
+            <p class="hub-lead">References, patterns and checklists for Apex, LWC, Flow and deployments.</p>
+            <div class="hub-grid">
+                <a class="hub-item" href="governor-limits.html">
+                    <span class="kind">Reference</span>
+                    <h3>Governor Limits Reference</h3>
+                    <p>Per-transaction execution limits enforced by the Salesforce runtime.</p>
+                </a>
+                <a class="hub-item" href="order-of-execution.html">
+                    <span class="kind">Reference</span>
+                    <h3>Order of Execution</h3>
+                    <p>The complete transaction lifecycle, step by step.</p>
+                </a>
+                <a class="hub-item" href="apex-patterns.html">
+                    <span class="kind">Patterns</span>
+                    <h3>Apex Design Patterns</h3>
+                    <p>Production-grade patterns for bulkification, error handling and scalable architecture.</p>
+                </a>
+                <a class="hub-item" href="trigger-framework.html">
+                    <span class="kind">Architecture</span>
+                    <h3>Trigger Framework</h3>
+                    <p>One trigger per object, with all logic delegated to handler classes.</p>
+                </a>
+                <a class="hub-item" href="lwc-patterns.html">
+                    <span class="kind">Lightning Web Components</span>
+                    <h3>LWC Patterns &amp; Lifecycle</h3>
+                    <p>Lifecycle hooks, wire adapters, reactive properties, events and performance.</p>
+                </a>
+                <a class="hub-item" href="test-patterns.html">
+                    <span class="kind">Testing</span>
+                    <h3>Test Class Patterns</h3>
+                    <p>Meaningful tests, not line-filling, with the 75% coverage rule in mind.</p>
+                </a>
+                <a class="hub-item" href="code-review.html">
+                    <span class="kind">Checklist</span>
+                    <h3>Code Review Checklist</h3>
+                    <p>Run through it before every PR to catch the most common Salesforce-specific issues.</p>
+                </a>
+                <a class="hub-item" href="flow-debugging.html">
+                    <span class="kind">Guide</span>
+                    <h3>Flow Debugging Tips</h3>
+                    <p>A systematic approach to finding and fixing Flow bugs.</p>
+                </a>
+                <a class="hub-item" href="metadata-api.html">
+                    <span class="kind">Reference</span>
+                    <h3>Metadata API Reference</h3>
+                    <p>Retrieve, deploy, create, update or delete customizations, the foundation of every CI/CD pipeline.</p>
+                </a>
+                <a class="hub-item" href="soql-builder.html">
+                    <span class="kind">Interactive tool</span>
+                    <h3>SOQL Query Builder</h3>
+                    <p>Compose SOQL queries with best practices built in.</p>
+                </a>
+                <a class="hub-item" href="apex-builder.html">
+                    <span class="kind">Code generator</span>
+                    <h3>Apex Class Builder</h3>
+                    <p>Generate Apex classes from templates and copy them into your IDE.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="integration" class="hub-section">
+        <div class="container">
+            <h2 class="section-title">Integration Patterns</h2>
+            <p class="hub-lead">Choosing the right approach, and the patterns behind it.</p>
+            <div class="hub-grid">
+                <a class="hub-item" href="integration-patterns.html">
+                    <span class="kind">Patterns</span>
+                    <h3>Integration Patterns</h3>
+                    <p>Patterns for connecting Salesforce with MuleSoft, REST/SOAP APIs, ETL tools and event-driven third-party systems.</p>
+                </a>
+                <a class="hub-item" href="decision-matrix.html">
+                    <span class="kind">Decision guide</span>
+                    <h3>Flow vs. Apex vs. MuleSoft</h3>
+                    <p>Choose the right automation tool by complexity, maintainability and scalability.</p>
+                </a>
+                <a class="hub-item" href="mulesoft-handbook.html">
+                    <span class="kind">Handbook</span>
+                    <h3>MuleSoft &harr; Salesforce Handbook</h3>
+                    <p>Edge cases, pitfalls and battle-tested patterns, and what to solve in Mule versus Salesforce.</p>
+                </a>
+                <a class="hub-item" href="blog/mulesoft-salesforce-oauth.html">
+                    <span class="kind">Article</span>
+                    <h3>OAuth 2.0 Between MuleSoft and Salesforce</h3>
+                    <p>Connected App setup, the JWT Bearer Token flow and the common authentication errors, with code samples.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="dataweave" class="hub-section">
+        <div class="container">
+            <h2 class="section-title">DataWeave</h2>
+            <p class="hub-empty">Coming soon.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>The Mule Force</h4>
+                    <p>MuleSoft and Salesforce integration expertise.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="categories.html#tools">Tools</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 The Mule Force. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

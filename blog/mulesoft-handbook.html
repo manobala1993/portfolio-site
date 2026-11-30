@@ -1317,7 +1317,7 @@
           <div class="solution-tab" onclick="toggleSolution(this, 'loop-sf')">Solve in Salesforce</div>
         </div>
         <div class="solution-content active" data-solution="loop-mule">
-          <h4>MuleSoft Solution: Idempotency Header + Correlation ID</div>
+          <h4>MuleSoft Solution: Idempotency Header + Correlation ID</h4>
           <p>Add a custom header to every Mule → SF upsert request. Salesforce trigger checks this header and skips Platform Event publish if present.</p>
           <ul>
             <li>Mule sets HTTP header: <code>X-Integration-Source: MuleSoft</code></li>
@@ -1658,8 +1658,6 @@
   </main>
 </div>
 
-<script>
-
-</script>
+<script src="../toolkit.js"></script>
 </body>
 </html>

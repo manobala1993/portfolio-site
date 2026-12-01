@@ -1,0 +1,42 @@
+# Nightly status check for the Free API Explorer (api-explorer.html).
+#
+# Calls every API listed in data/apis.json, then publishes the observations as status.json on the
+# "api-status" branch, where the explorer page reads them. APIs being down is recorded, not a
+# failure. The job fails only if the catalog is invalid, nothing at all could be reached, or the
+# push is refused.
+#
+# GitHub switches scheduled workflows off after 60 days with no activity in the repository. Any
+# push to the repo resets that clock. If the page's status goes stale, open the Actions tab and
+# re-enable this workflow. "Run workflow" starts a check by hand at any time.
+
+name: API status check
+
+on:
+  schedule:
+    - cron: "17 9 * * *" # every day at 09:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write # needed to push the api-status branch
+
+concurrency:
+  group: api-status
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Check every API and publish status.json
+        run: bash scripts/run-check.sh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

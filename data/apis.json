@@ -1,0 +1,618 @@
+{
+  "about": "Curated catalog for the API Explorer page. Entries with inList:true were chosen from public-api-lists (MIT licence, see data/LICENSE-public-api-lists.txt); name, description, docs and the 'listed' labels are copied from that list as of commit 6491e2f (2026-09-14). Entries with inList:false were added by hand. Placeholders in request URLs: {year} is replaced with the current year.",
+  "apis": [
+    {
+      "id": "nager-date",
+      "name": "Nager.Date",
+      "category": "Calendar",
+      "description": "Public holidays for more than 200 countries",
+      "docs": "https://nagerholidays.com",
+      "inList": true,
+      "listed": {
+        "auth": "No",
+        "https": true,
+        "cors": "Yes"
+      },
+      "request": {
+        "method": "GET",
+        "label": "US public holidays this year",
+        "url": "https://date.nager.at/api/v3/PublicHolidays/{year}/US"
+      },
+      "expect": {
+        "array": true,
+        "itemKeys": [
+          "date",
+          "name",
+          "countryCode"
+        ]
+      },
+      "tags": [
+        "holidays",
+        "calendar",
+        "business days"
+      ]
+    },
+    {
+      "id": "frankfurter",
+      "name": "Frankfurter",
+      "category": "Currency Exchange",
+      "description": "Exchange rates, currency conversion and time series",
+      "docs": "https://www.frankfurter.app/docs",
+      "inList": true,
+      "listed": {
+        "auth": "No",
+        "https": true,
+        "cors": "Yes"
+      },
+      "request": {
+        "method": "GET",
+        "label": "Latest USD to EUR and GBP",
+        "url": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR,GBP"
+      },
+      "expect": {
+        "keys": [
+          "amount",
+          "base",
+          "date",
+          "rates"
+        ]
+      },
+      "tags": [
+        "currency",
+        "fx",
+        "exchange rates"
+      ],
+      "note": "Reference rates published by the European Central Bank on working days."
+    },
+    {
+      "id": "rest-countries",
+      "name": "REST Countries",
+      "category": "Geocoding",
+      "description": "Get information about countries via a RESTful API",
+      "docs": "https://restcountries.com",
+      "inList": true,
+      "listed": {
+        "auth": "No",
+        "https": true,
+        "cors": "Yes"
+      },
+      "request": {
+        "method": "GET",
+        "label": "One country, selected fields",
+        "url": "https://restcountries.com/v3.1/alpha/US?fields=name,capital,currencies,population"
+      },
+      "expect": {
+        "array": true,
+        "itemKeys": [
+          "name",
+          "capital",
+          "currencies",
+          "population"
+        ]
+      },
+      "tags": [
+        "countries",
+        "reference data",
+        "iso codes"
+      ]
+    },
+    {
+      "id": "zippopotam",
+      "name": "Zippopotam",
+      "category": "Geocoding",
+      "description": "Get information about place such as country, city, state, etc",
+      "docs": "http://www.zippopotam.us",
+      "inList": true,
+      "listed": {
+        "auth": "No",
+        "https": false,
+        "cors": "Unknown"
+      },
+      "request": {
+        "method": "GET",
+        "label": "Places for a US ZIP code",
+        "url": "https://api.zippopotam.us/us/90210"
+      },
+      "expect": {
+        "keys": [
+          "post code",
+          "country",
+          "places"
+        ]
+      },
+      "tags": [
+        "zip",
+        "postal code",
+        "address"
+      ]
+    },
+    {
+      "id": "open-meteo",
+      "name": "Open-Meteo",
+      "category": "Weather",
+      "description": "Global weather forecast API for non-commercial use",
+      "docs": "https://open-meteo.com/",
+      "inList": true,
+      "listed": {
+        "auth": "No",
+        "https": true,
+        "cors": "Yes"
+      },
+      "request": {
+        "method": "GET",
+        "label": "Current weather at a point",
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m,wind_speed_10m"
+      },
+      "expect": {
+        "keys": [
+          "latitude",
+          "longitude",
+          "current"
+        ]
+      },
+      "tags": [
+        "weather",
+        "forecast"
+      ],
+      "note": "Free for non-commercial use. Commercial use needs a paid plan."
+    },
+    {
+      "id": "nws",
+      "name": "National Weather Service API",
+      "category": "Weather",
+      "description": "Weather forecasts and alerts from the US National Weather Service",
+      "docs": "https://www.weather.gov/documentation/services-web-api",
+      "inList": true,
+      "listed": {
+        "auth": "No",
+        "https": true,
+        "cors": "Unknown"
+      },
+      "request": {
+        "method": "GET",
+        "label": "Forecast office and grid for a US point",
+        "url": "https://api.weather.gov/points/39.7456,-97.0892",
+        "headers": {
+          "Accept": "application/geo+json",
+          "User-Agent": "your-app (you@example.com)"
+        }
+      },
+      "expect": {
+        "keys": [
+          "properties"
+        ]
+      },
+      "tags": [
+        "weather",
+        "forecast",
+        "us"
+      ],
+      "note": "Send a descriptive User-Agent with a contact address."
+    },
+    {
+      "id": "census",
+      "name": "Census.gov",
+      "category": "Government",
+      "description": "The US Census Bureau provides various APIs and data sets on demographics and businesses",
+      "docs": "https://www.census.gov/data/developers/data-sets.html",
+      "inList": true,
+      "listed": {
+        "auth": "No",
+        "https": true,
+        "cors": "Unknown"
+      },
+      "request": {
+        "method": "GET",
+        "label": "Total population of every state (ACS 5-year, 2022)",
+        "url": "https://api.census.gov/data/2022/acs/acs5?get=NAME,B01003_001E&for=state:*"
+      },
+      "expect": {
+        "array": true
+      },
+      "tags": [
+        "demographics",
+        "population",
+        "us",
+        "real estate"
+      ],
+      "note": "Works without a key for a limited number of requests per day. A free key lifts the limit."
+    },
+    {
+      "id": "federal-register",
+      "name": "Federal Register",
+      "category": "Government",
+      "description": "The Daily Journal of the United States Government",
+      "docs": "https://www.federalregister.gov/reader-aids/developer-resources",
+      "inList": true,
+      "listed": {
+        "auth": "No",
+        "https": true,
+        "cors": "Unknown"
+      },
+      "request": {
+        "method": "GET",
+        "label": "Newest documents",
+        "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=3&order=newest"
+      },
+      "expect": {
+        "keys": [
+          "results"
+        ]
+      },
+      "tags": [
+        "government",
+        "regulations",
+        "us"
+      ]
+    },
+    {
+      "id": "usaspending",
+      "name": "USAspending.gov",
+      "category": "Government",
+      "description": "US federal spending data",
+      "docs": "https://api.usaspending.gov/",
+      "inList": true,
+      "listed": {
+        "auth": "No",
+        "https": true,
+        "cors": "Unknown"
+      },
+      "request": {
+        "method": "GET",
+        "label": "Top-tier agencies",
+        "url": "https://api.usaspending.gov/api/v2/references/toptier_agencies/"
+      },
+      "expect": {
+        "keys": [
+          "results"
+        ]
+      },
+      "tags": [
+        "government",
+        "spending",
+        "us"
+      ]
+    },
+    {
+      "id": "usgs-earthquakes",
+      "name": "USGS",
+      "category": "Disasters",
+      "description": "Earthquake Data",
+      "docs": "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "inList": true,
+      "listed": {
+        "auth": "apiKey",
+        "https": true,
+        "cors": "Unknown"
+      },
+      "request": {
+        "method": "GET",
+        "label": "Latest earthquakes as GeoJSON",
+        "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&limit=3&orderby=time"
+      },
+      "expect": {
+        "keys": [
+          "type",
+          "features"
+        ]
+      },
+      "tags": [
+        "geojson",
+        "earthquakes",
+        "geo"
+      ]
+    },
+    {
+      "id": "wikipedia",
+      "name": "Wikipedia",
+      "category": "Open Data",
+      "description": "Mediawiki Encyclopedia",
+      "docs": "https://www.mediawiki.org/wiki/API:Main_page",
+      "inList": true,
+      "listed": {
+        "auth": "No",
+        "https": true,
+        "cors": "Unknown"
+      },
+      "request": {
+        "method": "GET",
+        "label": "Page summary",
+        "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Salesforce",
+        "headers": {
+          "User-Agent": "your-app (you@example.com)"
+        }
+      },
+      "expect": {
+        "keys": [
+          "title",
+          "extract"
+        ]
+      },
+      "tags": [
+        "encyclopedia",
+        "text"
+      ],
+      "note": "Wikimedia asks API clients to send a descriptive User-Agent."
+    },
+    {
+      "id": "apis-guru",
+      "name": "APIs.guru",
+      "category": "Development",
+      "description": "Wikipedia for Web APIs, OpenAPI/Swagger specs for public APIs",
+      "docs": "https://apis.guru/api-doc/",
+      "inList": true,
+      "listed": {
+        "auth": "No",
+        "https": true,
+        "cors": "Unknown"
+      },
+      "request": {
+        "method": "GET",
+        "label": "Providers in the OpenAPI directory",
+        "url": "https://api.apis.guru/v2/providers.json"
+      },
+      "expect": {
+        "keys": [
+          "data"
+        ]
+      },
+      "tags": [
+        "openapi",
+        "swagger",
+        "specs"
+      ],
+      "note": "list.json holds the full directory of OpenAPI definitions. Import one into Anypoint Code Builder or API Designer."
+    },
+    {
+      "id": "ipify",
+      "name": "IPify",
+      "category": "Development",
+      "description": "A simple IP Address API",
+      "docs": "https://www.ipify.org/",
+      "inList": true,
+      "listed": {
+        "auth": "No",
+        "https": true,
+        "cors": "Unknown"
+      },
+      "request": {
+        "method": "GET",
+        "label": "Your public IP as JSON",
+        "url": "https://api.ipify.org?format=json"
+      },
+      "expect": {
+        "keys": [
+          "ip"
+        ]
+      },
+      "tags": [
+        "ip address",
+        "network"
+      ],
+      "note": "Returns the IP of whoever calls it. Run it from a server or CI job to see that job's outbound address."
+    },
+    {
+      "id": "jsonplaceholder",
+      "name": "JSONPlaceholder",
+      "category": "Test Data",
+      "description": "Fake data for testing and prototyping",
+      "docs": "http://jsonplaceholder.typicode.com/",
+      "inList": true,
+      "listed": {
+        "auth": "No",
+        "https": false,
+        "cors": "Unknown"
+      },
+      "request": {
+        "method": "GET",
+        "label": "One fake blog post",
+        "url": "https://jsonplaceholder.typicode.com/posts/1"
+      },
+      "expect": {
+        "keys": [
+          "userId",
+          "id",
+          "title",
+          "body"
+        ]
+      },
+      "tags": [
+        "mock",
+        "crud",
+        "test data"
+      ]
+    },
+    {
+      "id": "randomuser",
+      "name": "RandomUser",
+      "category": "Test Data",
+      "description": "Generates random user data",
+      "docs": "https://randomuser.me",
+      "inList": true,
+      "listed": {
+        "auth": "No",
+        "https": true,
+        "cors": "Unknown"
+      },
+      "request": {
+        "method": "GET",
+        "label": "Three random US users",
+        "url": "https://randomuser.me/api/?results=3&nat=us"
+      },
+      "expect": {
+        "keys": [
+          "results",
+          "info"
+        ]
+      },
+      "tags": [
+        "test data",
+        "people",
+        "mock"
+      ]
+    },
+    {
+      "id": "pokeapi",
+      "name": "Pokéapi",
+      "category": "Games & Comics",
+      "description": "Pokémon Information",
+      "docs": "https://pokeapi.co",
+      "inList": true,
+      "listed": {
+        "auth": "No",
+        "https": true,
+        "cors": "Unknown"
+      },
+      "request": {
+        "method": "GET",
+        "label": "One Pokémon (nested JSON)",
+        "url": "https://pokeapi.co/api/v2/pokemon/ditto"
+      },
+      "expect": {
+        "keys": [
+          "id",
+          "name",
+          "abilities"
+        ]
+      },
+      "tags": [
+        "nested json",
+        "practice data"
+      ],
+      "note": "Deeply nested arrays and objects make it a good fixture for practising JSON transformations."
+    },
+    {
+      "id": "httpbin",
+      "name": "httpbin",
+      "category": "Test Data",
+      "description": "Echoes back the request you send, so you can see exactly what your client put on the wire.",
+      "docs": "https://httpbin.org/",
+      "inList": false,
+      "listed": null,
+      "request": {
+        "method": "GET",
+        "label": "Echo a GET with one query parameter",
+        "url": "https://httpbin.org/get?hello=world"
+      },
+      "expect": {
+        "keys": [
+          "args",
+          "headers",
+          "origin",
+          "url"
+        ]
+      },
+      "tags": [
+        "echo",
+        "debug",
+        "http client"
+      ]
+    },
+    {
+      "id": "postman-echo",
+      "name": "Postman Echo",
+      "category": "Test Data",
+      "description": "Request echo service from Postman: returns the headers, query and body your client sent.",
+      "docs": "https://www.postman.com/postman/published-postman-templates/documentation/ae2ja6x/postman-echo",
+      "inList": false,
+      "listed": null,
+      "request": {
+        "method": "GET",
+        "label": "Echo a GET with one query parameter",
+        "url": "https://postman-echo.com/get?hello=world"
+      },
+      "expect": {
+        "keys": [
+          "args",
+          "headers",
+          "url"
+        ]
+      },
+      "tags": [
+        "echo",
+        "debug",
+        "http client"
+      ]
+    },
+    {
+      "id": "dummyjson",
+      "name": "DummyJSON",
+      "category": "Test Data",
+      "description": "Fake but realistic JSON for products, users, carts and more, with pagination and search.",
+      "docs": "https://dummyjson.com/docs",
+      "inList": false,
+      "listed": null,
+      "request": {
+        "method": "GET",
+        "label": "One product",
+        "url": "https://dummyjson.com/products/1"
+      },
+      "expect": {
+        "keys": [
+          "id",
+          "title",
+          "price"
+        ]
+      },
+      "tags": [
+        "mock",
+        "crud",
+        "test data",
+        "pagination"
+      ]
+    },
+    {
+      "id": "salesforce-trust",
+      "name": "Salesforce Trust status",
+      "category": "Salesforce",
+      "description": "Status of a Salesforce instance: health, release version, open incidents and maintenance.",
+      "docs": "https://status.salesforce.com/",
+      "inList": false,
+      "listed": null,
+      "request": {
+        "method": "GET",
+        "label": "Status of instance NA1 (edit the key for yours)",
+        "url": "https://api.status.salesforce.com/v1/instances/NA1/status"
+      },
+      "expect": {
+        "keys": [
+          "key",
+          "status"
+        ]
+      },
+      "tags": [
+        "salesforce",
+        "status",
+        "monitoring"
+      ]
+    },
+    {
+      "id": "salesforce-oidc",
+      "name": "Salesforce OpenID discovery",
+      "category": "Salesforce",
+      "description": "OpenID Connect discovery document for login.salesforce.com: issuer, token and JWKS endpoints.",
+      "docs": "https://help.salesforce.com/s/articleView?id=sf.remoteaccess_using_openid.htm",
+      "inList": false,
+      "listed": null,
+      "request": {
+        "method": "GET",
+        "label": "Discovery document",
+        "url": "https://login.salesforce.com/.well-known/openid-configuration"
+      },
+      "expect": {
+        "keys": [
+          "issuer",
+          "token_endpoint",
+          "jwks_uri"
+        ]
+      },
+      "tags": [
+        "salesforce",
+        "oauth",
+        "openid",
+        "jwt"
+      ],
+      "note": "Handy when configuring OAuth or JWT bearer flows in Mule or Apex."
+    }
+  ]
+}

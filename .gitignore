@@ -1,5 +1,8 @@
-# Written by "NO_PUBLISH=1 bash scripts/run-check.sh". The live copy is on the api-status branch, not on main.
-/status.json
-/status.json.tmp
-
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+# copied from /data by the prebuild script so the checker and the site share one catalog
+public/data/
 .DS_Store

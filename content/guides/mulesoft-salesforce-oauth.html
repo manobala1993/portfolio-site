@@ -1,0 +1,251 @@
+<h2 id="problem">🎯 The Problem</h2>
+                <p>When integrating MuleSoft with Salesforce, you need secure, automated authentication without storing usernames and passwords. Traditional username-password authentication poses several challenges:</p>
+                <ul>
+                    <li>Security risks of storing credentials</li>
+                    <li>Password expiration issues</li>
+                    <li>Two-factor authentication complications</li>
+                    <li>Difficulty managing authentication in production environments</li>
+                </ul>
+
+                <div class="warning-box">
+                    <strong>⚠️ Common Mistake:</strong> Many developers initially try using username-password authentication, which leads to maintenance nightmares when passwords expire or 2FA is enforced.
+                </div>
+
+                <h2 id="solution">💡 Solution Overview</h2>
+                <p>OAuth 2.0 JWT Bearer Token Flow provides a secure, automated authentication method that:</p>
+                <ul>
+                    <li>Uses certificate-based authentication</li>
+                    <li>Doesn't require user interaction</li>
+                    <li>Works with Salesforce security policies</li>
+                    <li>Provides refresh token capabilities</li>
+                </ul>
+
+                <div class="info-box">
+                    <strong>💡 Key Concept:</strong> JWT (JSON Web Token) Bearer Flow uses a signed token instead of passwords, making it ideal for server-to-server integrations.
+                </div>
+
+                <h2 id="prerequisites">📋 Prerequisites</h2>
+                <p>Before starting, ensure you have:</p>
+                <ul>
+                    <li>Salesforce Developer/Production org with API access</li>
+                    <li>System Administrator profile or equivalent permissions</li>
+                    <li>MuleSoft Anypoint Platform account</li>
+                    <li>Basic understanding of SSL certificates</li>
+                    <li>OpenSSL installed (for certificate generation)</li>
+                </ul>
+
+                <h2 id="setup">🔧 Salesforce Connected App Setup</h2>
+                
+                <h3>Step 1: Generate Self-Signed Certificate</h3>
+                <p>First, generate a private key and certificate using OpenSSL:</p>
+                
+                <pre><code># Generate private key
+openssl genrsa -out server.key 2048
+
+# Generate certificate signing request
+openssl req -new -key server.key -out server.csr
+
+# Generate self-signed certificate (valid for 365 days)
+openssl x509 -req -sha256 -days 365 -in server.csr \
+  -signkey server.key -out server.crt</code></pre>
+
+                <div class="success-box">
+                    <strong>✅ Pro Tip:</strong> Store these files securely! You'll need server.key for MuleSoft and server.crt for Salesforce.
+                </div>
+
+                <h3>Step 2: Create Connected App in Salesforce</h3>
+                <ol>
+                    <li>Navigate to <strong>Setup → App Manager → New Connected App</strong></li>
+                    <li>Fill in basic information:
+                        <ul>
+                            <li>Connected App Name: "MuleSoft Integration"</li>
+                            <li>API Name: Auto-generated</li>
+                            <li>Contact Email: your email</li>
+                        </ul>
+                    </li>
+                    <li>Enable OAuth Settings:
+                        <ul>
+                            <li>Check "Enable OAuth Settings"</li>
+                            <li>Callback URL: <code>https://login.salesforce.com</code></li>
+                            <li>Check "Use digital signatures"</li>
+                            <li>Upload your <code>server.crt</code> file</li>
+                        </ul>
+                    </li>
+                    <li>Selected OAuth Scopes:
+                        <ul>
+                            <li>Full access (full)</li>
+                            <li>Perform requests on your behalf at any time (refresh_token, offline_access)</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <h3>Step 3: Configure Connected App Policies</h3>
+                <p>After creating the Connected App:</p>
+                <ol>
+                    <li>Click <strong>Manage</strong> on your Connected App</li>
+                    <li>Click <strong>Edit Policies</strong></li>
+                    <li>Set "Permitted Users" to <strong>Admin approved users are pre-authorized</strong></li>
+                    <li>Set IP Relaxation to <strong>Relax IP restrictions</strong></li>
+                    <li>Save changes</li>
+                </ol>
+
+                <h3>Step 4: Pre-authorize Users</h3>
+                <ol>
+                    <li>From the Connected App, click <strong>Manage Profiles</strong></li>
+                    <li>Select profiles that will use this integration (e.g., System Administrator)</li>
+                    <li>Save</li>
+                </ol>
+
+                <div class="info-box">
+                    <strong>📝 Note:</strong> Save the Consumer Key (Client ID) from the Connected App - you'll need it for MuleSoft configuration.
+                </div>
+
+                <h2 id="mulesoft">⚙️ MuleSoft Configuration</h2>
+                
+                <h3>Step 1: Add Salesforce Connector</h3>
+                <p>In your Mule project, add the Salesforce connector dependency:</p>
+                
+                <pre><code>&lt;dependency&gt;
+    &lt;groupId&gt;com.mulesoft.connectors&lt;/groupId&gt;
+    &lt;artifactId&gt;mule-salesforce-connector&lt;/artifactId&gt;
+    &lt;version&gt;10.18.0&lt;/version&gt;
+    &lt;classifier&gt;mule-plugin&lt;/classifier&gt;
+&lt;/dependency&gt;</code></pre>
+
+                <h3>Step 2: Configure Global Salesforce Configuration</h3>
+                <p>Create a global configuration with JWT Bearer authentication:</p>
+                
+                <pre><code>&lt;salesforce:sfdc-config name="Salesforce_Config"&gt;
+    &lt;salesforce:jwt-bearer-connection 
+        consumerKey="${sfdc.consumerKey}"
+        keyStore="${sfdc.keystore.path}"
+        storePassword="${sfdc.keystore.password}"
+        principal="${sfdc.username}"
+        tokenEndpoint="${sfdc.token.endpoint}" /&gt;
+&lt;/salesforce:sfdc-config&gt;</code></pre>
+
+                <h3>Step 3: Configure Properties File</h3>
+                <p>Add these properties to your <code>config.yaml</code> or properties file:</p>
+                
+                <pre><code>sfdc:
+  consumerKey: "YOUR_CONSUMER_KEY_FROM_CONNECTED_APP"
+  keystore:
+    path: "certificates/server.key"
+    password: ""
+  username: "your.salesforce.username@company.com"
+  token:
+    endpoint: "https://login.salesforce.com/services/oauth2/token"</code></pre>
+
+                <div class="warning-box">
+                    <strong>⚠️ Security Warning:</strong> Never commit certificates or keys to version control. Use CloudHub properties or secure vaults for production.
+                </div>
+
+                <h3>Step 4: Test the Connection</h3>
+                <p>Create a simple flow to test authentication:</p>
+                
+                <pre><code>&lt;flow name="test-salesforce-auth"&gt;
+    &lt;http:listener config-ref="HTTP_Listener" path="/test"/&gt;
+    
+    &lt;salesforce:query config-ref="Salesforce_Config"&gt;
+        &lt;salesforce:salesforce-query&gt;
+            SELECT Id, Name FROM Account LIMIT 1
+        &lt;/salesforce:salesforce-query&gt;
+    &lt;/salesforce:query&gt;
+    
+    &lt;ee:transform&gt;
+        &lt;ee:message&gt;
+            &lt;ee:set-payload&gt;&lt;![CDATA[
+                %dw 2.0
+                output application/json
+                ---
+                {
+                    message: "Connected successfully!",
+                    accountCount: sizeOf(payload)
+                }
+            ]]&gt;&lt;/ee:set-payload&gt;
+        &lt;/ee:message&gt;
+    &lt;/ee:transform&gt;
+&lt;/flow&gt;</code></pre>
+
+                <h2 id="testing">🧪 Testing the Integration</h2>
+                <ol>
+                    <li>Deploy your MuleSoft application</li>
+                    <li>Call the test endpoint: <code>http://localhost:8081/test</code></li>
+                    <li>Verify you receive a successful response with account data</li>
+                </ol>
+
+                <h2 id="troubleshooting">🔍 Common Issues & Solutions</h2>
+
+                <h3>Error: "invalid_grant: authentication failure"</h3>
+                <p><strong>Cause:</strong> User not pre-authorized or incorrect certificate.</p>
+                <p><strong>Solution:</strong></p>
+                <ul>
+                    <li>Verify the user is added to the Connected App profile/permission set</li>
+                    <li>Ensure the certificate in Salesforce matches your private key</li>
+                    <li>Check that the username matches exactly (including sandbox suffix)</li>
+                </ul>
+
+                <h3>Error: "invalid_client_id"</h3>
+                <p><strong>Cause:</strong> Incorrect Consumer Key.</p>
+                <p><strong>Solution:</strong> Copy the Consumer Key from Connected App details (not the Consumer Secret).</p>
+
+                <h3>Error: "Failed to convert PEM to DER"</h3>
+                <p><strong>Cause:</strong> Certificate format issue.</p>
+                <p><strong>Solution:</strong> Use the private key (.key file) not the certificate (.crt file) in MuleSoft.</p>
+
+                <h3>Error: "token endpoint returned 400"</h3>
+                <p><strong>Cause:</strong> Wrong token endpoint URL.</p>
+                <p><strong>Solution:</strong></p>
+                <ul>
+                    <li>Production: <code>https://login.salesforce.com/services/oauth2/token</code></li>
+                    <li>Sandbox: <code>https://test.salesforce.com/services/oauth2/token</code></li>
+                </ul>
+
+                <h2 id="best-practices">✨ Best Practices</h2>
+
+                <h3>1. Certificate Management</h3>
+                <ul>
+                    <li>Set certificate expiration reminders (before 365 days)</li>
+                    <li>Store certificates in secure vaults (CloudHub Secrets Manager)</li>
+                    <li>Never commit certificates to Git repositories</li>
+                    <li>Use different certificates for each environment</li>
+                </ul>
+
+                <h3>2. Error Handling</h3>
+                <pre><code>&lt;error-handler&gt;
+    &lt;on-error-propagate type="SALESFORCE:CONNECTIVITY"&gt;
+        &lt;logger level="ERROR" 
+                message="Salesforce authentication failed: #[error.description]"/&gt;
+        &lt;!-- Add retry logic or notification here --&gt;
+    &lt;/on-error-propagate&gt;
+&lt;/error-handler&gt;</code></pre>
+
+                <h3>3. Multiple Environments</h3>
+                <p>Use property files per environment:</p>
+                <pre><code>config-dev.yaml
+config-test.yaml  
+config-prod.yaml</code></pre>
+
+                <h3>4. Monitoring</h3>
+                <ul>
+                    <li>Monitor API call limits in Salesforce</li>
+                    <li>Set up CloudHub alerts for authentication failures</li>
+                    <li>Log all authentication attempts</li>
+                </ul>
+
+                <h3>5. Performance</h3>
+                <ul>
+                    <li>Use connection pooling for high-volume integrations</li>
+                    <li>Implement caching for frequently accessed data</li>
+                    <li>Batch operations when possible to reduce API calls</li>
+                </ul>
+
+                <div class="success-box">
+                    <strong>🎉 Congratulations!</strong> You now have a secure, production-ready OAuth 2.0 authentication setup between MuleSoft and Salesforce.
+                </div>
+
+                <h2>📚 Additional Resources</h2>
+                <ul>
+                    <li><a href="https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_jwt_flow.htm">Salesforce: OAuth 2.0 JWT Bearer Flow</a></li>
+                    <li><a href="https://docs.mulesoft.com/salesforce-connector/latest/">MuleSoft: Salesforce Connector Documentation</a></li>
+                </ul>

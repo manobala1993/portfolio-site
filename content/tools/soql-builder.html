@@ -1,0 +1,91 @@
+<section class="lg-panel" id="soql">
+
+      
+
+      <div class="soql-builder">
+        <div class="soql-row">
+          <div class="field-group">
+            <label class="field-label">Object</label>
+            <select class="field-select" id="soql-obj">
+              <option value="Account">Account</option>
+              <option value="Contact">Contact</option>
+              <option value="Opportunity">Opportunity</option>
+              <option value="Case">Case</option>
+              <option value="Lead">Lead</option>
+              <option value="Task">Task</option>
+              <option value="Custom_Object__c">Custom Object</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Fields (comma separated)</label>
+            <input class="field-input" id="soql-fields" value="Id, Name, CreatedDate" placeholder="Id, Name, ...">
+          </div>
+        </div>
+        <div class="soql-row">
+          <div class="field-group">
+            <label class="field-label">WHERE Condition</label>
+            <input class="field-input" id="soql-where" placeholder="IsActive = true AND ...">
+          </div>
+          <div class="field-group">
+            <label class="field-label">ORDER BY</label>
+            <input class="field-input" id="soql-order" placeholder="CreatedDate DESC">
+          </div>
+        </div>
+        <div class="soql-row">
+          <div class="field-group">
+            <label class="field-label">LIMIT</label>
+            <input class="field-input" id="soql-limit" type="number" value="200" min="1" max="50000">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Mode</label>
+            <select class="field-select" id="soql-mode">
+              <option value="list">List (Apex)</option>
+              <option value="map">Map by Id (Apex)</option>
+              <option value="raw">Raw SOQL only</option>
+            </select>
+          </div>
+        </div>
+        <button class="gen-btn" onclick="buildSOQL()">Generate Query →</button>
+      </div>
+
+      <div class="code-card">
+        <div class="code-header">
+          <span class="code-label">Generated Query</span>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="code-tag tag-soql">SOQL</span>
+            <button class="copy-btn" id="copy-soql-btn" onclick="copySOQL()">COPY</button>
+          </div>
+        </div>
+        <div class="soql-output" id="soql-output">
+          Click "Generate Query →" to build your SOQL
+        </div>
+      </div>
+
+      <div class="code-card">
+        <div class="code-header">
+          <span class="code-label">SOQL Best Practices</span>
+          <span class="code-tag tag-info">Reference</span>
+        </div>
+        <pre><span class="cmt">// 1. Always use bind variables (:var) — prevents SOQL injection</span>
+String searchTerm = <span class="str">'Acme%'</span>;
+List&lt;<span class="cls">Account</span>&gt; accs = [
+    <span class="kw">SELECT</span> Id, Name <span class="kw">FROM</span> Account <span class="kw">WHERE</span> Name <span class="kw">LIKE</span> :searchTerm
+];
+
+<span class="cmt">// 2. Use selective filters — index on Id, Name, ExternalId, Email</span>
+<span class="cmt">// 3. Never use SELECT * — list only needed fields</span>
+<span class="cmt">// 4. For large data: use LIMIT + OFFSET pagination or QueryMore</span>
+<span class="cmt">// 5. Avoid non-selective filters (IsDeleted, CreatedBy)</span>
+<span class="cmt">// 6. Use relationship queries to reduce query count:</span>
+
+List&lt;<span class="cls">Account</span>&gt; withContacts = [
+    <span class="kw">SELECT</span> Id, Name,
+        (<span class="kw">SELECT</span> Id, FirstName, LastName <span class="kw">FROM</span> Contacts
+         <span class="kw">ORDER BY</span> LastName <span class="kw">LIMIT</span> <span class="num">5</span>)
+    <span class="kw">FROM</span> Account
+    <span class="kw">WHERE</span> Type = <span class="str">'Customer'</span>
+    <span class="kw">LIMIT</span> <span class="num">200</span>
+];</pre>
+      </div>
+    
+    </section>

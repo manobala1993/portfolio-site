@@ -1,0 +1,114 @@
+<section class="lg-panel" id="governor">
+
+      
+
+      <div class="status-strip">
+        <div class="status-item"><div class="status-dot"></div>Sync Transaction</div>
+        <div class="status-item" style="color:var(--sf-lightning)">⚡ Async limits are generally 2× higher</div>
+      </div>
+
+      <div class="limits-grid">
+        <!-- DML -->
+        <div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding:4px 0 2px;">DML Operations</div>
+        <div class="limit-row">
+          <div>
+            <div class="limit-name">DML Statements</div>
+            <div class="limit-desc">insert, update, delete, upsert, merge, undelete per transaction</div>
+          </div>
+          <div class="limit-val" style="color:var(--sf-blue)">150</div>
+          <div class="limit-bar-wrap"><div class="limit-bar" style="width:30%;background:var(--sf-blue)"></div></div>
+        </div>
+        <div class="limit-row">
+          <div>
+            <div class="limit-name">DML Rows</div>
+            <div class="limit-desc">Total records across all DML operations</div>
+          </div>
+          <div class="limit-val" style="color:var(--sf-blue)">10,000</div>
+          <div class="limit-bar-wrap"><div class="limit-bar" style="width:60%;background:var(--sf-blue)"></div></div>
+        </div>
+
+        <!-- SOQL -->
+        <div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding:12px 0 2px;">SOQL Queries</div>
+        <div class="limit-row">
+          <div>
+            <div class="limit-name">SOQL Queries</div>
+            <div class="limit-desc">SELECT statements issued per transaction (sync)</div>
+          </div>
+          <div class="limit-val" style="color:#06D670">100</div>
+          <div class="limit-bar-wrap"><div class="limit-bar" style="width:25%;background:#06D670"></div></div>
+        </div>
+        <div class="limit-row">
+          <div>
+            <div class="limit-name">SOQL Rows Returned</div>
+            <div class="limit-desc">Total records returned across all queries</div>
+          </div>
+          <div class="limit-val" style="color:#06D670">50,000</div>
+          <div class="limit-bar-wrap"><div class="limit-bar" style="width:70%;background:#06D670"></div></div>
+        </div>
+        <div class="limit-row">
+          <div>
+            <div class="limit-name">SOQL Rows via Database.getQueryLocator</div>
+            <div class="limit-desc">Used in Batch Apex start() method</div>
+          </div>
+          <div class="limit-val" style="color:#06D670">50M</div>
+          <div class="limit-bar-wrap"><div class="limit-bar" style="width:100%;background:#06D670"></div></div>
+        </div>
+
+        <!-- CPU / HEAP -->
+        <div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding:12px 0 2px;">CPU & Memory</div>
+        <div class="limit-row">
+          <div>
+            <div class="limit-name">CPU Time</div>
+            <div class="limit-desc">Synchronous execution (10s async)</div>
+          </div>
+          <div class="limit-val" style="color:var(--sf-lightning)">10s</div>
+          <div class="limit-bar-wrap"><div class="limit-bar" style="width:50%;background:var(--sf-lightning)"></div></div>
+        </div>
+        <div class="limit-row">
+          <div>
+            <div class="limit-name">Heap Size</div>
+            <div class="limit-desc">Sync (12MB async). Avoid storing full sObject lists in memory.</div>
+          </div>
+          <div class="limit-val" style="color:var(--sf-lightning)">6MB</div>
+          <div class="limit-bar-wrap"><div class="limit-bar" style="width:40%;background:var(--sf-lightning)"></div></div>
+        </div>
+
+        <!-- CALLOUTS -->
+        <div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding:12px 0 2px;">Callouts</div>
+        <div class="limit-row">
+          <div>
+            <div class="limit-name">HTTP Callouts</div>
+            <div class="limit-desc">Cannot mix callouts and DML without @future(callout=true)</div>
+          </div>
+          <div class="limit-val" style="color:#B89DDF">100</div>
+          <div class="limit-bar-wrap"><div class="limit-bar" style="width:25%;background:#B89DDF"></div></div>
+        </div>
+        <div class="limit-row">
+          <div>
+            <div class="limit-name">Callout Timeout</div>
+            <div class="limit-desc">Per single HTTP request (configurable up to max)</div>
+          </div>
+          <div class="limit-val" style="color:#B89DDF">120s</div>
+          <div class="limit-bar-wrap"><div class="limit-bar" style="width:35%;background:#B89DDF"></div></div>
+        </div>
+      </div>
+
+      <div class="code-card">
+        <div class="code-header">
+          <span class="code-label">Runtime Limit Checking</span>
+          <span class="code-tag tag-apex">Apex</span>
+        </div>
+        <pre><span class="cmt">// Always check limits before costly operations in loops</span>
+<span class="kw">if</span> (Limits.getDmlStatements() &lt; Limits.getLimitDmlStatements() - <span class="num">10</span>) {
+    <span class="cmt">// Safe to DML — 10 statement buffer</span>
+    <span class="met">insert</span> recordsToInsert;
+}
+
+<span class="cmt">// Log current consumption (useful in debug / monitoring)</span>
+System.<span class="met">debug</span>(<span class="str">'SOQL used: '</span> + Limits.<span class="met">getQueries</span>() +
+    <span class="str">' / '</span> + Limits.<span class="met">getLimitQueries</span>());
+System.<span class="met">debug</span>(<span class="str">'DML rows: '</span> + Limits.<span class="met">getDmlRows</span>() +
+    <span class="str">' / '</span> + Limits.<span class="met">getLimitDmlRows</span>());</pre>
+      </div>
+    
+    </section>

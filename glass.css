@@ -1,0 +1,181 @@
+/* ==========================================================
+   Liquid Glass theme for the SF Dev Toolkit pages.
+   Loaded after each page's inline <style>, so it re-skins the
+   existing dark/light variables without touching page markup.
+   ========================================================== */
+
+:root, body, body.light-theme {
+  --glass-fill: linear-gradient(145deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 100%);
+  --glass-edge: rgba(255,255,255,0.26);
+  --glass-blur: blur(26px) saturate(180%);
+  --glass-hl: inset 0 1.5px 0 rgba(255,255,255,0.42), inset 0 -1px 0 rgba(255,255,255,0.08), inset 1px 0 0 rgba(255,255,255,0.14);
+  --glass-shadow: 0 10px 34px rgba(0,0,0,0.28);
+  --surface: rgba(255,255,255,0.08);
+  --surface2: rgba(255,255,255,0.06);
+  --border: rgba(255,255,255,0.22);
+  --text: #F2F7FF;
+  --muted: #A9BEDA;
+  --sf-blue: #4DB5FF;
+}
+body.light-theme {
+  --glass-fill: linear-gradient(145deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.26) 100%);
+  --glass-edge: rgba(255,255,255,0.75);
+  --glass-hl: inset 0 1.5px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(255,255,255,0.25), inset 1px 0 0 rgba(255,255,255,0.4);
+  --glass-shadow: 0 10px 34px rgba(40,60,140,0.16);
+  --surface: rgba(255,255,255,0.5);
+  --surface2: rgba(255,255,255,0.4);
+  --border: rgba(255,255,255,0.7);
+  --text: #10203A;
+  --muted: #476080;
+  --sf-blue: #0A7FE0;
+}
+
+/* Backdrop: coloured mesh, no more grid lines */
+body, body.light-theme {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif !important;
+  background-attachment: fixed !important;
+  background-color: #0b1530 !important;
+  background-image:
+    radial-gradient(circle at 10% 8%,  rgba(10,132,255,0.60) 0, transparent 38%),
+    radial-gradient(circle at 90% 12%, rgba(191,90,242,0.50) 0, transparent 40%),
+    radial-gradient(circle at 80% 65%, rgba(100,210,255,0.40) 0, transparent 42%),
+    radial-gradient(circle at 15% 80%, rgba(255,159,10,0.28) 0, transparent 40%),
+    radial-gradient(circle at 50% 105%, rgba(255,55,95,0.30) 0, transparent 45%) !important;
+}
+body.light-theme {
+  background-color: #e8f0ff !important;
+  background-image:
+    radial-gradient(circle at 10% 8%,  rgba(10,132,255,0.50) 0, transparent 38%),
+    radial-gradient(circle at 90% 12%, rgba(191,90,242,0.40) 0, transparent 40%),
+    radial-gradient(circle at 80% 65%, rgba(100,210,255,0.50) 0, transparent 42%),
+    radial-gradient(circle at 15% 80%, rgba(255,159,10,0.30) 0, transparent 40%),
+    radial-gradient(circle at 50% 105%, rgba(255,55,95,0.22) 0, transparent 45%) !important;
+}
+
+/* Top bar and sidebar become floating panes */
+.header {
+  margin: 12px 14px 0; border-radius: 999px !important;
+  background: var(--glass-fill) !important;
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge) !important;
+  box-shadow: var(--glass-shadow), var(--glass-hl);
+  padding: 12px 22px !important; top: 12px !important;
+}
+.header-title { font-family: -apple-system, 'SF Pro Display', sans-serif !important; font-weight: 800 !important; letter-spacing: 0.02em !important; font-size: 15px !important; color: var(--text) !important; }
+.header-sub { letter-spacing: 0.06em !important; }
+.logo-ring { border-radius: 50% !important; border: 1px solid var(--glass-edge) !important; background: rgba(255,255,255,0.14); box-shadow: var(--glass-hl); }
+.version-badge, .home-link {
+  background: rgba(255,255,255,0.14) !important; border: 1px solid var(--glass-edge) !important;
+  border-radius: 999px !important; box-shadow: var(--glass-hl); color: var(--text) !important;
+  padding: 6px 14px !important; font-size: 11px !important; letter-spacing: 0.04em !important; text-transform: none !important;
+}
+.home-link { margin-left: auto; text-decoration: none; font-weight: 600; transition: all .25s; }
+.home-link:hover { background: rgba(255,255,255,0.28) !important; transform: translateY(-1px); }
+.home-link + .theme-toggle { margin-left: 0; }
+.theme-toggle { background: rgba(255,255,255,0.14) !important; border: 1px solid var(--glass-edge) !important; box-shadow: var(--glass-hl); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.theme-toggle:hover { transform: none !important; background: rgba(255,255,255,0.3) !important; }
+
+.layout { gap: 14px; padding: 14px; min-height: calc(100vh - 80px) !important; }
+.layout.layout-standalone { grid-template-columns: 1fr !important; justify-items: center; }
+.layout.layout-standalone .content { width: 100%; max-width: 1040px !important; }
+.sidebar {
+  top: 92px !important; height: calc(100vh - 106px) !important;
+  border: 1px solid var(--glass-edge) !important; border-radius: 28px;
+  background: var(--glass-fill) !important;
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow), var(--glass-hl); padding: 18px 10px !important;
+}
+.sidebar-section { letter-spacing: 0.1em !important; }
+.nav-item { border-left: none !important; border-radius: 14px; margin: 1px 4px; transition: all .25s cubic-bezier(.22,.8,.3,1) !important; }
+.nav-item:hover { background: rgba(255,255,255,0.14) !important; }
+.nav-item.active { background: rgba(255,255,255,0.24) !important; color: var(--text) !important; box-shadow: var(--glass-hl), 0 4px 14px rgba(10,132,255,0.28); }
+.nav-item.active .nav-dot { color: var(--sf-blue); box-shadow: 0 0 8px var(--sf-blue); }
+
+/* Main content as one large glass sheet */
+.content {
+  margin: 0; padding: 32px 36px !important;
+  border: 1px solid var(--glass-edge); border-radius: 32px;
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow), var(--glass-hl);
+  position: relative;
+}
+.panel-header { border-bottom-color: var(--glass-edge) !important; }
+.panel-title { font-family: -apple-system, 'SF Pro Display', sans-serif !important; font-weight: 800 !important; letter-spacing: -0.02em !important; color: var(--text) !important; }
+.panel-eyebrow { color: var(--sf-blue) !important; letter-spacing: 0.14em !important; }
+
+/* Every card-like surface */
+.limit-row, .pattern-card, .meta-card, .lifecycle-card, .template-card, .edge-case-card, .code-card, .api-card,
+.decision-option, .compare-table, .soql-builder, .soql-output, .info-box, .warning-box, .int-node, .status-strip,
+.config-section, .best-practice-section, .bp-item, .flow-step, .checkbox-item, .scenario-card, .resp, .obs-grid > * {
+  background: var(--glass-fill) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid var(--glass-edge) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.14), var(--glass-hl);
+}
+.api-card, .pattern-card, .meta-card, .lifecycle-card, .template-card, .decision-option { transition: transform .3s cubic-bezier(.22,.8,.3,1), box-shadow .3s; }
+.pattern-card:hover, .meta-card:hover, .lifecycle-card:hover, .template-card:hover, .decision-option:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(0,0,0,0.2), var(--glass-hl); }
+.code-header, .snip-bar, .api-head { border-radius: inherit; }
+pre, code, .soql-output, .snip-body { font-family: 'SF Mono', ui-monospace, Menlo, Consolas, monospace !important; }
+
+/* Controls */
+.field-input, .field-select, .search-input, .url-input, input[type=text], input[type=search], input[type=number], select, textarea {
+  background: rgba(255,255,255,0.10) !important; color: var(--text) !important;
+  border: 1px solid var(--glass-edge) !important; border-radius: 14px !important;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.14);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+body.light-theme .field-input, body.light-theme .field-select, body.light-theme .search-input, body.light-theme .url-input,
+body.light-theme input, body.light-theme select, body.light-theme textarea { background: rgba(255,255,255,0.6) !important; box-shadow: inset 0 2px 6px rgba(40,60,140,0.10); }
+.field-input:focus, .field-select:focus, .search-input:focus, .url-input:focus, input:focus, select:focus, textarea:focus {
+  outline: none !important; border-color: rgba(77,181,255,0.9) !important; box-shadow: 0 0 0 3px rgba(10,132,255,0.35) !important;
+}
+.chip, .tab-pill, .snip-tab, .solution-tab, .copy-btn, .method, .code-tag {
+  border-radius: 999px !important; border: 1px solid var(--glass-edge) !important;
+  background: rgba(255,255,255,0.12) !important; box-shadow: var(--glass-hl);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: all .25s;
+}
+.chip:hover, .tab-pill:hover, .snip-tab:hover, .solution-tab:hover, .copy-btn:hover { background: rgba(255,255,255,0.26) !important; }
+.chip[aria-pressed="true"], .tab-pill.active, .snip-tab.active, .solution-tab.active {
+  background: linear-gradient(180deg, rgba(77,181,255,0.9), rgba(10,132,255,0.9)) !important; color: #fff !important;
+  border-color: rgba(255,255,255,0.6) !important; box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.6), 0 6px 16px rgba(10,132,255,0.4);
+}
+.gen-btn, .generate-btn, .add-method-btn, .try-row button, button.primary {
+  background: linear-gradient(180deg, #5cb8ff, #0a84ff) !important; color: #fff !important;
+  border: 1px solid rgba(255,255,255,0.6) !important; border-radius: 999px !important;
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.65), 0 8px 20px rgba(10,132,255,0.4); transition: all .25s;
+}
+.gen-btn:hover, .generate-btn:hover, .add-method-btn:hover, .try-row button:hover { filter: brightness(1.08); transform: translateY(-2px); }
+.badge, .tag-warn, .tag-soql, .tag-lwc, .tag-info, .tag-good, .tag-apex, .template-badge, .verdict-badge { border-radius: 999px !important; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.28); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+
+@media (max-width: 768px) {
+  .header { border-radius: 28px !important; flex-wrap: wrap; }
+  .layout { padding: 10px; }
+  .sidebar { position: static !important; height: auto !important; border-radius: 22px; }
+  .content { padding: 20px 16px !important; border-radius: 24px; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header, .sidebar, .content { background: rgba(14,28,56,0.92) !important; }
+  body.light-theme .header, body.light-theme .sidebar, body.light-theme .content { background: rgba(255,255,255,0.92) !important; }
+}
+
+/* Fixes after visual review */
+.nav-item, .nav-item:hover, .home-link { text-decoration: none !important; }
+.version-badge { margin-left: 0 !important; }
+.header > .theme-toggle { margin-right: 10px; }
+
+/* Code areas stay dark glass in both themes so the syntax colours keep their contrast */
+pre, .soql-output, .snip-body, .resp-body {
+  background: linear-gradient(145deg, rgba(10,22,46,0.92), rgba(10,22,46,0.84)) !important;
+  color: #DCEBFF !important;
+  border-radius: 0 0 20px 20px !important;
+  border: none !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12) !important;
+}
+.code-card, .api-card, .resp { overflow: hidden; }
+body.light-theme .code-label { color: var(--muted); }
+body.light-theme .soql-output { color: #7fd0ff !important; }

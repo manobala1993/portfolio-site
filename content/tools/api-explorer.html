@@ -1,0 +1,38 @@
+<section class="lg-panel" id="api-explorer">
+
+      
+
+      <div class="status-strip" id="api-status-strip" role="status">Checking status&hellip;</div>
+
+      <div class="explorer-controls">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">&#128269;</span>
+          <input type="search" class="search-input" id="api-search" placeholder="Search: holidays, weather, currency, test data&hellip;" aria-label="Search APIs" autocomplete="off">
+        </div>
+        <div class="filter-row">
+          <select class="field-select" id="api-category" aria-label="Category">
+            <option value="">All categories</option>
+          </select>
+          <button type="button" class="chip" id="chip-nokey" aria-pressed="false">No API key</button>
+          <button type="button" class="chip" id="chip-cors" aria-pressed="false">Works in a browser (CORS)</button>
+          <button type="button" class="chip" id="chip-up" aria-pressed="false">Up now</button>
+          <span class="result-count" id="api-count" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div id="api-list" class="api-list" data-catalog="/data/apis.json" data-status="https://raw.githubusercontent.com/manobala1993/portfolio-site/api-status/status.json">
+        <noscript><p class="load-error">The API Explorer needs JavaScript to load its catalog.</p></noscript>
+      </div>
+      <p class="empty" id="api-empty" hidden>No API matches those filters. <button type="button" class="linkish" id="api-clear">Clear filters</button></p>
+
+      <p class="api-credit">
+        The catalog is curated from the MIT-licensed
+        <a href="https://github.com/public-api-lists/public-api-lists" target="_blank" rel="noopener">public-api-lists</a>
+        project (<a href="data/LICENSE-public-api-lists.txt">licence text</a>), with a few additions of my own.
+        That list's labels for keys, HTTPS and CORS are community-maintained and sometimes out of date, so each API is also
+        called once a night from GitHub's servers and the page flags where the result differs.
+        A green badge means the API answered correctly from there at that time, not that it will for you.
+        The list does not cover terms of use: read an API's own terms before using it in production or for commercial work.
+      </p>
+
+    </section>

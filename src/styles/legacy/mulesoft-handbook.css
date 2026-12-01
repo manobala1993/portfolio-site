@@ -1,0 +1,913 @@
+html[data-theme="light"] .pg-mulesoft-handbook{
+    --bg: #F8FAFB;
+    --surface: #FFFFFF;
+    --surface2: #F3F6F8;
+    --border: rgba(0,161,224,0.2);
+    --text: #0A1929;
+    --muted: #4A6D84;
+  }
+html[data-theme="light"] .pg-mulesoft-handbook{
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0,161,224,0.08) 0%, transparent 60%),
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(0,161,224,0.03) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(0,161,224,0.03) 40px);
+  }
+.pg-mulesoft-handbook .code-card{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+.pg-mulesoft-handbook .code-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+.pg-mulesoft-handbook .code-label{
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sf-blue);
+    font-family: var(--display);
+    font-weight: 700;
+  }
+.pg-mulesoft-handbook .code-tag{
+    font-size: 9px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+  }
+.pg-mulesoft-handbook .tag-apex{ background: rgba(0,161,224,0.15); color: var(--sf-blue); border: 1px solid rgba(0,161,224,0.3); }
+.pg-mulesoft-handbook .tag-soql{ background: rgba(4,132,75,0.15); color: #06D670; border: 1px solid rgba(4,132,75,0.3); }
+.pg-mulesoft-handbook .tag-lwc{ background: rgba(255,183,93,0.15); color: var(--sf-lightning); border: 1px solid rgba(255,183,93,0.3); }
+.pg-mulesoft-handbook .tag-warn{ background: rgba(194,57,52,0.15); color: #FF6B6B; border: 1px solid rgba(194,57,52,0.3); }
+.pg-mulesoft-handbook .tag-good{ background: rgba(4,132,75,0.15); color: #06D670; border: 1px solid rgba(4,132,75,0.3); }
+.pg-mulesoft-handbook .tag-info{ background: rgba(123,94,167,0.15); color: #B89DDF; border: 1px solid rgba(123,94,167,0.3); }
+.pg-mulesoft-handbook pre{
+    padding: 20px;
+    overflow-x: auto;
+    line-height: 1.75;
+    font-size: 12px;
+    font-family: var(--mono);
+  }
+.pg-mulesoft-handbook .kw{ color: #7FD1FF; }
+.pg-mulesoft-handbook .str{ color: #A8FF78; }
+.pg-mulesoft-handbook .num{ color: var(--sf-lightning); }
+.pg-mulesoft-handbook .cmt{ color: #4A6D84; font-style: italic; }
+.pg-mulesoft-handbook .cls{ color: #FFB3E6; }
+.pg-mulesoft-handbook .met{ color: #79D9F8; }
+.pg-mulesoft-handbook .ann{ color: #B89DDF; }
+.pg-mulesoft-handbook .op{ color: var(--muted); }
+.pg-mulesoft-handbook .limits-grid{
+    display: grid;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+.pg-mulesoft-handbook .limit-row{
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: border-color 0.2s;
+  }
+.pg-mulesoft-handbook .limit-row:hover{ border-color: rgba(0,161,224,0.4); }
+.pg-mulesoft-handbook .limit-name{ font-size: 12px; color: var(--text); }
+.pg-mulesoft-handbook .limit-desc{ font-size: 10px; color: var(--muted); margin-top: 2px; }
+.pg-mulesoft-handbook .limit-val{
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 15px;
+    text-align: right;
+    white-space: nowrap;
+  }
+.pg-mulesoft-handbook .limit-bar-wrap{ width: 80px; height: 4px; background: rgba(255,255,255,0.06); border-radius: 2px; }
+.pg-mulesoft-handbook .limit-bar{ height: 100%; border-radius: 2px; }
+.pg-mulesoft-handbook .pattern-grid{ display: grid; gap: 20px; }
+.pg-mulesoft-handbook .pattern-card{
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--surface);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+.pg-mulesoft-handbook .pattern-card:hover{ border-color: rgba(0,161,224,0.4); transform: translateY(-2px); }
+.pg-mulesoft-handbook .pattern-top{
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+.pg-mulesoft-handbook .pattern-name{ font-family: var(--display); font-weight: 700; font-size: 14px; color: var(--text); }
+.pg-mulesoft-handbook .pattern-why{ font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.6; }
+.pg-mulesoft-handbook .checklist{ list-style: none; display: grid; gap: 8px; }
+.pg-mulesoft-handbook .check-item{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+.pg-mulesoft-handbook .check-icon{ flex-shrink: 0; margin-top: 1px; }
+.pg-mulesoft-handbook .check-icon.pass{ color: #06D670; }
+.pg-mulesoft-handbook .check-icon.warn{ color: var(--sf-lightning); }
+.pg-mulesoft-handbook .check-icon.fail{ color: #FF6B6B; }
+.pg-mulesoft-handbook .search-wrap{
+    position: relative;
+    margin-bottom: 24px;
+  }
+.pg-mulesoft-handbook .search-input{
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 12px 16px 12px 40px;
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.2s;
+    letter-spacing: 0.05em;
+  }
+.pg-mulesoft-handbook .search-input:focus{ border-color: var(--sf-blue); }
+.pg-mulesoft-handbook .search-icon{ position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; }
+.pg-mulesoft-handbook .soql-builder{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+.pg-mulesoft-handbook .soql-row{ display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.pg-mulesoft-handbook .field-group{ display: flex; flex-direction: column; gap: 6px; }
+.pg-mulesoft-handbook .field-label{ font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.pg-mulesoft-handbook .field-select,.pg-mulesoft-handbook .field-input{
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 9px 12px;
+    border-radius: 3px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+.pg-mulesoft-handbook .field-select:focus,.pg-mulesoft-handbook .field-input:focus{ border-color: var(--sf-blue); }
+.pg-mulesoft-handbook .field-select option{ background: var(--bg); }
+.pg-mulesoft-handbook .soql-output{
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 16px;
+    font-size: 12px;
+    color: var(--sf-blue);
+    letter-spacing: 0.05em;
+    min-height: 48px;
+    transition: all 0.3s;
+    word-break: break-all;
+  }
+.pg-mulesoft-handbook .gen-btn{
+    margin-top: 16px;
+    background: var(--sf-blue);
+    color: var(--bg);
+    border: none;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 11px 24px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+.pg-mulesoft-handbook .gen-btn:hover{ background: #30B8F0; transform: translateY(-1px); }
+.pg-mulesoft-handbook .copy-btn{
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.1em;
+  }
+.pg-mulesoft-handbook .copy-btn:hover{ border-color: var(--sf-blue); color: var(--sf-blue); }
+.pg-mulesoft-handbook .copy-btn.copied{ border-color: #06D670; color: #06D670; }
+.pg-mulesoft-handbook .status-item{ display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+.pg-mulesoft-handbook .status-dot{ width: 7px; height: 7px; border-radius: 50%; background: #06D670; box-shadow: 0 0 6px #06D670; animation: blink 2s ease-in-out infinite; }
+@keyframes blink{ 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.pg-mulesoft-handbook .int-diagram{
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+.pg-mulesoft-handbook .int-node{
+    flex-shrink: 0;
+    min-width: 110px;
+    padding: 14px 16px;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 11px;
+    font-family: var(--display);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    border: 1px solid;
+  }
+.pg-mulesoft-handbook .int-node.sf{ background: rgba(0,161,224,0.12); border-color: var(--sf-blue); color: var(--sf-blue); }
+.pg-mulesoft-handbook .int-node.mule{ background: rgba(0,178,124,0.12); border-color: #00B27C; color: #00B27C; }
+.pg-mulesoft-handbook .int-node.ext{ background: rgba(255,183,93,0.12); border-color: var(--sf-lightning); color: var(--sf-lightning); }
+.pg-mulesoft-handbook .int-node.heroku{ background: rgba(123,94,167,0.12); border-color: #7B5EA7; color: #B89DDF; }
+.pg-mulesoft-handbook .int-node.kafka{ background: rgba(194,57,52,0.12); border-color: var(--sf-red); color: #FF8A8A; }
+.pg-mulesoft-handbook .int-node-label{ font-size: 9px; font-weight: 400; color: var(--muted); margin-top: 4px; font-family: var(--mono); letter-spacing: 0.1em; }
+.pg-mulesoft-handbook .int-arrow{
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 4px;
+    gap: 3px;
+    min-width: 60px;
+  }
+.pg-mulesoft-handbook .int-arrow-line{
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--border), rgba(0,161,224,0.4), var(--border));
+    position: relative;
+  }
+.pg-mulesoft-handbook .int-arrow-line::after{ content: '▶'; position: absolute; right: -5px; top: -7px; font-size: 9px; color: var(--muted); }
+.pg-mulesoft-handbook .int-arrow-label{ font-size: 9px; color: var(--muted); letter-spacing: 0.06em; text-align: center; white-space: nowrap; }
+.pg-mulesoft-handbook .int-arrow.bi .int-arrow-line::before{ content: '◀'; position: absolute; left: -5px; top: -7px; font-size: 9px; color: var(--muted); }
+.pg-mulesoft-handbook .tab-pills{ display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 0; }
+.pg-mulesoft-handbook .tab-pill{
+    padding: 8px 18px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.15s;
+    font-family: var(--display);
+    font-weight: 700;
+  }
+.pg-mulesoft-handbook .tab-pill:hover{ color: var(--text); }
+.pg-mulesoft-handbook .tab-pill.active{ color: var(--sf-blue); border-bottom-color: var(--sf-blue); }
+.pg-mulesoft-handbook .tab-content{ display: none; }
+.pg-mulesoft-handbook .tab-content.active{ display: block; animation: fadeIn 0.25s ease; }
+.pg-mulesoft-handbook .flow-steps{ display: grid; gap: 12px; margin-bottom: 24px; }
+.pg-mulesoft-handbook .flow-step{
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 16px;
+    align-items: start;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: border-color 0.2s;
+  }
+.pg-mulesoft-handbook .flow-step:hover{ border-color: rgba(0,161,224,0.35); }
+.pg-mulesoft-handbook .flow-step-num{
+    width: 36px; height: 36px;
+    border: 1px solid var(--sf-blue);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 13px;
+    color: var(--sf-blue);
+    flex-shrink: 0;
+  }
+.pg-mulesoft-handbook .flow-step-title{ font-family: var(--display); font-weight: 700; font-size: 12px; color: var(--text); margin-bottom: 4px; }
+.pg-mulesoft-handbook .flow-step-desc{ font-size: 11px; color: var(--muted); line-height: 1.65; }
+.pg-mulesoft-handbook .flow-step-tip{ margin-top: 8px; padding: 8px 12px; background: rgba(255,183,93,0.08); border-left: 2px solid var(--sf-lightning); font-size: 10px; color: var(--sf-lightning); line-height: 1.6; }
+.pg-mulesoft-handbook .meta-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.pg-mulesoft-handbook .meta-card{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+.pg-mulesoft-handbook .meta-card:hover{ border-color: rgba(0,161,224,0.4); transform: translateY(-2px); }
+.pg-mulesoft-handbook .meta-type{ font-family: var(--display); font-weight: 700; font-size: 11px; color: var(--sf-blue); margin-bottom: 4px; letter-spacing: 0.05em; }
+.pg-mulesoft-handbook .meta-file{ font-size: 10px; color: var(--sf-lightning); font-style: italic; margin-bottom: 6px; }
+.pg-mulesoft-handbook .meta-desc{ font-size: 11px; color: var(--muted); line-height: 1.6; }
+.pg-mulesoft-handbook .decision-scenario{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+.pg-mulesoft-handbook .scenario-title{
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+.pg-mulesoft-handbook .scenario-icon{
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    background: rgba(0,161,224,0.15);
+    border: 1px solid var(--sf-blue);
+  }
+.pg-mulesoft-handbook .scenario-desc{
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 16px;
+  }
+.pg-mulesoft-handbook .decision-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+.pg-mulesoft-handbook .decision-option{
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    transition: all 0.2s;
+    position: relative;
+  }
+.pg-mulesoft-handbook .decision-option:hover{
+    border-color: rgba(0,161,224,0.4);
+    transform: translateY(-2px);
+  }
+.pg-mulesoft-handbook .decision-option.winner{
+    border-color: var(--sf-blue);
+    background: rgba(0,161,224,0.06);
+  }
+.pg-mulesoft-handbook .decision-option.avoid{
+    border-color: rgba(194,57,52,0.4);
+    opacity: 0.6;
+  }
+.pg-mulesoft-handbook .option-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+.pg-mulesoft-handbook .option-name{
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+.pg-mulesoft-handbook .option-name.flow{ color: #FFB75D; }
+.pg-mulesoft-handbook .option-name.apex{ color: var(--sf-blue); }
+.pg-mulesoft-handbook .option-name.mule{ color: #00B27C; }
+.pg-mulesoft-handbook .verdict-badge{
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    padding: 3px 8px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    font-family: var(--display);
+  }
+.pg-mulesoft-handbook .verdict-badge.best{
+    background: rgba(0,161,224,0.2);
+    color: var(--sf-blue);
+    border: 1px solid var(--sf-blue);
+  }
+.pg-mulesoft-handbook .verdict-badge.ok{
+    background: rgba(255,183,93,0.15);
+    color: var(--sf-lightning);
+    border: 1px solid rgba(255,183,93,0.4);
+  }
+.pg-mulesoft-handbook .verdict-badge.avoid{
+    background: rgba(194,57,52,0.15);
+    color: #FF6B6B;
+    border: 1px solid rgba(194,57,52,0.4);
+  }
+.pg-mulesoft-handbook .option-reasons{
+    list-style: none;
+    display: grid;
+    gap: 6px;
+  }
+.pg-mulesoft-handbook .reason{
+    font-size: 10px;
+    line-height: 1.5;
+    color: var(--muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+.pg-mulesoft-handbook .reason-icon{
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 10px;
+  }
+.pg-mulesoft-handbook .reason-icon.pro{ color: #06D670; }
+.pg-mulesoft-handbook .reason-icon.con{ color: #FF6B6B; }
+.pg-mulesoft-handbook .compare-table{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+.pg-mulesoft-handbook .compare-header{
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+  }
+.pg-mulesoft-handbook .compare-header-cell{
+    background: var(--surface2);
+    padding: 12px 16px;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+.pg-mulesoft-handbook .compare-header-cell:first-child{ text-align: left; }
+.pg-mulesoft-handbook .compare-header-cell.flow{ color: #FFB75D; }
+.pg-mulesoft-handbook .compare-header-cell.apex{ color: var(--sf-blue); }
+.pg-mulesoft-handbook .compare-header-cell.mule{ color: #00B27C; }
+.pg-mulesoft-handbook .compare-body{
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+  }
+.pg-mulesoft-handbook .compare-row{
+    display: contents;
+  }
+.pg-mulesoft-handbook .compare-cell{
+    background: var(--surface);
+    padding: 14px 16px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.5;
+  }
+.pg-mulesoft-handbook .compare-cell:first-child{
+    justify-content: flex-start;
+    color: var(--text);
+    font-weight: 600;
+  }
+.pg-mulesoft-handbook .compare-cell.rating-high{ color: #06D670; }
+.pg-mulesoft-handbook .compare-cell.rating-med{ color: var(--sf-lightning); }
+.pg-mulesoft-handbook .compare-cell.rating-low{ color: #FF6B6B; }
+.pg-mulesoft-handbook .template-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+.pg-mulesoft-handbook .template-card{
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+.pg-mulesoft-handbook .template-card:hover{
+    border-color: var(--sf-blue);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,161,224,0.15);
+  }
+.pg-mulesoft-handbook .template-card.selected{
+    border-color: var(--sf-blue);
+    background: rgba(0,161,224,0.08);
+  }
+.pg-mulesoft-handbook .template-icon{
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+.pg-mulesoft-handbook .template-name{
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+.pg-mulesoft-handbook .template-desc{
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+.pg-mulesoft-handbook .template-badge{
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 8px;
+    padding: 3px 8px;
+    border-radius: 2px;
+    background: rgba(0,161,224,0.15);
+    color: var(--sf-blue);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+.pg-mulesoft-handbook .config-section{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+.pg-mulesoft-handbook .config-title{
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sf-blue);
+    margin-bottom: 16px;
+  }
+.pg-mulesoft-handbook .config-row{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+.pg-mulesoft-handbook .config-row.full{
+    grid-template-columns: 1fr;
+  }
+.pg-mulesoft-handbook .checkbox-group{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 8px;
+  }
+.pg-mulesoft-handbook .checkbox-item{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+.pg-mulesoft-handbook .checkbox-item input[type="checkbox"]{
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: var(--sf-blue);
+  }
+.pg-mulesoft-handbook .checkbox-item label{
+    font-size: 11px;
+    color: var(--text);
+    cursor: pointer;
+  }
+.pg-mulesoft-handbook .method-list{
+    display: grid;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+.pg-mulesoft-handbook .method-item{
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: center;
+  }
+.pg-mulesoft-handbook .method-sig{
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--sf-blue);
+  }
+.pg-mulesoft-handbook .method-remove{
+    background: transparent;
+    border: 1px solid rgba(194,57,52,0.4);
+    color: #FF6B6B;
+    font-size: 9px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--display);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+.pg-mulesoft-handbook .method-remove:hover{
+    background: rgba(194,57,52,0.15);
+    border-color: #FF6B6B;
+  }
+.pg-mulesoft-handbook .add-method-btn{
+    background: transparent;
+    border: 1px dashed var(--border);
+    color: var(--muted);
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+  }
+.pg-mulesoft-handbook .add-method-btn:hover{
+    border-color: var(--sf-blue);
+    color: var(--sf-blue);
+    border-style: solid;
+  }
+.pg-mulesoft-handbook .generate-btn{
+    background: var(--sf-blue);
+    color: var(--bg);
+    border: none;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    margin-top: 8px;
+  }
+.pg-mulesoft-handbook .generate-btn:hover{
+    background: #30B8F0;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,161,224,0.3);
+  }
+.pg-mulesoft-handbook .edge-case-card{
+    background: var(--surface);
+    border-left: 4px solid var(--sf-lightning);
+    border-radius: 4px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+.pg-mulesoft-handbook .edge-case-header{
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+.pg-mulesoft-handbook .edge-case-icon{
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    background: rgba(255,183,93,0.15);
+    border: 1px solid var(--sf-lightning);
+  }
+.pg-mulesoft-handbook .edge-case-title{
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+.pg-mulesoft-handbook .edge-case-scenario{
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+.pg-mulesoft-handbook .solution-tabs{
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0;
+  }
+.pg-mulesoft-handbook .solution-tab{
+    padding: 8px 16px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: var(--display);
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.15s;
+  }
+.pg-mulesoft-handbook .solution-tab:hover{ color: var(--text); }
+.pg-mulesoft-handbook .solution-tab.active{ color: var(--sf-blue); border-bottom-color: var(--sf-blue); }
+.pg-mulesoft-handbook .solution-content{ display: none; padding: 16px 0; }
+.pg-mulesoft-handbook .solution-content.active{ display: block; }
+.pg-mulesoft-handbook .solution-content h4{
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 11px;
+    color: var(--sf-blue);
+    margin-bottom: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+.pg-mulesoft-handbook .solution-content p{
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+.pg-mulesoft-handbook .solution-content ul{
+    list-style: none;
+    display: grid;
+    gap: 6px;
+    margin: 12px 0;
+  }
+.pg-mulesoft-handbook .solution-content li{
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+.pg-mulesoft-handbook .solution-content li::before{
+    content: '→';
+    color: var(--sf-blue);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+.pg-mulesoft-handbook .best-practice-section{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+.pg-mulesoft-handbook .bp-header{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+.pg-mulesoft-handbook .bp-icon{
+    font-size: 24px;
+  }
+.pg-mulesoft-handbook .bp-title{
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text);
+  }
+.pg-mulesoft-handbook .bp-list{
+    display: grid;
+    gap: 12px;
+  }
+.pg-mulesoft-handbook .bp-item{
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+.pg-mulesoft-handbook .bp-check{
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    background: rgba(6,214,112,0.15);
+    color: #06D670;
+    border: 1px solid #06D670;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+.pg-mulesoft-handbook .bp-text{
+    font-size: 11px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+.pg-mulesoft-handbook .bp-detail{
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+.pg-mulesoft-handbook .warning-box{
+    background: rgba(194,57,52,0.08);
+    border-left: 3px solid var(--sf-red);
+    border-radius: 3px;
+    padding: 14px 16px;
+    margin: 16px 0;
+  }
+.pg-mulesoft-handbook .warning-box-title{
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 10px;
+    color: #FF6B6B;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+.pg-mulesoft-handbook .warning-box-text{
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+.pg-mulesoft-handbook .info-box{
+    background: rgba(0,161,224,0.06);
+    border-left: 3px solid var(--sf-blue);
+    border-radius: 3px;
+    padding: 14px 16px;
+    margin: 16px 0;
+  }
+.pg-mulesoft-handbook .info-box-title{
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 10px;
+    color: var(--sf-blue);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+.pg-mulesoft-handbook .info-box-text{
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+.pg-mulesoft-handbook .lifecycle-grid{
+    display: grid;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+.pg-mulesoft-handbook .lifecycle-card{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 18px;
+    transition: border-color 0.2s;
+  }
+.pg-mulesoft-handbook .lifecycle-card:hover{ border-color: rgba(0,161,224,0.4); }
+.pg-mulesoft-handbook .lifecycle-name{
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--sf-blue);
+    margin-bottom: 8px;
+  }
+.pg-mulesoft-handbook .lifecycle-when{
+    font-size: 10px;
+    color: var(--sf-lightning);
+    margin-bottom: 10px;
+    font-style: italic;
+  }
+.pg-mulesoft-handbook .lifecycle-desc{
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+.pg-mulesoft-handbook .lifecycle-use{
+    font-size: 10px;
+    color: var(--text);
+    background: rgba(0,161,224,0.06);
+    padding: 8px 12px;
+    border-radius: 3px;
+    border-left: 2px solid var(--sf-blue);
+  }
+.pg-mulesoft-handbook ::-webkit-scrollbar{ width: 4px; height: 4px; }
+.pg-mulesoft-handbook ::-webkit-scrollbar-track{ background: transparent; }
+.pg-mulesoft-handbook ::-webkit-scrollbar-thumb{ background: var(--border); border-radius: 2px; }
+@media (max-width: 768px){.pg-mulesoft-handbook .soql-row{ grid-template-columns: 1fr; }
+.pg-mulesoft-handbook .limit-row{ grid-template-columns: 1fr auto; }
+.pg-mulesoft-handbook .limit-bar-wrap{ display: none; }}

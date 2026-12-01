@@ -1,0 +1,428 @@
+<section class="lg-panel" id="decision">
+
+      
+
+      <!-- HIGH-LEVEL COMPARISON TABLE -->
+      <div class="compare-table">
+        <div class="compare-header">
+          <div class="compare-header-cell">Criteria</div>
+          <div class="compare-header-cell flow">Flow</div>
+          <div class="compare-header-cell apex">Apex</div>
+          <div class="compare-header-cell mule">MuleSoft</div>
+        </div>
+        <div class="compare-body">
+          <div class="compare-row">
+            <div class="compare-cell">Ease of Development</div>
+            <div class="compare-cell rating-high">⭐⭐⭐<br>No-code / Low-code</div>
+            <div class="compare-cell rating-med">⭐⭐<br>Requires dev skills</div>
+            <div class="compare-cell rating-med">⭐⭐<br>Integration specialist</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-cell">Maintainability</div>
+            <div class="compare-cell rating-med">⭐⭐<br>Can get complex</div>
+            <div class="compare-cell rating-high">⭐⭐⭐<br>Version control + tests</div>
+            <div class="compare-cell rating-high">⭐⭐⭐<br>Reusable components</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-cell">Performance</div>
+            <div class="compare-cell rating-med">⭐⭐<br>Good for simple logic</div>
+            <div class="compare-cell rating-high">⭐⭐⭐<br>Optimized code</div>
+            <div class="compare-cell rating-high">⭐⭐⭐<br>Async + batching</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-cell">Governor Limit Handling</div>
+            <div class="compare-cell rating-low">⭐<br>Limited control</div>
+            <div class="compare-cell rating-high">⭐⭐⭐<br>Full control</div>
+            <div class="compare-cell rating-high">⭐⭐⭐<br>Bulk API 2.0</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-cell">Cross-System Integration</div>
+            <div class="compare-cell rating-low">⭐<br>Limited HTTP callouts</div>
+            <div class="compare-cell rating-med">⭐⭐<br>Callouts + Platform Events</div>
+            <div class="compare-cell rating-high">⭐⭐⭐<br>Built for integration</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-cell">Debugging & Troubleshooting</div>
+            <div class="compare-cell rating-med">⭐⭐<br>Flow debug mode</div>
+            <div class="compare-cell rating-high">⭐⭐⭐<br>Full debug logs + tests</div>
+            <div class="compare-cell rating-med">⭐⭐<br>Anypoint monitoring</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-cell">Complex Transformations</div>
+            <div class="compare-cell rating-low">⭐<br>Formula limitations</div>
+            <div class="compare-cell rating-high">⭐⭐⭐<br>Full language power</div>
+            <div class="compare-cell rating-high">⭐⭐⭐<br>DataWeave</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-cell">Cost</div>
+            <div class="compare-cell rating-high">⭐⭐⭐<br>Included in license</div>
+            <div class="compare-cell rating-high">⭐⭐⭐<br>Included in license</div>
+            <div class="compare-cell rating-low">⭐<br>Separate license</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENARIO 1: FIELD UPDATE AFTER INSERT -->
+      <div class="decision-scenario">
+        <div class="scenario-title">
+          <div class="scenario-icon">1️⃣</div>
+          <div>Update a field on the same record after insert (e.g., set Status based on Amount)</div>
+        </div>
+        <div class="scenario-desc">
+          <strong>Context:</strong> When an Opportunity is created, you need to automatically set the Status__c field to "High Priority" if Amount > $100,000, otherwise "Standard". This is simple field-level logic with no external systems involved.
+        </div>
+        <div class="decision-grid">
+          <div class="decision-option winner">
+            <div class="option-header">
+              <div class="option-name flow">FLOW</div>
+              <div class="verdict-badge best">✓ Best</div>
+            </div>
+            <ul class="option-reasons">
+              <li class="reason"><span class="reason-icon pro">✓</span>Before-save flow runs before record commits — no extra DML</li>
+              <li class="reason"><span class="reason-icon pro">✓</span>Simple point-and-click decision logic</li>
+              <li class="reason"><span class="reason-icon pro">✓</span>Admin-friendly, no code deployment</li>
+              <li class="reason"><span class="reason-icon pro">✓</span>Built-in bulkification</li>
+            </ul>
+          </div>
+          <div class="decision-option">
+            <div class="option-header">
+              <div class="option-name apex">APEX</div>
+              <div class="verdict-badge ok">~ Overkill</div>
+            </div>
+            <ul class="option-reasons">
+              <li class="reason"><span class="reason-icon pro">✓</span>Works perfectly in before trigger</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Requires developer + deployment</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Over-engineered for simple logic</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Test class overhead</li>
+            </ul>
+          </div>
+          <div class="decision-option avoid">
+            <div class="option-header">
+              <div class="option-name mule">MULESOFT</div>
+              <div class="verdict-badge avoid">✗ Avoid</div>
+            </div>
+            <ul class="option-reasons">
+              <li class="reason"><span class="reason-icon con">✗</span>Data must leave Salesforce for enrichment</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Extra round-trip latency (async)</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Adds infrastructure complexity</li>
+              <li class="reason"><span class="reason-icon con">✗</span>No benefit for internal-only logic</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENARIO 2: CROSS-OBJECT FIELD UPDATES -->
+      <div class="decision-scenario">
+        <div class="scenario-title">
+          <div class="scenario-icon">2️⃣</div>
+          <div>Update parent Account when child Opportunity is closed (rollup summary alternative)</div>
+        </div>
+        <div class="scenario-desc">
+          <strong>Context:</strong> When an Opportunity stage changes to "Closed Won", update the parent Account's "Last Win Date" and increment "Total Wins" counter. This is a simple parent-child update pattern.
+        </div>
+        <div class="decision-grid">
+          <div class="decision-option winner">
+            <div class="option-header">
+              <div class="option-name flow">FLOW</div>
+              <div class="verdict-badge best">✓ Best</div>
+            </div>
+            <ul class="option-reasons">
+              <li class="reason"><span class="reason-icon pro">✓</span>After-save flow can update related records</li>
+              <li class="reason"><span class="reason-icon pro">✓</span>Visual logic easy to understand</li>
+              <li class="reason"><span class="reason-icon pro">✓</span>Handles bulk correctly with Get/Update Records</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Careful: don't query in loops</li>
+            </ul>
+          </div>
+          <div class="decision-option">
+            <div class="option-header">
+              <div class="option-name apex">APEX</div>
+              <div class="verdict-badge ok">~ OK</div>
+            </div>
+            <ul class="option-reasons">
+              <li class="reason"><span class="reason-icon pro">✓</span>After-trigger handles this cleanly</li>
+              <li class="reason"><span class="reason-icon pro">✓</span>Better if complex aggregation logic</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Requires code for simple updates</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Flow is sufficient for this case</li>
+            </ul>
+          </div>
+          <div class="decision-option avoid">
+            <div class="option-header">
+              <div class="option-name mule">MULESOFT</div>
+              <div class="verdict-badge avoid">✗ Avoid</div>
+            </div>
+            <ul class="option-reasons">
+              <li class="reason"><span class="reason-icon con">✗</span>Unnecessary external orchestration</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Salesforce handles this natively</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Async delay not acceptable here</li>
+              <li class="reason"><span class="reason-icon con">✗</span>No cross-system need</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENARIO 3: COMPLEX BUSINESS LOGIC -->
+      <div class="decision-scenario">
+        <div class="scenario-title">
+          <div class="scenario-icon">3️⃣</div>
+          <div>Complex validation with external credit check API before record creation</div>
+        </div>
+        <div class="scenario-desc">
+          <strong>Context:</strong> Before creating an Account, call a third-party credit scoring API. If credit score < 600, prevent creation with error message. If 600-700, set to "Review Required". If > 700, auto-approve and create related Contract record. This involves external callouts, conditional logic, and multi-object DML.
+        </div>
+        <div class="decision-grid">
+          <div class="decision-option avoid">
+            <div class="option-header">
+              <div class="option-name flow">FLOW</div>
+              <div class="verdict-badge avoid">✗ Avoid</div>
+            </div>
+            <ul class="option-reasons">
+              <li class="reason"><span class="reason-icon con">✗</span>Cannot do callouts in before-save flows</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Screen flow forces manual intervention</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Error handling limited in flows</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Complex branching becomes unmaintainable</li>
+            </ul>
+          </div>
+          <div class="decision-option winner">
+            <div class="option-header">
+              <div class="option-name apex">APEX</div>
+              <div class="verdict-badge best">✓ Best</div>
+            </div>
+            <ul class="option-reasons">
+              <li class="reason"><span class="reason-icon pro">✓</span>Full control over HTTP callout + retry logic</li>
+              <li class="reason"><span class="reason-icon pro">✓</span>Can use @future for async callout</li>
+              <li class="reason"><span class="reason-icon pro">✓</span>Rich error handling with try-catch</li>
+              <li class="reason"><span class="reason-icon pro">✓</span>Easily testable with mock callouts</li>
+            </ul>
+          </div>
+          <div class="decision-option">
+            <div class="option-header">
+              <div class="option-name mule">MULESOFT</div>
+              <div class="verdict-badge ok">~ OK</div>
+            </div>
+            <ul class="option-reasons">
+              <li class="reason"><span class="reason-icon pro">✓</span>If API enrichment before SF insert is standard pattern</li>
+              <li class="reason"><span class="reason-icon pro">✓</span>Mule can validate, enrich, then upsert to SF</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Adds latency — not real-time validation</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Requires data to route through Mule first</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENARIO 4: HIGH-VOLUME DATA SYNC -->
+      <div class="decision-scenario">
+        <div class="scenario-title">
+          <div class="scenario-icon">4️⃣</div>
+          <div>Sync 50,000+ records daily from ERP system to Salesforce (Orders, Products, Inventory)</div>
+        </div>
+        <div class="scenario-desc">
+          <strong>Context:</strong> Every night, a batch job pulls Orders, Products, and Inventory levels from SAP/NetSuite/Oracle ERP and needs to upsert them into Salesforce. Data transformation includes mapping ERP codes to Salesforce External IDs, currency conversion, and splitting single ERP records into multiple SF objects (Order + Line Items).
+        </div>
+        <div class="decision-grid">
+          <div class="decision-option avoid">
+            <div class="option-header">
+              <div class="option-name flow">FLOW</div>
+              <div class="verdict-badge avoid">✗ Avoid</div>
+            </div>
+            <ul class="option-reasons">
+              <li class="reason"><span class="reason-icon con">✗</span>Flows cannot accept external data directly</li>
+              <li class="reason"><span class="reason-icon con">✗</span>No batch processing for 50k+ records</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Governor limits hit quickly at scale</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Not designed for ETL workloads</li>
+            </ul>
+          </div>
+          <div class="decision-option">
+            <div class="option-header">
+              <div class="option-name apex">APEX</div>
+              <div class="verdict-badge ok">~ OK</div>
+            </div>
+            <ul class="option-reasons">
+              <li class="reason"><span class="reason-icon pro">✓</span>Batch Apex can handle large volumes</li>
+              <li class="reason"><span class="reason-icon pro">✓</span>Invocable from external systems via REST API</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Transformation logic in Apex = tight coupling</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Batch Apex: 5 jobs queued max, slower</li>
+            </ul>
+          </div>
+          <div class="decision-option winner">
+            <div class="option-header">
+              <div class="option-name mule">MULESOFT</div>
+              <div class="verdict-badge best">✓ Best</div>
+            </div>
+            <ul class="option-reasons">
+              <li class="reason"><span class="reason-icon pro">✓</span>Bulk API 2.0 auto-chunks into 10k batches</li>
+              <li class="reason"><span class="reason-icon pro">✓</span>DataWeave for complex transformations</li>
+              <li class="reason"><span class="reason-icon pro">✓</span>Error handling: failed records → retry queue</li>
+              <li class="reason"><span class="reason-icon pro">✓</span>Decouples ERP from SF (no tight dependency)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENARIO 5: REAL-TIME CROSS-SYSTEM ORCHESTRATION -->
+      <div class="decision-scenario">
+        <div class="scenario-title">
+          <div class="scenario-icon">5️⃣</div>
+          <div>When Order is placed in Salesforce, create shipment in warehouse system AND send confirmation email</div>
+        </div>
+        <div class="scenario-desc">
+          <strong>Context:</strong> User clicks "Submit Order" button on a Lightning page. This needs to: (1) Create Order record in SF, (2) Call warehouse API to reserve inventory and create shipment, (3) Call email service to send confirmation, (4) Update Order with tracking number from warehouse response. All must happen in real-time.
+        </div>
+        <div class="decision-grid">
+          <div class="decision-option avoid">
+            <div class="option-header">
+              <div class="option-name flow">FLOW</div>
+              <div class="verdict-badge avoid">✗ Avoid</div>
+            </div>
+            <ul class="option-reasons">
+              <li class="reason"><span class="reason-icon con">✗</span>HTTP callouts in flows are limited</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Cannot chain multiple callouts reliably</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Poor error recovery (retry, rollback)</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Mixing DML + callouts causes issues</li>
+            </ul>
+          </div>
+          <div class="decision-option">
+            <div class="option-header">
+              <div class="option-name apex">APEX</div>
+              <div class="verdict-badge ok">~ OK</div>
+            </div>
+            <ul class="option-reasons">
+              <li class="reason"><span class="reason-icon pro">✓</span>@future(callout=true) for async callouts</li>
+              <li class="reason"><span class="reason-icon pro">✓</span>Platform Events for decoupled orchestration</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Complex to coordinate multi-step workflows</li>
+              <li class="reason"><span class="reason-icon con">✗</span>All logic tightly coupled in SF</li>
+            </ul>
+          </div>
+          <div class="decision-option winner">
+            <div class="option-header">
+              <div class="option-name mule">MULESOFT</div>
+              <div class="verdict-badge best">✓ Best</div>
+            </div>
+            <ul class="option-reasons">
+              <li class="reason"><span class="reason-icon pro">✓</span>Built for orchestration workflows</li>
+              <li class="reason"><span class="reason-icon pro">✓</span>Saga pattern: rollback on any step failure</li>
+              <li class="reason"><span class="reason-icon pro">✓</span>Retry policies + circuit breakers</li>
+              <li class="reason"><span class="reason-icon pro">✓</span>SF publishes event → Mule orchestrates</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENARIO 6: FIELD ENRICHMENT BEFORE INSERT -->
+      <div class="decision-scenario">
+        <div class="scenario-title">
+          <div class="scenario-icon">6️⃣</div>
+          <div>Enrich Contact with company data from Clearbit/ZoomInfo before inserting into Salesforce</div>
+        </div>
+        <div class="scenario-desc">
+          <strong>Context:</strong> Sales team imports leads from a CSV or web form. Before creating Contact records, you want to call Clearbit API to enrich with company name, industry, employee count, and LinkedIn URL. If enrichment fails, still create the Contact with partial data.
+        </div>
+        <div class="decision-grid">
+          <div class="decision-option avoid">
+            <div class="option-header">
+              <div class="option-name flow">FLOW</div>
+              <div class="verdict-badge avoid">✗ Avoid</div>
+            </div>
+            <ul class="option-reasons">
+              <li class="reason"><span class="reason-icon con">✗</span>Before-save flows cannot do callouts</li>
+              <li class="reason"><span class="reason-icon con">✗</span>After-save requires extra update DML</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Poor handling of API failures</li>
+              <li class="reason"><span class="reason-icon con">✗</span>User waits for async enrichment</li>
+            </ul>
+          </div>
+          <div class="decision-option">
+            <div class="option-header">
+              <div class="option-name apex">APEX</div>
+              <div class="verdict-badge ok">~ OK</div>
+            </div>
+            <ul class="option-reasons">
+              <li class="reason"><span class="reason-icon pro">✓</span>Platform Event → async enrichment in trigger</li>
+              <li class="reason"><span class="reason-icon pro">✓</span>Queueable Apex for chained callouts</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Still requires record insert before enrichment</li>
+              <li class="reason"><span class="reason-icon con">✗</span>Not ideal for pre-insert enrichment</li>
+            </ul>
+          </div>
+          <div class="decision-option winner">
+            <div class="option-header">
+              <div class="option-name mule">MULESOFT</div>
+              <div class="verdict-badge best">✓ Best</div>
+            </div>
+            <ul class="option-reasons">
+              <li class="reason"><span class="reason-icon pro">✓</span>Data routes through Mule BEFORE SF insert</li>
+              <li class="reason"><span class="reason-icon pro">✓</span>Enrich → Transform → Upsert in one flow</li>
+              <li class="reason"><span class="reason-icon pro">✓</span>Graceful degradation on API failure</li>
+              <li class="reason"><span class="reason-icon pro">✓</span>Records arrive in SF fully enriched</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- DECISION TREE SUMMARY -->
+      <div class="code-card">
+        <div class="code-header">
+          <span class="code-label">Quick Decision Tree — When to Use What</span>
+          <span class="code-tag tag-info">Reference</span>
+        </div>
+        <pre><span class="cmt">┌─────────────────────────────────────────────────────────────────┐
+│ START: What are you trying to automate?                        │
+└─────────────────────────────────────────────────────────────────┘
+                              │
+                    ┌─────────┴─────────┐
+          Does it involve               │
+          external systems?              │
+                    │                    │
+            ┌───────┴───────┐            │
+          YES               NO           │
+            │                │           │
+            ▼                ▼           │
+    ┌───────────────┐  ┌────────────────┤
+    │ EXTERNAL?     │  │ INTERNAL-ONLY? │
+    └───────────────┘  └────────────────┘
+            │                │
+            │                ├── Simple field update (same object)?
+            │                │   → <span class="str">FLOW (before-save)</span>
+            │                │
+            │                ├── Cross-object update (parent/child)?
+            │                │   → <span class="str">FLOW (after-save)</span> OR <span class="str">APEX</span> if complex
+            │                │
+            │                ├── Complex calculations / validation?
+            │                │   → <span class="str">APEX</span>
+            │                │
+            │                ├── Bulk processing (>10k records)?
+            │                    → <span class="str">APEX Batch</span>
+            │
+            ├── Single API call (enrich/validate)?
+            │   │
+            │   ├── Real-time user action?
+            │   │   → <span class="str">APEX (with @future or Platform Event)</span>
+            │   │
+            │   └── Async batch enrichment?
+            │       → <span class="str">MULESOFT</span> (if data comes from outside)
+            │       → <span class="str">APEX Batch</span> (if data already in SF)
+            │
+            ├── Multi-step orchestration (warehouse + email + payment)?
+            │   → <span class="str">MULESOFT</span> (built for workflows)
+            │
+            ├── High-volume ETL (ERP → Salesforce)?
+            │   → <span class="str">MULESOFT</span> with Bulk API 2.0
+            │
+            └── Pre-insert enrichment (data arrives enriched)?
+                → <span class="str">MULESOFT</span> (enrich before upsert)
+
+<span class="cmt">╔══════════════════════════════════════════════════════════════╗
+║ GENERAL RULES OF THUMB                                      ║
+╠══════════════════════════════════════════════════════════════╣
+║ • Start with FLOW when possible (admin-friendly, fast)      ║
+║ • Escalate to APEX when:                                    ║
+║   - Complex logic, loops, or external callouts needed       ║
+║   - Governor limit control required                         ║
+║   - Version control + automated testing critical            ║
+║ • Escalate to MULESOFT when:                                ║
+║   - Multiple systems involved in one workflow               ║
+║   - High-volume data sync (>10k records)                    ║
+║   - Pre-insert enrichment from external APIs                ║
+║   - Reusable integration assets across projects             ║
+╚══════════════════════════════════════════════════════════════╝</span></pre>
+      </div>
+
+    
+    </section>

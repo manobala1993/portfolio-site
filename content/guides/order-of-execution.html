@@ -1,0 +1,253 @@
+<section class="lg-panel" id="governor">
+<div class="container">
+  <div class="diagram-container">
+    <div class="timeline">
+      
+      <!-- Step 1 -->
+      <div class="step left phase-init">
+        <div class="step-icon">🗄️</div>
+        <div class="step-content">
+          <div class="step-number">Step 1</div>
+          <div class="step-title">Retrieve or Initialize Record</div>
+          <div class="step-description">Load record from database or initialize new record with default values from object definition.</div>
+        </div>
+      </div>
+      
+      <!-- Step 2 -->
+      <div class="step right phase-init">
+        <div class="step-icon">📝</div>
+        <div class="step-content">
+          <div class="step-number">Step 2</div>
+          <div class="step-title">Overwrite Existing Field Values</div>
+          <div class="step-description">System overwrites old values with values submitted in the request (from UI, API, or code).</div>
+        </div>
+      </div>
+      
+      <!-- Step 3 -->
+      <div class="step left phase-before">
+        <div class="step-icon">⚡</div>
+        <div class="step-content">
+          <div class="step-number">Step 3</div>
+          <div class="step-title">Run Before-Save Flows</div>
+          <div class="step-description">Execute record-triggered flows configured to run "before save". Can modify field values without DML.</div>
+        </div>
+      </div>
+      
+      <!-- Step 4 -->
+      <div class="step right phase-before">
+        <div class="step-icon">🔧</div>
+        <div class="step-content">
+          <div class="step-number">Step 4</div>
+          <div class="step-title">Execute Before Triggers</div>
+          <div class="step-description">Run all before insert/update triggers. Can modify record fields before they're saved to database.</div>
+        </div>
+      </div>
+      
+      <!-- Step 5 -->
+      <div class="step left phase-validation">
+        <div class="step-icon">✅</div>
+        <div class="step-content">
+          <div class="step-number">Step 5</div>
+          <div class="step-title">Perform System Validation</div>
+          <div class="step-description">Validate required fields, field formats, length limits, and standard picklist values. Throws error if validation fails.</div>
+        </div>
+      </div>
+      
+      <!-- Step 6 -->
+      <div class="step right phase-validation">
+        <div class="step-icon">🚫</div>
+        <div class="step-content">
+          <div class="step-number">Step 6</div>
+          <div class="step-title">Check for Duplicate Rules</div>
+          <div class="step-description">Run duplicate rules to identify potential duplicate records. Can block save or alert user based on configuration.</div>
+        </div>
+      </div>
+      
+      <!-- Step 7 -->
+      <div class="step left phase-save">
+        <div class="step-icon">💾</div>
+        <div class="step-content">
+          <div class="step-number">Step 7</div>
+          <div class="step-title">Save Record to Database</div>
+          <div class="step-description">Commit record to database but don't commit transaction yet. Record gets an ID if new insert.</div>
+        </div>
+      </div>
+      
+      <!-- Step 8 -->
+      <div class="step right phase-after">
+        <div class="step-icon">🔨</div>
+        <div class="step-content">
+          <div class="step-number">Step 8</div>
+          <div class="step-title">Execute After Triggers</div>
+          <div class="step-description">Run all after insert/update triggers. Record is read-only; use for creating related records or callouts.</div>
+        </div>
+      </div>
+      
+      <!-- Step 9 -->
+      <div class="step left phase-after">
+        <div class="step-icon">👥</div>
+        <div class="step-content">
+          <div class="step-number">Step 9</div>
+          <div class="step-title">Apply Assignment Rules</div>
+          <div class="step-description">Execute assignment rules for Cases and Leads to assign owner based on criteria.</div>
+        </div>
+      </div>
+      
+      <!-- Step 10 -->
+      <div class="step right phase-after">
+        <div class="step-icon">📧</div>
+        <div class="step-content">
+          <div class="step-number">Step 10</div>
+          <div class="step-title">Trigger Auto-Response Rules</div>
+          <div class="step-description">Send auto-response emails for Cases and Leads if configured.</div>
+        </div>
+      </div>
+      
+      <!-- Step 11 -->
+      <div class="step left phase-after">
+        <div class="step-icon">📋</div>
+        <div class="step-content">
+          <div class="step-number">Step 11</div>
+          <div class="step-title">Execute Workflow Rules</div>
+          <div class="step-description">Evaluate and execute workflow rules. Can trigger field updates, which may cause re-evaluation.</div>
+        </div>
+      </div>
+      
+      <!-- Step 12 -->
+      <div class="step right phase-after">
+        <div class="step-icon">📈</div>
+        <div class="step-content">
+          <div class="step-number">Step 12</div>
+          <div class="step-title">Run Escalation Rules</div>
+          <div class="step-description">Execute escalation rules for Cases to escalate based on time and criteria.</div>
+        </div>
+      </div>
+      
+      <!-- Step 13 -->
+      <div class="step left phase-after">
+        <div class="step-icon">⚙️</div>
+        <div class="step-content">
+          <div class="step-number">Step 13</div>
+          <div class="step-title">Execute Salesforce Flow Automation</div>
+          <div class="step-description">Run record-triggered flows configured as "after save". Can perform DML operations and callouts.</div>
+        </div>
+      </div>
+      
+      <!-- Step 14 -->
+      <div class="step right phase-after">
+        <div class="step-icon">🔄</div>
+        <div class="step-content">
+          <div class="step-number">Step 14</div>
+          <div class="step-title">Run After-Save Record-Triggered Flows</div>
+          <div class="step-description">Execute flows that run after record is saved. Used for asynchronous operations.</div>
+        </div>
+      </div>
+      
+      <!-- Step 15 -->
+      <div class="step left phase-after">
+        <div class="step-icon">🎫</div>
+        <div class="step-content">
+          <div class="step-number">Step 15</div>
+          <div class="step-title">Apply Entitlement Rules</div>
+          <div class="step-description">Execute entitlement processes for Cases to track service level agreements (SLAs).</div>
+        </div>
+      </div>
+      
+      <!-- Step 16 -->
+      <div class="step right phase-after">
+        <div class="step-icon">🧮</div>
+        <div class="step-content">
+          <div class="step-number">Step 16</div>
+          <div class="step-title">Update Roll-Up Summary Fields</div>
+          <div class="step-description">If record has roll-up summary fields, update parent records. May trigger parent record's order of execution.</div>
+        </div>
+      </div>
+      
+      <!-- Step 17 -->
+      <div class="step left phase-after">
+        <div class="step-icon">👴</div>
+        <div class="step-content">
+          <div class="step-number">Step 17</div>
+          <div class="step-title">Check for Grandparent Record Update</div>
+          <div class="step-description">If parent record updated, check if grandparent has roll-up summary fields and update recursively.</div>
+        </div>
+      </div>
+      
+      <!-- Step 18 -->
+      <div class="step right phase-after">
+        <div class="step-icon">🔐</div>
+        <div class="step-content">
+          <div class="step-number">Step 18</div>
+          <div class="step-title">Reevaluate Criteria-Based Sharing</div>
+          <div class="step-description">Recalculate sharing rules if record criteria changed. Updates sharing tables.</div>
+        </div>
+      </div>
+      
+      <!-- Step 19 -->
+      <div class="step left phase-commit">
+        <div class="step-icon">✔️</div>
+        <div class="step-content">
+          <div class="step-number">Step 19</div>
+          <div class="step-title">Commit All DML Operations to Database</div>
+          <div class="step-description">Transaction commits. All changes become permanent. If any error occurs before this, entire transaction rolls back.</div>
+        </div>
+      </div>
+      
+      <!-- Step 20 -->
+      <div class="step right phase-post">
+        <div class="step-icon">🚀</div>
+        <div class="step-content">
+          <div class="step-number">Step 20</div>
+          <div class="step-title">Execute Post-Commit Logic</div>
+          <div class="step-description">Run asynchronous operations: email sends, Platform Events, async Apex (@future, Queueable), outbound messages.</div>
+        </div>
+      </div>
+      
+    </div>
+    
+    <!-- Legend -->
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-dot" style="background: linear-gradient(135deg, #00A1E0, #0080B8);"></div>
+        <div class="legend-text">Initialization</div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background: linear-gradient(135deg, #10b981, #059669);"></div>
+        <div class="legend-text">Before Save</div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background: linear-gradient(135deg, #FFB75D, #FF9500);"></div>
+        <div class="legend-text">Validation</div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background: linear-gradient(135deg, #ef4444, #dc2626);"></div>
+        <div class="legend-text">Database Save</div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);"></div>
+        <div class="legend-text">After Save</div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background: linear-gradient(135deg, #06b6d4, #0891b2);"></div>
+        <div class="legend-text">Commit</div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background: linear-gradient(135deg, #ec4899, #db2777);"></div>
+        <div class="legend-text">Post-Commit</div>
+      </div>
+    </div>
+    
+    <!-- Important Notes -->
+    <div class="note">
+      <div class="note-title">⚠️ Critical Points</div>
+      <div class="note-text">
+        • <strong>Before triggers run before validation:</strong> They can modify field values, but system validation happens after.<br>
+        • <strong>After triggers see read-only records:</strong> Cannot modify the triggering record directly.<br>
+        • <strong>Workflow field updates cause re-evaluation:</strong> Steps 5-18 can repeat if workflow updates fields.<br>
+        • <strong>Roll-up summary updates cascade:</strong> Child record save can trigger parent's full order of execution.<br>
+        • <strong>Everything before Step 19 is in one transaction:</strong> Any error rolls back the entire operation.<br>
+        • <strong>Post-commit logic runs asynchronously:</strong> Cannot roll back if this fails.
+      </div>
+    </div>
+  </div>
+</div>

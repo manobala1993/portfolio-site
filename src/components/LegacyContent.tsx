@@ -1,0 +1,40 @@
+'use client';
+import { useEffect } from 'react';
+
+declare global {
+  interface Window { initToolkitPage?: () => void; ApiExplorer?: { init: (d: Document) => void }; __tmfScripts?: Record<string, Promise<void>>; }
+}
+
+function loadOnce(src: string): Promise<void> {
+  window.__tmfScripts = window.__tmfScripts || {};
+  if (!window.__tmfScripts[src]) {
+    window.__tmfScripts[src] = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = src; s.async = true; s.onload = () => resolve(); s.onerror = () => reject(new Error('failed to load ' + src));
+      document.head.appendChild(s);
+    });
+  }
+  return window.__tmfScripts[src];
+}
+
+/**
+ * Renders a migrated page body. The HTML was written by the site owner and is bundled at build time, so injecting it is safe.
+ * The old pages drive themselves with inline onclick handlers that call global functions from toolkit.js, so that file is
+ * loaded once and its init hook runs after each client-side navigation.
+ */
+export default function LegacyContent({ html, slug, needsToolkit, needsExplorer }: { html: string; slug: string; needsToolkit?: boolean; needsExplorer?: boolean }) {
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        if (needsToolkit) { await loadOnce('/toolkit.js'); if (alive) window.initToolkitPage?.(); }
+        if (needsExplorer) {
+          if (window.ApiExplorer) { if (alive) window.ApiExplorer.init(document); }
+          else await loadOnce('/api-explorer.js'); // the script starts itself on first load
+        }
+      } catch (e) { console.error(e); }
+    })();
+    return () => { alive = false; };
+  }, [slug, needsToolkit, needsExplorer]);
+  return <div className={`lg pg-${slug}`} dangerouslySetInnerHTML={{ __html: html }} />;
+}

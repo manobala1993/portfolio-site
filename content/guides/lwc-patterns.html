@@ -1,0 +1,302 @@
+<section class="lg-panel" id="lwc">
+
+      
+
+      <!-- LIFECYCLE HOOKS -->
+      <div style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-weight:700;">Component Lifecycle Hooks</div>
+      <div class="lifecycle-grid">
+        <div class="lifecycle-card">
+          <div class="lifecycle-name">constructor()</div>
+          <div class="lifecycle-when">Called when: Component is created (before inserted into DOM)</div>
+          <div class="lifecycle-desc">
+            First hook fired. Component not yet attached to DOM — no access to host element, attributes, or public properties. Cannot access child elements. Must call super() first. Use for initializing component state only.
+          </div>
+          <div class="lifecycle-use">
+            <strong>Use for:</strong> Initialize non-reactive class properties, set default values<br>
+            <strong>Don't:</strong> Access this.template, modify DOM, or call external APIs
+          </div>
+        </div>
+
+        <div class="lifecycle-card">
+          <div class="lifecycle-name">connectedCallback()</div>
+          <div class="lifecycle-when">Called when: Component inserted into DOM</div>
+          <div class="lifecycle-desc">
+            Most important hook for initialization. Component is now in DOM but not yet rendered. Fires every time component is inserted (can fire multiple times if component is moved). Safe to access host element via this.template. Perfect for subscriptions, event listeners, and data fetching.
+          </div>
+          <div class="lifecycle-use">
+            <strong>Use for:</strong> Subscribe to events, fetch initial data, register message channel subscribers, set up event listeners<br>
+            <strong>Example:</strong> Subscribe to Platform Events, Lightning Message Service
+          </div>
+        </div>
+
+        <div class="lifecycle-card">
+          <div class="lifecycle-name">renderedCallback()</div>
+          <div class="lifecycle-when">Called when: Component finishes rendering (after every render)</div>
+          <div class="lifecycle-desc">
+            Fires after every render cycle — can fire multiple times. Component and children are fully rendered. Use sparingly — infinite loops possible if you mutate reactive properties here. Ideal for DOM manipulation, focusing elements, or initializing third-party libraries that require rendered DOM.
+          </div>
+          <div class="lifecycle-use">
+            <strong>Use for:</strong> Focus an input, initialize third-party JS libraries (charts, maps), measure DOM element dimensions<br>
+            <strong>Warning:</strong> Don't update @track/@api properties here (causes re-render loop)
+          </div>
+        </div>
+
+        <div class="lifecycle-card">
+          <div class="lifecycle-name">disconnectedCallback()</div>
+          <div class="lifecycle-when">Called when: Component removed from DOM</div>
+          <div class="lifecycle-desc">
+            Cleanup hook. Fires when component is removed from DOM (navigation, conditional rendering). Essential for preventing memory leaks — unsubscribe from events, clear intervals/timeouts, cancel pending async operations. Does not fire on page refresh (entire page unloads).
+          </div>
+          <div class="lifecycle-use">
+            <strong>Use for:</strong> Unsubscribe from Platform Events, LMS channels, remove event listeners, clear setInterval/setTimeout<br>
+            <strong>Critical:</strong> Always pair connectedCallback subscriptions with disconnectedCallback cleanup
+          </div>
+        </div>
+
+        <div class="lifecycle-card">
+          <div class="lifecycle-name">errorCallback(error, stack)</div>
+          <div class="lifecycle-when">Called when: Error in child component's lifecycle hook or event handler</div>
+          <div class="lifecycle-desc">
+            Error boundary for child components. Catches errors from descendant components, not from the component itself. Use to display fallback UI or log errors to external service. Error propagates up tree — parent's errorCallback catches if child doesn't handle it.
+          </div>
+          <div class="lifecycle-use">
+            <strong>Use for:</strong> Log errors to analytics, display error messages to users, render fallback UI<br>
+            <strong>Note:</strong> Only catches errors in children, not in own component
+          </div>
+        </div>
+      </div>
+
+      <!-- WIRE VS IMPERATIVE -->
+      <div class="code-card">
+        <div class="code-header">
+          <span class="code-label">@wire vs Imperative Apex — When to Use Each</span>
+          <span class="code-tag tag-lwc">Best Practices</span>
+        </div>
+        <pre><span class="cmt">// ── @wire: Use for REACTIVE data that auto-refreshes ──</span>
+<span class="kw">import</span> { wire } <span class="kw">from</span> <span class="str">'lwc'</span>;
+<span class="kw">import</span> getAccounts <span class="kw">from</span> <span class="str">'@salesforce/apex/AccountController.getAccounts'</span>;
+
+<span class="ann">@wire</span>(getAccounts, { status: <span class="str">'$filterStatus'</span> })
+wiredAccounts({ error, data }) {
+    <span class="kw">if</span> (data) {
+        this.accounts = data;
+        this.error = <span class="kw">undefined</span>;
+    } <span class="kw">else if</span> (error) {
+        this.error = error;
+        this.accounts = <span class="kw">undefined</span>;
+    }
+}
+
+<span class="cmt">// When filterStatus changes, @wire automatically re-fetches data
+// Use @wire for: read-only data, lists that update based on filters, dashboard widgets</span>
+
+<span class="cmt">// ── Imperative: Use for USER-TRIGGERED actions (button clicks) ──</span>
+<span class="kw">import</span> createAccount <span class="kw">from</span> <span class="str">'@salesforce/apex/AccountController.createAccount'</span>;
+
+<span class="kw">async</span> <span class="met">handleSave</span>() {
+    this.isLoading = <span class="kw">true</span>;
+    <span class="kw">try</span> {
+        <span class="kw">const</span> result = <span class="kw">await</span> <span class="met">createAccount</span>({ name: this.accountName });
+        this.<span class="met">dispatchEvent</span>(<span class="kw">new</span> ShowToastEvent({ 
+            title: <span class="str">'Success'</span>, 
+            message: <span class="str">'Account created'</span>, 
+            variant: <span class="str">'success'</span> 
+        }));
+        <span class="cmt">// Refresh wire adapter data after mutation</span>
+        <span class="kw">await</span> <span class="met">refreshApex</span>(this.wiredAccountsResult);
+    } <span class="kw">catch</span> (error) {
+        this.<span class="met">handleError</span>(error);
+    } <span class="kw">finally</span> {
+        this.isLoading = <span class="kw">false</span>;
+    }
+}
+
+<span class="cmt">// Use imperative for: DML operations, user-triggered actions, one-time fetches</span></pre>
+      </div>
+
+      <!-- @track DEPRECATION -->
+      <div class="warning-box">
+        <div class="warning-box-title">⚠ @track is Deprecated</div>
+        <div class="warning-box-text">
+          As of Winter '23, <code>@track</code> is no longer needed for primitive reactivity. All fields are reactive by default. Only use <code>@track</code> for objects/arrays when you need to trigger re-render on nested property mutation: <code>this.account.name = 'New'</code> (won't re-render without @track on the object). Best practice: use spread operator to create new object instead of mutating: <code>this.account = {...this.account, name: 'New'}</code> (triggers reactivity without @track).
+        </div>
+      </div>
+
+      <!-- FULL EXAMPLE WITH LIFECYCLE -->
+      <div class="code-card">
+        <div class="code-header">
+          <span class="code-label">accountManager.js — Complete Lifecycle Example</span>
+          <span class="code-tag tag-lwc">LWC</span>
+        </div>
+        <pre><span class="kw">import</span> { LightningElement, api, wire } <span class="kw">from</span> <span class="str">'lwc'</span>;
+<span class="kw">import</span> { getRecord, getFieldValue, updateRecord } <span class="kw">from</span> <span class="str">'lightning/uiRecordApi'</span>;
+<span class="kw">import</span> { refreshApex } <span class="kw">from</span> <span class="str">'@salesforce/apex'</span>;
+<span class="kw">import</span> { ShowToastEvent } <span class="kw">from</span> <span class="str">'lightning/platformShowToastEvent'</span>;
+<span class="kw">import</span> { 
+    subscribe, unsubscribe, onError 
+} <span class="kw">from</span> <span class="str">'lightning/empApi'</span>;
+
+<span class="kw">import</span> NAME_FIELD <span class="kw">from</span> <span class="str">'@salesforce/schema/Account.Name'</span>;
+<span class="kw">import</span> REVENUE_FIELD <span class="kw">from</span> <span class="str">'@salesforce/schema/Account.AnnualRevenue'</span>;
+
+<span class="kw">export default class</span> <span class="cls">AccountManager</span> <span class="kw">extends</span> LightningElement {
+    <span class="ann">@api</span> recordId;
+    wiredAccountResult;
+    platformEventSubscription;
+    isLoading = <span class="kw">false</span>;
+    error;
+
+    <span class="cmt">// ── CONSTRUCTOR: Initialize non-reactive state ──</span>
+    <span class="met">constructor</span>() {
+        <span class="kw">super</span>();
+        <span class="cmt">// Can't access this.template yet</span>
+        this.hasInitialized = <span class="kw">false</span>;
+    }
+
+    <span class="cmt">// ── CONNECTED: Subscribe to Platform Events ──</span>
+    <span class="met">connectedCallback</span>() {
+        this.<span class="met">subscribeToPlatformEvents</span>();
+        this.<span class="met">registerErrorListener</span>();
+    }
+
+    <span class="cmt">// ── WIRE: Reactive data fetching ──</span>
+    <span class="ann">@wire</span>(getRecord, {
+        recordId: <span class="str">'$recordId'</span>,
+        fields: [NAME_FIELD, REVENUE_FIELD]
+    })
+    wiredAccount(result) {
+        this.wiredAccountResult = result;
+        <span class="kw">if</span> (result.error) {
+            this.error = result.error.body.message;
+        }
+    }
+
+    <span class="cmt">// ── RENDERED: DOM is ready, focus input if first render ──</span>
+    <span class="met">renderedCallback</span>() {
+        <span class="kw">if</span> (!this.hasInitialized) {
+            <span class="kw">const</span> input = this.template.<span class="met">querySelector</span>(<span class="str">'lightning-input'</span>);
+            <span class="kw">if</span> (input) {
+                input.<span class="met">focus</span>();
+                this.hasInitialized = <span class="kw">true</span>;
+            }
+        }
+    }
+
+    <span class="cmt">// ── DISCONNECTED: Cleanup subscriptions ──</span>
+    <span class="met">disconnectedCallback</span>() {
+        <span class="kw">if</span> (this.platformEventSubscription) {
+            <span class="met">unsubscribe</span>(this.platformEventSubscription, response => {
+                console.<span class="met">log</span>(<span class="str">'Unsubscribed from Platform Event'</span>);
+            });
+        }
+    }
+
+    <span class="cmt">// ── ERROR BOUNDARY: Catch errors from child components ──</span>
+    <span class="met">errorCallback</span>(error, stack) {
+        console.<span class="met">error</span>(<span class="str">'Error from child component:'</span>, error, stack);
+        this.error = <span class="str">'Something went wrong. Please refresh.'</span>;
+    }
+
+    <span class="cmt">// ── GETTERS: Computed properties ──</span>
+    <span class="kw">get</span> accountName() {
+        <span class="kw">return</span> <span class="met">getFieldValue</span>(this.wiredAccountResult.data, NAME_FIELD);
+    }
+
+    <span class="kw">get</span> hasError() {
+        <span class="kw">return</span> !!this.error;
+    }
+
+    <span class="cmt">// ── PLATFORM EVENTS: Subscribe in connected, unsubscribe in disconnected ──</span>
+    <span class="met">subscribeToPlatformEvents</span>() {
+        <span class="kw">const</span> channelName = <span class="str">'/event/Account_Updated__e'</span>;
+        <span class="met">subscribe</span>(channelName, -<span class="num">1</span>, response => {
+            <span class="kw">const</span> payload = response.data.payload;
+            <span class="kw">if</span> (payload.Account_Id__c === this.recordId) {
+                <span class="met">refreshApex</span>(this.wiredAccountResult);
+            }
+        }).<span class="met">then</span>(subscription => {
+            this.platformEventSubscription = subscription;
+        });
+    }
+
+    <span class="met">registerErrorListener</span>() {
+        <span class="met">onError</span>(error => {
+            console.<span class="met">error</span>(<span class="str">'Platform Event Error:'</span>, error);
+        });
+    }
+
+    <span class="cmt">// ── USER ACTIONS: Imperative Apex calls ──</span>
+    <span class="kw">async</span> <span class="met">handleSave</span>() {
+        this.isLoading = <span class="kw">true</span>;
+        <span class="kw">try</span> {
+            <span class="kw">const</span> fields = { Id: this.recordId, Name: this.accountName };
+            <span class="kw">await</span> <span class="met">updateRecord</span>({ fields });
+            <span class="kw">await</span> <span class="met">refreshApex</span>(this.wiredAccountResult);
+            this.<span class="met">dispatchEvent</span>(<span class="kw">new</span> ShowToastEvent({
+                title: <span class="str">'Success'</span>,
+                message: <span class="str">'Account updated'</span>,
+                variant: <span class="str">'success'</span>
+            }));
+        } <span class="kw">catch</span> (error) {
+            this.error = error.body.message;
+        } <span class="kw">finally</span> {
+            this.isLoading = <span class="kw">false</span>;
+        }
+    }
+}</pre>
+      </div>
+
+      <!-- PERFORMANCE BEST PRACTICES -->
+      <div class="code-card">
+        <div class="code-header">
+          <span class="code-label">Performance & Memory Best Practices</span>
+          <span class="code-tag tag-info">Optimization</span>
+        </div>
+        <pre><span class="cmt">// ── 1. Use getters for computed properties (cached until dependency changes) ──</span>
+<span class="kw">get</span> filteredAccounts() {
+    <span class="kw">return</span> this.accounts.filter(a => a.AnnualRevenue > <span class="num">1000000</span>);
+}
+<span class="cmt">// Better than computing in template: {filteredAccounts} vs {accounts.filter(...)}</span>
+
+<span class="cmt">// ── 2. Debounce user input to reduce server calls ──</span>
+<span class="met">handleSearchChange</span>(event) {
+    window.<span class="met">clearTimeout</span>(this.delayTimeout);
+    <span class="kw">const</span> searchKey = event.target.value;
+    this.delayTimeout = <span class="met">setTimeout</span>(() => {
+        this.searchKey = searchKey;  <span class="cmt">// This triggers @wire re-fetch</span>
+    }, <span class="num">300</span>);
+}
+
+<span class="cmt">// ── 3. Use if:true/if:false for conditional rendering (not display: none) ──</span>
+<span class="cmt">// ✓ GOOD: Component not created at all if condition false</span>
+<span class="op">&lt;</span><span class="cls">template</span> lwc:if={showDetails}<span class="op">&gt;</span>
+    <span class="op">&lt;</span>c-expensive-component<span class="op">&gt;&lt;/</span>c-expensive-component<span class="op">&gt;</span>
+<span class="op">&lt;/</span><span class="cls">template</span><span class="op">&gt;</span>
+<span class="cmt">// ✗ BAD: Component created but hidden (wastes memory)</span>
+<span class="op">&lt;</span><span class="kw">div</span> style={hideStyle}<span class="op">&gt;</span><span class="op">&lt;</span>c-expensive-component<span class="op">&gt;&lt;/</span>c-expensive-component<span class="op">&gt;&lt;/</span><span class="kw">div</span><span class="op">&gt;</span>
+
+<span class="cmt">// ── 4. Avoid renderedCallback infinite loops ──</span>
+<span class="met">renderedCallback</span>() {
+    <span class="cmt">// ✗ BAD: Causes infinite re-render</span>
+    <span class="cmt">// this.count++;</span>
+    
+    <span class="cmt">// ✓ GOOD: Use flag to run only once</span>
+    <span class="kw">if</span> (!this.chartInitialized) {
+        this.<span class="met">initializeChart</span>();
+        this.chartInitialized = <span class="kw">true</span>;
+    }
+}
+
+<span class="cmt">// ── 5. Clean up in disconnectedCallback to prevent memory leaks ──</span>
+<span class="met">connectedCallback</span>() {
+    this.intervalId = <span class="met">setInterval</span>(() => this.<span class="met">refreshData</span>(), <span class="num">5000</span>);
+}
+<span class="met">disconnectedCallback</span>() {
+    <span class="kw">if</span> (this.intervalId) {
+        <span class="met">clearInterval</span>(this.intervalId);
+    }
+}</pre>
+      </div>
+
+    
+    </section>

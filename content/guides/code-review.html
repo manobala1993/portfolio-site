@@ -1,0 +1,48 @@
+<section class="lg-panel" id="review">
+
+      
+
+      <ul class="checklist">
+        <li class="check-item">
+          <span class="check-icon pass">✓</span>
+          <div><strong>No SOQL/DML inside loops.</strong> All queries are before loops; results stored in Maps for O(1) access inside loop bodies.</div>
+        </li>
+        <li class="check-item">
+          <span class="check-icon pass">✓</span>
+          <div><strong>Trigger is thin.</strong> Zero business logic in .trigger file — all work delegated to a handler class.</div>
+        </li>
+        <li class="check-item">
+          <span class="check-icon pass">✓</span>
+          <div><strong>Code handles bulk.</strong> All methods accept List/Map arguments. Nothing assumes Trigger.new has exactly 1 record.</div>
+        </li>
+        <li class="check-item">
+          <span class="check-icon pass">✓</span>
+          <div><strong>Error handling is present.</strong> Database.SaveResult errors are checked; exceptions are caught and logged — not swallowed silently.</div>
+        </li>
+        <li class="check-item">
+          <span class="check-icon pass">✓</span>
+          <div><strong>Tests use @TestSetup</strong> and cover negative cases (bulk of 200, exceptions, partial failures). Assert on specifics, not just "no exception".</div>
+        </li>
+        <li class="check-item">
+          <span class="check-icon warn">⚠</span>
+          <div><strong>Review sharing model.</strong> Does the class need <code>with sharing</code> or <code>without sharing</code>? Is it intentional?</div>
+        </li>
+        <li class="check-item">
+          <span class="check-icon warn">⚠</span>
+          <div><strong>Callout + DML ordering.</strong> If method does callouts AND DML, callouts must complete before any DML (or use @future).</div>
+        </li>
+        <li class="check-item">
+          <span class="check-icon warn">⚠</span>
+          <div><strong>No hardcoded IDs.</strong> RecordTypeId, ProfileId, etc. must be queried by DeveloperName — not hardcoded org-specific IDs.</div>
+        </li>
+        <li class="check-item">
+          <span class="check-icon fail">✗</span>
+          <div><strong>No String.format SOQL.</strong> Dynamic SOQL must sanitize inputs with <code>String.escapeSingleQuotes()</code> to prevent injection.</div>
+        </li>
+        <li class="check-item">
+          <span class="check-icon fail">✗</span>
+          <div><strong>No SELECT *.</strong> Always specify exact fields. Wildcard queries are not supported and specifying all fields causes unnecessary data transfer.</div>
+        </li>
+      </ul>
+    
+    </section>

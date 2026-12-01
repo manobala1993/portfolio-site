@@ -1,0 +1,186 @@
+<section class="lg-panel" id="apex-builder">
+
+      
+
+      <!-- TEMPLATE SELECTION -->
+      <div style="margin-bottom: 28px;">
+        <div style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-weight:700;">Select Template</div>
+        <div class="template-grid">
+          <div class="template-card selected" onclick="selectTemplate('service', this)">
+            <div class="template-icon">🔧</div>
+            <div class="template-name">Service Class</div>
+            <div class="template-desc">Business logic layer with bulkified methods for record processing. Invoked from triggers or controllers.</div>
+            <div class="template-badge">COMMON</div>
+          </div>
+          <div class="template-card" onclick="selectTemplate('batch', this)">
+            <div class="template-icon">📦</div>
+            <div class="template-name">Batch Apex</div>
+            <div class="template-desc">Process large datasets asynchronously. Implements Database.Batchable with start, execute, finish.</div>
+            <div class="template-badge">ASYNC</div>
+          </div>
+          <div class="template-card" onclick="selectTemplate('rest', this)">
+            <div class="template-icon">🌐</div>
+            <div class="template-name">REST Endpoint</div>
+            <div class="template-desc">@RestResource class with GET, POST, PATCH, DELETE methods for custom API.</div>
+            <div class="template-badge">API</div>
+          </div>
+          <div class="template-card" onclick="selectTemplate('queueable', this)">
+            <div class="template-icon">⚡</div>
+            <div class="template-name">Queueable</div>
+            <div class="template-desc">Async job with chaining support. Better than @future for complex workflows.</div>
+            <div class="template-badge">ASYNC</div>
+          </div>
+          <div class="template-card" onclick="selectTemplate('controller', this)">
+            <div class="template-icon">🎮</div>
+            <div class="template-name">LWC Controller</div>
+            <div class="template-desc">Backend Apex class with @AuraEnabled methods for Lightning Web Components.</div>
+            <div class="template-badge">LWC</div>
+          </div>
+          <div class="template-card" onclick="selectTemplate('scheduler', this)">
+            <div class="template-icon">⏰</div>
+            <div class="template-name">Schedulable</div>
+            <div class="template-desc">Scheduled Apex job with cron expression support. Runs on a schedule.</div>
+            <div class="template-badge">ASYNC</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONFIGURATION -->
+      <div class="config-section">
+        <div class="config-title">Class Configuration</div>
+        <div class="config-row">
+          <div class="field-group">
+            <label class="field-label">Class Name</label>
+            <input class="field-input" id="apex-class-name" value="AccountService" placeholder="e.g., AccountService">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Description</label>
+            <input class="field-input" id="apex-class-desc" value="Handles Account business logic" placeholder="Brief description">
+          </div>
+        </div>
+        <div class="config-row">
+          <div class="field-group">
+            <label class="field-label">Sharing Mode</label>
+            <select class="field-select" id="apex-sharing">
+              <option value="with sharing">with sharing (enforces user permissions)</option>
+              <option value="without sharing">without sharing (system context)</option>
+              <option value="inherited sharing">inherited sharing (defer to caller)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Access Modifier</label>
+            <select class="field-select" id="apex-access">
+              <option value="public">public</option>
+              <option value="global">global (for managed packages / webservices)</option>
+            </select>
+          </div>
+        </div>
+        <div class="config-row full">
+          <div class="field-group">
+            <label class="field-label">Features</label>
+            <div class="checkbox-group">
+              <div class="checkbox-item">
+                <input type="checkbox" id="feat-error" checked>
+                <label for="feat-error">Error Handling</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="feat-limits" checked>
+                <label for="feat-limits">Governor Limit Checks</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="feat-logging">
+                <label for="feat-logging">Debug Logging</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="feat-test">
+                <label for="feat-test">Generate Test Class</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- METHOD BUILDER (for Service Class template) -->
+      <div class="config-section" id="method-config" style="display:block;">
+        <div class="config-title">Methods</div>
+        <div class="method-list" id="method-list">
+          <div class="method-item">
+            <div class="method-sig">public static void enrichAccounts(List&lt;Account&gt; accounts)</div>
+            <button class="method-remove" onclick="removeMethod(this)">REMOVE</button>
+          </div>
+        </div>
+        <button class="add-method-btn" onclick="addMethod()">+ Add Method</button>
+      </div>
+
+      <!-- OBJECT SELECTION (for Batch template) -->
+      <div class="config-section" id="batch-config" style="display:none;">
+        <div class="config-title">Batch Configuration</div>
+        <div class="config-row">
+          <div class="field-group">
+            <label class="field-label">Target Object</label>
+            <select class="field-select" id="batch-object">
+              <option value="Account">Account</option>
+              <option value="Contact">Contact</option>
+              <option value="Opportunity">Opportunity</option>
+              <option value="Lead">Lead</option>
+              <option value="Case">Case</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Batch Size</label>
+            <input class="field-input" type="number" id="batch-size" value="200" min="1" max="2000">
+          </div>
+        </div>
+      </div>
+
+      <!-- REST ENDPOINT CONFIG -->
+      <div class="config-section" id="rest-config" style="display:none;">
+        <div class="config-title">REST Endpoint Configuration</div>
+        <div class="config-row full">
+          <div class="field-group">
+            <label class="field-label">URL Mapping</label>
+            <input class="field-input" id="rest-url" value="/v1/accounts/*" placeholder="/v1/resource/*">
+          </div>
+        </div>
+        <div class="config-row full">
+          <div class="field-group">
+            <label class="field-label">HTTP Methods</label>
+            <div class="checkbox-group">
+              <div class="checkbox-item">
+                <input type="checkbox" id="http-get" checked>
+                <label for="http-get">GET</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="http-post" checked>
+                <label for="http-post">POST</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="http-patch">
+                <label for="http-patch">PATCH</label>
+              </div>
+              <div class="checkbox-item">
+                <input type="checkbox" id="http-delete">
+                <label for="http-delete">DELETE</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GENERATE BUTTON -->
+      <button class="generate-btn" onclick="generateApexClass()">Generate Apex Class →</button>
+
+      <!-- OUTPUT -->
+      <div class="code-card" style="margin-top:24px;">
+        <div class="code-header">
+          <span class="code-label">Generated Apex Code</span>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="code-tag tag-apex">Apex</span>
+            <button class="copy-btn" id="copy-apex-btn" onclick="copyApexCode()">COPY</button>
+          </div>
+        </div>
+        <pre id="apex-output" style="max-height:500px;overflow-y:auto;"><span class="cmt">// Click "Generate Apex Class →" to create your code</span></pre>
+      </div>
+
+    
+    </section>

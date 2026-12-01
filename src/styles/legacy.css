@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Skin for the migrated tool and guide pages (.lg wrapper).
+   The page-specific CSS in src/styles/legacy/*.css still uses the old variable
+   names (--bg, --surface, --sf-blue, ...). They are re-pointed here at the new
+   design tokens, so dark/light and the glass look apply to every migrated page.
+   `.lg.lg` doubles the specificity so these rules beat the per-page CSS.
+   ========================================================================== */
+
+.lg {
+  --lg-field: rgba(255, 255, 255, 0.07);
+  --bg: var(--code-bg);
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface2: rgba(255, 255, 255, 0.04);
+  --border: var(--line);
+  --sf-blue: var(--accent);
+  --sf-cloud: #032d60;
+  --sf-lightning: var(--warn);
+  --sf-green: var(--ok);
+  --sf-red: var(--bad);
+  --sf-purple: var(--accent-2);
+  --info: var(--accent-2);
+  --mono: var(--font-mono);
+  --display: var(--font-sans);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--text);
+}
+html[data-theme='light'] .lg { --lg-field: rgba(255, 255, 255, 0.85); --surface: rgba(255, 255, 255, 0.6); --surface2: rgba(20, 40, 90, 0.04); }
+
+.lg .lg-panel { display: block; }
+
+/* surfaces */
+.lg.lg .limit-row, .lg.lg .pattern-card, .lg.lg .meta-card, .lg.lg .lifecycle-card, .lg.lg .template-card,
+.lg.lg .edge-case-card, .lg.lg .code-card, .lg.lg .api-card, .lg.lg .decision-option, .lg.lg .compare-table,
+.lg.lg .soql-builder, .lg.lg .info-box, .lg.lg .warning-box, .lg.lg .int-node, .lg.lg .config-section,
+.lg.lg .best-practice-section, .lg.lg .bp-item, .lg.lg .flow-step, .lg.lg .checkbox-item, .lg.lg .resp,
+.lg.lg .status-strip, .lg.lg .scenario-card {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--hl), var(--shadow-sm);
+}
+.lg.lg .pattern-card, .lg.lg .meta-card, .lg.lg .lifecycle-card, .lg.lg .template-card, .lg.lg .decision-option, .lg.lg .api-card {
+  transition: transform 0.3s var(--ease), box-shadow 0.3s, border-color 0.3s;
+}
+.lg.lg .pattern-card:hover, .lg.lg .meta-card:hover, .lg.lg .lifecycle-card:hover, .lg.lg .template-card:hover, .lg.lg .decision-option:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
+}
+.lg.lg .code-card, .lg.lg .api-card { overflow: hidden; }
+
+/* code */
+.lg.lg pre, .lg.lg .soql-output, .lg.lg .snip-body, .lg.lg .resp-body {
+  background: var(--code-bg);
+  color: var(--code-text);
+  font-family: var(--font-mono);
+  border-radius: 0;
+  border: none;
+}
+.lg.lg .soql-output { padding: 16px 18px; min-height: 52px; letter-spacing: 0; }
+.lg.lg pre { padding: 18px 20px; overflow-x: auto; }
+.lg.lg .cmt { color: #7f93b5; }
+.lg.lg .kw { color: #7cc4ff; }
+.lg.lg .str { color: #8ee0a4; }
+.lg.lg .cls { color: #f5a8e8; }
+.lg.lg .ann { color: #ffcf8a; }
+.lg.lg .num { color: #ffcf8a; }
+.lg.lg .op { color: #b9c8e6; }
+.lg.lg .code-header { background: transparent; border-bottom: 1px solid var(--line); }
+
+/* controls */
+.lg.lg .field-input, .lg.lg .field-select, .lg.lg .search-input, .lg.lg .url-input,
+.lg.lg input[type='text'], .lg.lg input[type='search'], .lg.lg input[type='number'], .lg.lg select, .lg.lg textarea {
+  background: var(--lg-field);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  font-family: var(--font-mono);
+  outline: none;
+}
+.lg.lg .field-select option { background: var(--bg-2); color: var(--text); }
+.lg.lg .field-input:focus, .lg.lg .field-select:focus, .lg.lg .search-input:focus, .lg.lg input:focus, .lg.lg select:focus, .lg.lg textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.lg.lg .chip, .lg.lg .tab-pill, .lg.lg .snip-tab, .lg.lg .solution-tab, .lg.lg .copy-btn, .lg.lg .code-tag {
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--glass);
+  color: var(--text-2);
+  box-shadow: var(--hl);
+  transition: all 0.2s;
+}
+.lg.lg .chip:hover, .lg.lg .tab-pill:hover, .lg.lg .snip-tab:hover, .lg.lg .solution-tab:hover, .lg.lg .copy-btn:hover { color: var(--text); border-color: var(--accent); }
+.lg.lg .chip[aria-pressed='true'], .lg.lg .tab-pill.active, .lg.lg .snip-tab.active, .lg.lg .snip-tab[aria-selected='true'], .lg.lg .solution-tab.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+.lg.lg .gen-btn, .lg.lg .generate-btn, .lg.lg .add-method-btn, .lg.lg .try-row button {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 78%, #fff), var(--accent));
+  color: var(--accent-ink);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.55), 0 8px 22px color-mix(in srgb, var(--accent) 38%, transparent);
+  transition: transform 0.2s, filter 0.2s;
+}
+.lg.lg .gen-btn:hover, .lg.lg .generate-btn:hover, .lg.lg .add-method-btn:hover, .lg.lg .try-row button:hover { filter: brightness(1.08); transform: translateY(-2px); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 78%, #fff), var(--accent)); }
+.lg.lg .field-label, .lg.lg .section-label { color: var(--muted); letter-spacing: 0.1em; }
+.lg.lg h1, .lg.lg h2, .lg.lg h3, .lg.lg h4 { letter-spacing: -0.01em; }
+.lg.lg p { color: inherit; margin-bottom: 0; }
+
+/* the Order of Execution page ships its own big page header + container */
+.lg .container { max-width: none; padding: 0; }
+.lg .diagram-container { margin: 0 auto; }
+
+/* API Explorer */
+.lg .api-list { display: grid; gap: 12px; }
+.lg.lg .badge, .lg.lg .template-badge, .lg.lg .verdict-badge { border-radius: 999px; }
+.lg.lg .status-strip { padding: 12px 18px; margin-bottom: 18px; }
+.lg .load-error { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line-strong); background: var(--glass); }
+
+/* scrollbars */
+.lg ::-webkit-scrollbar { height: 10px; width: 10px; }
+.lg ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+
+/* Order of Execution ships a light, self-contained design; blend it into the glass shell */
+.lg.pg-order-of-execution .diagram-container { background: transparent; box-shadow: none; padding: 20px 0; }
+.lg.pg-order-of-execution .step-content { background: var(--glass); border: 1px solid var(--line); box-shadow: var(--hl), var(--shadow-sm); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.lg.pg-order-of-execution .step-title { color: var(--text); }
+.lg.pg-order-of-execution .step-description { color: var(--text-2); }

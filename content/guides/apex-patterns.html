@@ -1,0 +1,131 @@
+<section class="lg-panel" id="apex">
+
+      
+
+      <div class="pattern-grid">
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">✅ Bulkified Service Class</span>
+            <div style="display:flex;gap:8px">
+              <span class="code-tag tag-good">GOOD</span>
+              <span class="code-tag tag-apex">Apex</span>
+            </div>
+          </div>
+          <pre><span class="ann">public class</span> <span class="cls">AccountService</span> {
+
+    <span class="cmt">// One SOQL for the entire batch — never query inside a loop</span>
+    <span class="kw">public static void</span> <span class="met">enrichAccounts</span>(List&lt;<span class="cls">Account</span>&gt; accounts) {
+        Set&lt;<span class="cls">Id</span>&gt; accountIds = <span class="kw">new</span> <span class="cls">Set</span>&lt;<span class="cls">Id</span>&gt;();
+        <span class="kw">for</span> (<span class="cls">Account</span> acc : accounts) {
+            accountIds.<span class="met">add</span>(acc.Id);
+        }
+
+        <span class="cmt">// Aggregate child data in one query</span>
+        Map&lt;<span class="cls">Id</span>, <span class="cls">AggregateResult</span>[]&gt; oppMap = <span class="kw">new</span> Map&lt;<span class="cls">Id</span>, <span class="cls">AggregateResult</span>[]&gt;();
+        <span class="kw">for</span> (<span class="cls">AggregateResult</span> ar : [
+            <span class="kw">SELECT</span> AccountId, <span class="kw">COUNT</span>(Id) cnt, <span class="kw">SUM</span>(Amount) total
+            <span class="kw">FROM</span> <span class="cls">Opportunity</span>
+            <span class="kw">WHERE</span> AccountId <span class="kw">IN</span> :accountIds
+            <span class="kw">AND</span> StageName = <span class="str">'Closed Won'</span>
+            <span class="kw">GROUP BY</span> AccountId
+        ]) {
+            <span class="cls">Id</span> accId = (<span class="cls">Id</span>) ar.<span class="met">get</span>(<span class="str">'AccountId'</span>);
+            <span class="kw">if</span> (!oppMap.<span class="met">containsKey</span>(accId)) {
+                oppMap.<span class="met">put</span>(accId, <span class="kw">new</span> <span class="cls">AggregateResult</span>[]{});
+            }
+            oppMap.<span class="met">get</span>(accId).<span class="met">add</span>(ar);
+        }
+
+        List&lt;<span class="cls">Account</span>&gt; toUpdate = <span class="kw">new</span> List&lt;<span class="cls">Account</span>&gt;();
+        <span class="kw">for</span> (<span class="cls">Account</span> acc : accounts) {
+            <span class="kw">if</span> (oppMap.<span class="met">containsKey</span>(acc.Id)) {
+                <span class="cls">AggregateResult</span> ar = oppMap.<span class="met">get</span>(acc.Id)[<span class="num">0</span>];
+                acc.NumberOfEmployees = (Integer) ar.<span class="met">get</span>(<span class="str">'cnt'</span>);
+                toUpdate.<span class="met">add</span>(acc);
+            }
+        }
+
+        <span class="cmt">// Database.update with allOrNone=false for partial success</span>
+        List&lt;<span class="cls">Database.SaveResult</span>&gt; results =
+            Database.<span class="met">update</span>(toUpdate, <span class="kw">false</span>);
+
+        <span class="cls">ErrorHandler</span>.<span class="met">logSaveResults</span>(results, toUpdate);
+    }
+}</pre>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">❌ Anti-Pattern: SOQL In Loop</span>
+            <div style="display:flex;gap:8px">
+              <span class="code-tag tag-warn">AVOID</span>
+              <span class="code-tag tag-apex">Apex</span>
+            </div>
+          </div>
+          <pre><span class="cmt">// ❌ This hits governor limits at just 101 records!</span>
+<span class="kw">for</span> (<span class="cls">Account</span> acc : accounts) {
+    List&lt;<span class="cls">Contact</span>&gt; contacts = [
+        <span class="kw">SELECT</span> Id, Name <span class="kw">FROM</span> Contact
+        <span class="kw">WHERE</span> AccountId = :acc.Id   <span class="cmt">// SOQL inside a loop!</span>
+    ];
+    acc.Description = <span class="str">'Has '</span> + contacts.<span class="met">size</span>() + <span class="str">' contacts'</span>;
+}
+
+<span class="cmt">// ✅ Fix: query once, use a Map for O(1) lookups</span>
+Map&lt;<span class="cls">Id</span>, List&lt;<span class="cls">Contact</span>&gt;&gt; contactsByAccount = <span class="kw">new</span> Map&lt;<span class="cls">Id</span>, List&lt;<span class="cls">Contact</span>&gt;&gt;();
+<span class="kw">for</span> (<span class="cls">Contact</span> c : [
+    <span class="kw">SELECT</span> Id, AccountId <span class="kw">FROM</span> Contact
+    <span class="kw">WHERE</span> AccountId <span class="kw">IN</span> :accountIds
+]) {
+    <span class="kw">if</span> (!contactsByAccount.<span class="met">containsKey</span>(c.AccountId))
+        contactsByAccount.<span class="met">put</span>(c.AccountId, <span class="kw">new</span> List&lt;<span class="cls">Contact</span>&gt;());
+    contactsByAccount.<span class="met">get</span>(c.AccountId).<span class="met">add</span>(c);
+}</pre>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Batch Apex — Chunked Processing</span>
+            <div style="display:flex;gap:8px">
+              <span class="code-tag tag-info">Pattern</span>
+              <span class="code-tag tag-apex">Apex</span>
+            </div>
+          </div>
+          <pre><span class="ann">global class</span> <span class="cls">AccountBatch</span> <span class="kw">implements</span> Database.<span class="cls">Batchable</span>&lt;<span class="cls">sObject</span>&gt;,
+                                                    Database.<span class="cls">Stateful</span> {
+
+    <span class="kw">global</span> Integer processedCount = <span class="num">0</span>;  <span class="cmt">// Stateful across chunks</span>
+
+    <span class="kw">global</span> Database.<span class="cls">QueryLocator</span> <span class="met">start</span>(Database.<span class="cls">BatchableContext</span> bc) {
+        <span class="kw">return</span> Database.<span class="met">getQueryLocator</span>([
+            <span class="kw">SELECT</span> Id, Name, AnnualRevenue
+            <span class="kw">FROM</span> Account
+            <span class="kw">WHERE</span> AnnualRevenue &gt; <span class="num">0</span>
+        ]);
+    }
+
+    <span class="kw">global void</span> <span class="met">execute</span>(Database.<span class="cls">BatchableContext</span> bc,
+                          List&lt;<span class="cls">Account</span>&gt; scope) {
+        <span class="cmt">// scope size = batchSize (default 200, max 2000)</span>
+        List&lt;<span class="cls">Account</span>&gt; toUpdate = <span class="kw">new</span> List&lt;<span class="cls">Account</span>&gt;();
+        <span class="kw">for</span> (<span class="cls">Account</span> acc : scope) {
+            acc.Rating = acc.AnnualRevenue > <span class="num">1000000</span> ? <span class="str">'Hot'</span> : <span class="str">'Warm'</span>;
+            toUpdate.<span class="met">add</span>(acc);
+        }
+        <span class="met">update</span> toUpdate;
+        processedCount += scope.<span class="met">size</span>();
+    }
+
+    <span class="kw">global void</span> <span class="met">finish</span>(Database.<span class="cls">BatchableContext</span> bc) {
+        System.<span class="met">debug</span>(<span class="str">'Processed: '</span> + processedCount + <span class="str">' records'</span>);
+        <span class="cmt">// Chain another batch or send notification</span>
+    }
+}
+
+<span class="cmt">// Execute: Database.executeBatch(new AccountBatch(), 200);</span></pre>
+        </div>
+
+      </div>
+    
+    </section>

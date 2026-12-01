@@ -1,79 +1,58 @@
-# portfolio-site
+# The Mule Force
 
-Source of [www.themuleforce.dev](https://www.themuleforce.dev/): plain HTML, CSS and JavaScript served by GitHub Pages from the `main` branch. There is no build step; a page is live as soon as it is on `main`.
+Source of [www.themuleforce.dev](https://www.themuleforce.dev/): free tools and guides for MuleSoft and Salesforce developers.
+
+Built with **Next.js (App Router) as a fully static export**: no server, no database, hosted on GitHub Pages.
+
+## Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # static site in ./out
+```
 
 ## What is where
 
 | Path | What it is |
 | --- | --- |
-| `index.html`, `categories.html`, `about.html`, `contact.html`, `privacy.html` | Home, the topic hub, and the site pages. |
-| `blog/` | Articles. |
-| `soql-builder.html`, `apex-builder.html`, `governor-limits.html` and the other tool and reference pages | The SF Dev Toolkit. Each page has its own inline CSS and shares `toolkit.js` (theme toggle, tabs, copy buttons, the builders). |
-| `api-explorer.html`, `api-explorer.js`, `data/`, `scripts/`, `.github/workflows/` | The Free API Explorer, described below. |
+| `src/app/` | Routes: home, `/tools`, `/tools/[slug]`, `/guides`, `/guides/[slug]`, about, contact, privacy, 404. |
+| `src/components/` | Header, footer, ⌘K command palette, theme toggle, dashboard, guides filter, reading progress, TOC. |
+| `src/styles/globals.css` | The design system: tokens, glass surfaces, light and dark themes. Change colours here. |
+| `src/styles/legacy.css`, `src/styles/legacy/*.css` | Skin and per-page CSS for the migrated tool and guide pages. |
+| `src/lib/registry.ts` | The list of tools and guides (titles, tags, reading time). **Add a new page here first.** |
+| `src/lib/site.ts` | Site name, links, and `contactEmail` (set it to show an Email button on the Contact page). |
+| `content/tools`, `content/guides` | Page bodies, as HTML fragments migrated from the old pages. |
+| `public/toolkit.js`, `public/api-explorer.js` | Behaviour of the SOQL/Apex builders and the API Explorer. |
+| `public/extras/` | Earlier standalone utilities (PDF editor, timesheet, budget, solar, tech), unchanged. |
+| `public/*.html`, `public/blog/` | Tiny redirect pages so old links (`/soql-builder.html`, ...) still land in the right place. |
+| `data/`, `scripts/`, `.github/workflows/api-check.yml` | The API Explorer catalog and its nightly status check (see below). |
+
+## Adding content
+
+- **A guide:** add an entry to `GUIDES` in `src/lib/registry.ts` and an HTML file `content/guides/<slug>.html`. Plain article HTML (`h2`, `p`, `pre`, `.info-box`, `.warning-box`) is styled automatically when `source: 'article'`.
+- **A tool:** add an entry to `TOOLS` and `content/tools/<slug>.html`. For a new React tool, create a component and render it from `src/app/tools/[slug]/page.tsx`.
+
+## Deploying
+
+`.github/workflows/deploy.yml` builds and publishes `out/` on every push to `main`.
+One-time: **Settings → Pages → Build and deployment → Source: GitHub Actions**. The `CNAME` file in `public/` keeps the custom domain.
 
 ## Free API Explorer
 
-A catalog of public APIs that need no sign-up. Each one shows whether it answered last night, whether a browser is allowed to call it, and whether it needs a key. Each has a Try it box and ready-to-paste cURL, JavaScript, Apex and Mule 4 code.
+A catalog of public APIs that need no sign-up, with a nightly status check, a Try it box, and cURL / JavaScript / Apex / Mule 4 snippets.
 
 | File | What it does |
 | --- | --- |
-| `api-explorer.html` | The page. |
-| `api-explorer.js` | Its code. No dependencies. |
-| `data/apis.json` | The catalog: one entry per API. |
-| `data/LICENSE-public-api-lists.txt` | MIT licence of the list the catalog was started from. |
-| `scripts/check-apis.mjs` | The status checker. Node 18 or newer, no dependencies. |
-| `scripts/run-check.sh` | Runs the checker and publishes its result. |
-| `.github/workflows/api-check.yml` | Runs that script every day at 09:17 UTC, or on demand. |
+| `content/tools/api-explorer.html` + `public/api-explorer.js` | The page and its code (no dependencies). |
+| `data/apis.json` | The catalog. `npm run build` copies it to `public/data/` so the site and the checker share one file. |
+| `scripts/check-apis.mjs`, `scripts/run-check.sh` | The status checker (Node 18+, no dependencies). |
+| `.github/workflows/api-check.yml` | Runs the checker daily at 09:17 UTC, or on demand. |
 
-### How the pieces fit
+The workflow publishes `status.json` to an `api-status` branch (one commit, replaced each run); the page reads it from `raw.githubusercontent.com` and falls back to the catalog's own labels if it is missing. If the run fails at the push step, set **Settings → Actions → General → Workflow permissions** to *Read and write*.
 
-1. The workflow runs `scripts/run-check.sh`, which makes each API's sample request from GitHub's servers and writes down what came back (status, speed, whether the body had the expected fields, the CORS header, whether it looks like it wants a key). Thirty days of history are kept per API.
-2. The result is published as `status.json` on a branch named `api-status`. That branch holds one commit and is replaced on every run, so the repository does not grow.
-3. The page loads the catalog from the site and `status.json` from `raw.githubusercontent.com`. If the status file is missing or late, the page still works and falls back to the labels in the catalog.
+To add an API, add an object to `apis` in `data/apis.json`, then run `node scripts/check-apis.mjs --validate`.
 
-The status goes on its own branch because a commit pushed by a workflow with the built-in token does not start a GitHub Pages build, so a daily commit to `main` would never reach the live site.
-
-### Turn the nightly check on
-
-1. Get these files onto `main`.
-2. On GitHub, open **Actions**, choose **API status check**, and press **Run workflow**. The first run creates the `api-status` branch.
-3. If the run fails at the push step, open **Settings**, then **Actions**, then **General**, and under **Workflow permissions** choose **Read and write permissions**.
-4. Read the first run's log. Any API marked `DOWN` has a wrong or moved sample URL (or was down that minute): fix `request.url` in `data/apis.json`.
-
-GitHub turns off scheduled workflows in a public repository after 60 days with no repository activity. If the page says the last check is old and the nightly job may be paused, open the Actions tab and re-enable the workflow (any push also resets the clock).
-
-### Run it on your own machine
-
-```sh
-# See the page. Opening the file directly will not work: browsers block its data file.
-python3 -m http.server          # then open http://localhost:8000/api-explorer.html
-
-# Check the catalog file only, no requests
-node scripts/check-apis.mjs --validate
-
-# Check the APIs and keep the result here instead of publishing it
-NO_PUBLISH=1 bash scripts/run-check.sh                          # writes ./status.json (git-ignored)
-NO_PUBLISH=1 CHECK_ARGS="--only nager-date" bash scripts/run-check.sh
-
-node scripts/check-apis.mjs --help
-```
-
-### Add an API
-
-Add an object to `apis` in `data/apis.json`, then run `node scripts/check-apis.mjs --validate`.
-
-| Field | Meaning |
-| --- | --- |
-| `id` | Lower case letters, digits and dashes. Used in the page link, `#api-<id>`. |
-| `name`, `category`, `description` | Shown on the card. Categories are created as you use them. |
-| `docs` | Link to the provider's documentation (`http` or `https`). |
-| `inList`, `listed` | `true` and `{ "auth": "No", "https": true, "cors": "Yes" }` if the entry came from public-api-lists, otherwise `false` and `null`. The page compares these labels with what the checker saw and flags differences. |
-| `request` | `{ "method": "GET", "label": "...", "url": "https://...", "headers": { } }`. The URL must be `https` and must need no key. `{year}` is replaced with the current year. |
-| `expect` | What a healthy answer looks like: `{ "keys": ["a", "b"] }` for an object, or `{ "array": true, "itemKeys": ["a"] }` for a list. If the answer stops matching, the card says "Changed". |
-| `tags`, `note` | Search words, and an optional note shown on the card. |
-
-Sample requests are sent from GitHub's servers every night, so keep them light, keep them to `GET`, and keep personal data out of them.
-
-### Credits
+## Credits
 
 The starting list of APIs comes from [public-api-lists](https://github.com/public-api-lists/public-api-lists) (MIT licence, copy in `data/LICENSE-public-api-lists.txt`). Its auth, https and CORS labels are community maintained and sometimes wrong, which is why the page shows what the nightly check saw next to them.

@@ -1,0 +1,149 @@
+<section class="lg-panel" id="metadata">
+
+      
+
+      <div class="meta-grid">
+        <div class="meta-card">
+          <div class="meta-type">ApexClass</div>
+          <div class="meta-file">classes/MyClass.cls + .cls-meta.xml</div>
+          <div class="meta-desc">Apex class source. Version must match org API version. Always include both files in deployment.</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-type">CustomObject</div>
+          <div class="meta-file">objects/Account/Account.object-meta.xml</div>
+          <div class="meta-desc">Full object definition including fields, validation rules, and page layouts in source format.</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-type">CustomField</div>
+          <div class="meta-file">objects/Account/fields/MyField__c.field-meta.xml</div>
+          <div class="meta-desc">Individual field definitions. Source format splits fields into separate files per field.</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-type">Flow</div>
+          <div class="meta-file">flows/My_Flow.flow-meta.xml</div>
+          <div class="meta-desc">Screen flows, auto-launched flows, record-triggered flows. Active version is deployed automatically.</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-type">PermissionSet</div>
+          <div class="meta-file">permissionsets/My_PS.permissionset-meta.xml</div>
+          <div class="meta-desc">Field-level security, object permissions, Apex class access, and connected app permissions.</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-type">LightningComponentBundle</div>
+          <div class="meta-file">lwc/myComponent/ (directory)</div>
+          <div class="meta-desc">All LWC files: .html, .js, .css, .js-meta.xml. The entire directory deploys as one unit.</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-type">RemoteSiteSetting</div>
+          <div class="meta-file">remoteSiteSettings/MySite.remoteSite-meta.xml</div>
+          <div class="meta-desc">Required before any Apex HTTP callout to an external endpoint. Must be deployed before code using it.</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-type">CustomMetadata</div>
+          <div class="meta-file">customMetadata/Config.MDT_Record.md-meta.xml</div>
+          <div class="meta-desc">Config-as-metadata. Deployable, queryable in Apex, no DML limits. Prefer over Custom Settings for config.</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-type">NamedCredential</div>
+          <div class="meta-file">namedCredentials/MyAPI.namedCredential-meta.xml</div>
+          <div class="meta-desc">Stores endpoint URL + auth (OAuth, password). Use in callouts instead of hardcoding credentials in code.</div>
+        </div>
+      </div>
+
+      <div class="code-card">
+        <div class="code-header">
+          <span class="code-label">SFDX — Core Metadata Commands</span>
+          <span class="code-tag tag-info">CLI</span>
+        </div>
+        <pre><span class="cmt"># ── Retrieve metadata from org into local source format ──</span>
+sf project retrieve start \
+  --metadata ApexClass:AccountService \
+  --metadata CustomObject:Account \
+  --target-org myorg
+
+<span class="cmt"># Retrieve entire package</span>
+sf project retrieve start --manifest manifest/package.xml --target-org myorg
+
+<span class="cmt"># ── Deploy source to org ──</span>
+sf project deploy start --source-dir force-app --target-org myorg
+
+<span class="cmt"># Deploy with test run (required for production)</span>
+sf project deploy start \
+  --source-dir force-app \
+  --test-level RunLocalTests \
+  --target-org myorg
+
+<span class="cmt"># Validate-only (no actual deploy — use for PR checks)</span>
+sf project deploy validate \
+  --source-dir force-app \
+  --test-level RunLocalTests \
+  --target-org myorg
+
+<span class="cmt"># ── Quick deploy after successful validation ──</span>
+sf project deploy quick --job-id &lt;validationJobId&gt; --target-org myorg
+
+<span class="cmt"># ── Destructive changes (delete metadata) ──</span>
+<span class="cmt"># Create destructiveChangesPre.xml / destructiveChangesPost.xml</span>
+sf project deploy start \
+  --manifest manifest/package.xml \
+  --post-destructive-changes manifest/destructiveChangesPost.xml \
+  --target-org myorg</pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-header">
+          <span class="code-label">package.xml — Manifest Template</span>
+          <span class="code-tag tag-info">XML</span>
+        </div>
+        <pre><span class="op">&lt;?</span>xml version=<span class="str">"1.0"</span> encoding=<span class="str">"UTF-8"</span><span class="op">?&gt;</span>
+<span class="op">&lt;</span><span class="cls">Package</span> xmlns=<span class="str">"http://soap.sforce.com/2006/04/metadata"</span><span class="op">&gt;</span>
+  <span class="op">&lt;</span><span class="cls">types</span><span class="op">&gt;</span>
+    <span class="op">&lt;</span><span class="cls">members</span><span class="op">&gt;</span>AccountService<span class="op">&lt;/</span><span class="cls">members</span><span class="op">&gt;</span>
+    <span class="op">&lt;</span><span class="cls">members</span><span class="op">&gt;</span>AccountTrigger<span class="op">&lt;/</span><span class="cls">members</span><span class="op">&gt;</span>
+    <span class="op">&lt;</span><span class="cls">name</span><span class="op">&gt;</span>ApexClass<span class="op">&lt;/</span><span class="cls">name</span><span class="op">&gt;</span>
+  <span class="op">&lt;/</span><span class="cls">types</span><span class="op">&gt;</span>
+  <span class="op">&lt;</span><span class="cls">types</span><span class="op">&gt;</span>
+    <span class="op">&lt;</span><span class="cls">members</span><span class="op">&gt;</span>Account<span class="op">&lt;/</span><span class="cls">members</span><span class="op">&gt;</span>
+    <span class="op">&lt;</span><span class="cls">name</span><span class="op">&gt;</span>CustomObject<span class="op">&lt;/</span><span class="cls">name</span><span class="op">&gt;</span>
+  <span class="op">&lt;/</span><span class="cls">types</span><span class="op">&gt;</span>
+  <span class="op">&lt;</span><span class="cls">types</span><span class="op">&gt;</span>
+    <span class="op">&lt;</span><span class="cls">members</span><span class="op">&gt;*&lt;/</span><span class="cls">members</span><span class="op">&gt;</span>   <span class="cmt">&lt;!-- wildcard: all flows --&gt;</span>
+    <span class="op">&lt;</span><span class="cls">name</span><span class="op">&gt;</span>Flow<span class="op">&lt;/</span><span class="cls">name</span><span class="op">&gt;</span>
+  <span class="op">&lt;/</span><span class="cls">types</span><span class="op">&gt;</span>
+  <span class="op">&lt;</span><span class="cls">types</span><span class="op">&gt;</span>
+    <span class="op">&lt;</span><span class="cls">members</span><span class="op">&gt;*&lt;/</span><span class="cls">members</span><span class="op">&gt;</span>
+    <span class="op">&lt;</span><span class="cls">name</span><span class="op">&gt;</span>LightningComponentBundle<span class="op">&lt;/</span><span class="cls">name</span><span class="op">&gt;</span>
+  <span class="op">&lt;/</span><span class="cls">types</span><span class="op">&gt;</span>
+  <span class="op">&lt;</span><span class="cls">version</span><span class="op">&gt;</span>62.0<span class="op">&lt;/</span><span class="cls">version</span><span class="op">&gt;</span>
+<span class="op">&lt;/</span><span class="cls">Package</span><span class="op">&gt;</span></pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-header">
+          <span class="code-label">Apex Metadata API — Dynamic Field Creation</span>
+          <span class="code-tag tag-apex">Apex</span>
+        </div>
+        <pre><span class="cmt">// Create a custom field programmatically via Apex Metadata API</span>
+<span class="cls">MetadataService.MetadataPort</span> service = <span class="kw">new</span> <span class="cls">MetadataService.MetadataPort</span>();
+service.SessionHeader = <span class="kw">new</span> <span class="cls">MetadataService.SessionHeader_element</span>();
+service.SessionHeader.sessionId = UserInfo.<span class="met">getSessionId</span>();
+
+<span class="cls">MetadataService.CustomField</span> customField = <span class="kw">new</span> <span class="cls">MetadataService.CustomField</span>();
+customField.fullName = <span class="str">'Account.Integration_Id__c'</span>;
+customField.label = <span class="str">'Integration ID'</span>;
+customField.type_x = <span class="str">'Text'</span>;
+customField.length = <span class="num">80</span>;
+customField.externalId = <span class="kw">true</span>;    <span class="cmt">// Makes it upsertable via REST API</span>
+customField.unique = <span class="kw">true</span>;
+
+<span class="cls">MetadataService.AsyncResult</span>[] results =
+    service.<span class="met">create</span>(<span class="kw">new</span> <span class="cls">MetadataService.Metadata</span>[] { customField });
+
+<span class="cmt">// Poll until complete — Metadata API is async</span>
+<span class="cls">MetadataService.AsyncResult</span>[] status;
+<span class="kw">do</span> {
+    status = service.<span class="met">checkStatus</span>(<span class="kw">new</span> String[]{ results[<span class="num">0</span>].id });
+} <span class="kw">while</span> (!status[<span class="num">0</span>].done);</pre>
+      </div>
+    
+    </section>

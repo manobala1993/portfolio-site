@@ -1,0 +1,71 @@
+<section class="lg-panel" id="trigger">
+
+      
+
+      <div class="code-card">
+        <div class="code-header">
+          <span class="code-label">AccountTrigger.trigger</span>
+          <span class="code-tag tag-apex">Apex</span>
+        </div>
+        <pre><span class="cmt">// Thin trigger — context routing only</span>
+<span class="ann">trigger</span> <span class="cls">AccountTrigger</span> <span class="kw">on</span> <span class="cls">Account</span> (
+    before insert, before update, before delete,
+    after insert, after update, after delete, after undelete
+) {
+    <span class="cls">AccountTriggerHandler</span> handler = <span class="kw">new</span> <span class="cls">AccountTriggerHandler</span>();
+
+    <span class="kw">if</span> (Trigger.isBefore) {
+        <span class="kw">if</span> (Trigger.isInsert)  handler.<span class="met">onBeforeInsert</span>(Trigger.new);
+        <span class="kw">if</span> (Trigger.isUpdate)  handler.<span class="met">onBeforeUpdate</span>(Trigger.new, Trigger.oldMap);
+        <span class="kw">if</span> (Trigger.isDelete)  handler.<span class="met">onBeforeDelete</span>(Trigger.old);
+    } <span class="kw">else</span> {
+        <span class="kw">if</span> (Trigger.isInsert)   handler.<span class="met">onAfterInsert</span>(Trigger.new);
+        <span class="kw">if</span> (Trigger.isUpdate)   handler.<span class="met">onAfterUpdate</span>(Trigger.new, Trigger.oldMap);
+        <span class="kw">if</span> (Trigger.isDelete)   handler.<span class="met">onAfterDelete</span>(Trigger.old);
+        <span class="kw">if</span> (Trigger.isUndelete) handler.<span class="met">onAfterUndelete</span>(Trigger.new);
+    }
+}</pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-header">
+          <span class="code-label">AccountTriggerHandler.cls</span>
+          <span class="code-tag tag-apex">Apex</span>
+        </div>
+        <pre><span class="ann">public class</span> <span class="cls">AccountTriggerHandler</span> {
+
+    <span class="cmt">// before insert: set defaults, validation, field population</span>
+    <span class="kw">public void</span> <span class="met">onBeforeInsert</span>(List&lt;<span class="cls">Account</span>&gt; newAccounts) {
+        <span class="cls">AccountService</span>.<span class="met">setDefaultRating</span>(newAccounts);
+        <span class="cls">AccountValidator</span>.<span class="met">validateRequiredFields</span>(newAccounts);
+    }
+
+    <span class="cmt">// before update: detect changes using oldMap</span>
+    <span class="kw">public void</span> <span class="met">onBeforeUpdate</span>(List&lt;<span class="cls">Account</span>&gt; newAccounts,
+                                 Map&lt;<span class="cls">Id</span>, <span class="cls">Account</span>&gt; oldMap) {
+        List&lt;<span class="cls">Account</span>&gt; changed = <span class="kw">new</span> List&lt;<span class="cls">Account</span>&gt;();
+        <span class="kw">for</span> (<span class="cls">Account</span> acc : newAccounts) {
+            <span class="cls">Account</span> old = oldMap.<span class="met">get</span>(acc.Id);
+            <span class="kw">if</span> (acc.BillingState != old.BillingState) {
+                changed.<span class="met">add</span>(acc);
+            }
+        }
+        <span class="kw">if</span> (!changed.<span class="met">isEmpty</span>()) {
+            <span class="cls">AccountService</span>.<span class="met">recalculateTax</span>(changed);
+        }
+    }
+
+    <span class="cmt">// after insert: async operations, platform events, notifications</span>
+    <span class="kw">public void</span> <span class="met">onAfterInsert</span>(List&lt;<span class="cls">Account</span>&gt; newAccounts) {
+        <span class="cls">AccountService</span>.<span class="met">enrichAccounts</span>(newAccounts);
+        <span class="cls">PlatformEventService</span>.<span class="met">publishAccountCreated</span>(newAccounts);
+    }
+
+    <span class="kw">public void</span> <span class="met">onBeforeDelete</span>(List&lt;<span class="cls">Account</span>&gt; oldAccounts) {}
+    <span class="kw">public void</span> <span class="met">onAfterUpdate</span>(List&lt;<span class="cls">Account</span>&gt; newAccs, Map&lt;<span class="cls">Id</span>, <span class="cls">Account</span>&gt; oldMap) {}
+    <span class="kw">public void</span> <span class="met">onAfterDelete</span>(List&lt;<span class="cls">Account</span>&gt; oldAccounts) {}
+    <span class="kw">public void</span> <span class="met">onAfterUndelete</span>(List&lt;<span class="cls">Account</span>&gt; newAccounts) {}
+}</pre>
+      </div>
+    
+    </section>

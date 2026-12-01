@@ -1,0 +1,425 @@
+<section class="lg-panel" id="integrations">
+
+      
+
+      <div class="tab-pills">
+        <div class="tab-pill active" onclick="showTab('mulesoft', this)">MuleSoft</div>
+        <div class="tab-pill" onclick="showTab('rest', this)">REST / SOAP</div>
+        <div class="tab-pill" onclick="showTab('events', this)">Platform Events</div>
+        <div class="tab-pill" onclick="showTab('etl', this)">ETL / 3rd Party</div>
+      </div>
+
+      <!-- MULESOFT TAB -->
+      <div class="tab-content active" id="tab-mulesoft">
+        <div class="int-diagram">
+          <div class="int-node mule">MULESOFT<br><div class="int-node-label">Anypoint Platform</div></div>
+          <div class="int-arrow bi">
+            <div class="int-arrow-line"></div>
+            <div class="int-arrow-label">Connected App<br>OAuth 2.0</div>
+          </div>
+          <div class="int-node sf">SALESFORCE<br><div class="int-node-label">REST / Bulk API</div></div>
+          <div class="int-arrow">
+            <div class="int-arrow-line"></div>
+            <div class="int-arrow-label">Outbound Msg<br>/ Platform Event</div>
+          </div>
+          <div class="int-node ext">ERP / EXT SYS<br><div class="int-node-label">SAP · NetSuite · etc</div></div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Salesforce Connector — Mule 4 Config</span>
+            <span class="code-tag tag-info">XML / Mule DSL</span>
+          </div>
+          <pre><span class="op">&lt;</span><span class="cls">salesforce:config</span> name=<span class="str">"Salesforce_Config"</span><span class="op">&gt;</span>
+  <span class="op">&lt;</span><span class="cls">salesforce:oauth-jwt-connection</span>
+    consumerKey=<span class="str">"${sf.consumerKey}"</span>        <span class="cmt">&lt;!-- Connected App Client ID --&gt;</span>
+    keyStorePath=<span class="str">"${sf.keystore.path}"</span>    <span class="cmt">&lt;!-- JWT signing cert --&gt;</span>
+    storePassword=<span class="str">"${sf.keystore.pass}"</span>
+    principal=<span class="str">"${sf.username}"</span>
+    tokenEndpoint=<span class="str">"https://login.salesforce.com/services/oauth2/token"</span> /&gt;
+<span class="op">&lt;/</span><span class="cls">salesforce:config</span><span class="op">&gt;</span>
+
+<span class="cmt">&lt;!-- Upsert records using External ID (no SOQL needed in Mule) --&gt;</span>
+<span class="op">&lt;</span><span class="cls">salesforce:upsert</span>
+  config-ref=<span class="str">"Salesforce_Config"</span>
+  type=<span class="str">"Account"</span>
+  externalIdFieldName=<span class="str">"Integration_Id__c"</span><span class="op">&gt;</span>
+  <span class="op">&lt;</span><span class="cls">salesforce:records</span><span class="op">&gt;</span>#[payload]<span class="op">&lt;/</span><span class="cls">salesforce:records</span><span class="op">&gt;</span>
+<span class="op">&lt;/</span><span class="cls">salesforce:upsert</span><span class="op">&gt;</span>
+
+<span class="cmt">&lt;!-- Subscribe to Platform Events from Salesforce --&gt;</span>
+<span class="op">&lt;</span><span class="cls">salesforce:subscribe-topic-listener</span>
+  config-ref=<span class="str">"Salesforce_Config"</span>
+  topic=<span class="str">"/event/Order_Created__e"</span><span class="op">&gt;</span>
+  <span class="op">&lt;</span><span class="cls">flow</span> name=<span class="str">"handleOrderCreated"</span><span class="op">&gt;</span>
+    <span class="cmt">&lt;!-- Transform + route to ERP --&gt;</span>
+    <span class="op">&lt;</span><span class="cls">ee:transform</span> doc:name=<span class="str">"Map to ERP format"</span><span class="op">&gt;</span>
+      <span class="op">&lt;</span><span class="cls">ee:message</span><span class="op">&gt;&lt;</span><span class="cls">ee:set-payload</span><span class="op">&gt;</span>
+        %dw 2.0
+        output application/json
+        ---
+        { orderId: payload.Order_Id__c, amount: payload.Amount__c }
+      <span class="op">&lt;/</span><span class="cls">ee:set-payload</span><span class="op">&gt;&lt;/</span><span class="cls">ee:message</span><span class="op">&gt;</span>
+    <span class="op">&lt;/</span><span class="cls">ee:transform</span><span class="op">&gt;</span>
+    <span class="op">&lt;</span><span class="cls">http:request</span> method=<span class="str">"POST"</span> url=<span class="str">"${erp.endpoint}/orders"</span> /&gt;
+  <span class="op">&lt;/</span><span class="cls">flow</span><span class="op">&gt;</span>
+<span class="op">&lt;/</span><span class="cls">salesforce:subscribe-topic-listener</span><span class="op">&gt;</span></pre>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">MuleSoft Integration — Best Practices</span>
+            <span class="code-tag tag-info">Architecture</span>
+          </div>
+          <pre><span class="cmt">// ── 1. Always use External IDs for upsert — avoids SOQL in Mule ──
+// Mark Integration_Id__c as externalId=true in field metadata
+
+// ── 2. Use Bulk API 2.0 for large data volumes ──
+// Mule's salesforce:bulk-operation auto-batches into 10k-row chunks:
+//   salesforce:bulk-insert-v2 / salesforce:bulk-upsert-v2
+
+// ── 3. Handle partial success from Bulk API ──
+// Bulk API returns per-record success/failure
+// Always process salesforce:failed-records for retry logic
+
+// ── 4. JWT Bearer Token flow (no user interaction, server-to-server) ──
+// Steps:
+// a) Create Connected App with "Use digital signatures"
+// b) Upload server certificate to Connected App
+// c) Grant "Admin approved users are pre-authorized" OAuth policy
+// d) Pre-authorize your integration user in Connected App settings
+
+// ── 5. Idempotency — always design for replay ──
+// Mule may replay events on failure. Your Apex endpoint must be
+// idempotent: upsert by External ID, not insert-then-update.</pre>
+        </div>
+      </div>
+
+      <!-- REST / SOAP TAB -->
+      <div class="tab-content" id="tab-rest">
+        <div class="int-diagram">
+          <div class="int-node ext">3RD PARTY<br><div class="int-node-label">Any System</div></div>
+          <div class="int-arrow bi">
+            <div class="int-arrow-line"></div>
+            <div class="int-arrow-label">REST API<br>JSON/XML</div>
+          </div>
+          <div class="int-node sf">SALESFORCE<br><div class="int-node-label">REST API v62.0</div></div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Inbound: Custom REST Endpoint (@RestResource)</span>
+            <span class="code-tag tag-apex">Apex</span>
+          </div>
+          <pre><span class="ann">@RestResource</span>(urlMapping=<span class="str">'/v1/accounts/*'</span>)
+<span class="kw">global with sharing class</span> <span class="cls">AccountRestService</span> {
+
+    <span class="ann">@HttpGet</span>
+    <span class="kw">global static</span> <span class="cls">AccountResponse</span> <span class="met">getAccount</span>() {
+        <span class="cls">RestRequest</span> req = RestContext.request;
+        String extId = req.requestURI.<span class="met">substringAfterLast</span>(<span class="str">'/'</span>);
+
+        <span class="kw">try</span> {
+            Account acc = [
+                <span class="kw">SELECT</span> Id, Name, AnnualRevenue, BillingCity
+                <span class="kw">FROM</span> Account
+                <span class="kw">WHERE</span> Integration_Id__c = :extId
+                <span class="kw">LIMIT</span> 1
+            ];
+            RestContext.response.statusCode = <span class="num">200</span>;
+            <span class="kw">return new</span> <span class="cls">AccountResponse</span>(<span class="kw">true</span>, acc, <span class="kw">null</span>);
+        } <span class="kw">catch</span> (<span class="cls">QueryException</span> e) {
+            RestContext.response.statusCode = <span class="num">404</span>;
+            <span class="kw">return new</span> <span class="cls">AccountResponse</span>(<span class="kw">false</span>, <span class="kw">null</span>, <span class="str">'Not found: '</span> + extId);
+        }
+    }
+
+    <span class="ann">@HttpPost</span>
+    <span class="kw">global static</span> <span class="cls">AccountResponse</span> <span class="met">upsertAccount</span>() {
+        <span class="cls">RestRequest</span> req = RestContext.request;
+        <span class="cmt">// Deserialize strongly typed — never parse JSON manually</span>
+        <span class="cls">AccountPayload</span> payload = (<span class="cls">AccountPayload</span>)
+            JSON.<span class="met">deserialize</span>(req.requestBody.<span class="met">toString</span>(), <span class="cls">AccountPayload</span>.<span class="kw">class</span>);
+
+        Account acc = <span class="kw">new</span> <span class="cls">Account</span>(
+            Name = payload.name,
+            Integration_Id__c = payload.externalId,
+            AnnualRevenue = payload.revenue
+        );
+
+        Database.<span class="cls">UpsertResult</span> result =
+            Database.<span class="met">upsert</span>(acc, <span class="cls">Account</span>.Integration_Id__c, <span class="kw">false</span>);
+
+        RestContext.response.statusCode = result.isCreated() ? <span class="num">201</span> : <span class="num">200</span>;
+        <span class="kw">return new</span> <span class="cls">AccountResponse</span>(result.isSuccess(), acc, <span class="kw">null</span>);
+    }
+
+    <span class="kw">global class</span> <span class="cls">AccountPayload</span> {
+        <span class="kw">public</span> String name, externalId;
+        <span class="kw">public</span> Decimal revenue;
+    }
+    <span class="kw">global class</span> <span class="cls">AccountResponse</span> {
+        <span class="kw">public</span> Boolean success;
+        <span class="kw">public</span> Account record;
+        <span class="kw">public</span> String error;
+        <span class="kw">public</span> <span class="cls">AccountResponse</span>(Boolean s, Account r, String e) {
+            this.success=s; this.record=r; this.error=e;
+        }
+    }
+}</pre>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Outbound: Apex HTTP Callout with Named Credential</span>
+            <span class="code-tag tag-apex">Apex</span>
+          </div>
+          <pre><span class="kw">public class</span> <span class="cls">ErpIntegrationService</span> {
+
+    <span class="cmt">// Named Credential handles auth — no secrets in code</span>
+    <span class="kw">private static final</span> String ENDPOINT =
+        <span class="str">'callout:ERP_API/api/v2/orders'</span>;
+
+    <span class="ann">@future(callout=true)</span>  <span class="cmt">// Required if called from trigger</span>
+    <span class="kw">public static void</span> <span class="met">syncOrderAsync</span>(String orderId) {
+        <span class="cls">Order__c</span> ord = [
+            <span class="kw">SELECT</span> Id, Name, Total__c, Status__c
+            <span class="kw">FROM</span> Order__c <span class="kw">WHERE</span> Id = :orderId
+        ];
+
+        HttpRequest req = <span class="kw">new</span> <span class="cls">HttpRequest</span>();
+        req.<span class="met">setEndpoint</span>(ENDPOINT);
+        req.<span class="met">setMethod</span>(<span class="str">'POST'</span>);
+        req.<span class="met">setHeader</span>(<span class="str">'Content-Type'</span>, <span class="str">'application/json'</span>);
+        req.<span class="met">setHeader</span>(<span class="str">'X-Idempotency-Key'</span>, ord.Id);  <span class="cmt">// Prevent duplicates</span>
+        req.<span class="met">setTimeout</span>(<span class="num">30000</span>);  <span class="cmt">// 30s — always set explicit timeout</span>
+
+        Map&lt;String, Object&gt; body = <span class="kw">new</span> Map&lt;String, Object&gt;{
+            <span class="str">'sfId'</span>    => ord.Id,
+            <span class="str">'name'</span>    => ord.Name,
+            <span class="str">'total'</span>   => ord.Total__c,
+            <span class="str">'status'</span>  => ord.Status__c
+        };
+        req.<span class="met">setBody</span>(JSON.<span class="met">serialize</span>(body));
+
+        HttpResponse res = <span class="kw">new</span> Http().<span class="met">send</span>(req);
+
+        <span class="kw">if</span> (res.<span class="met">getStatusCode</span>() == <span class="num">200</span> || res.<span class="met">getStatusCode</span>() == <span class="num">201</span>) {
+            Map&lt;String, Object&gt; resp =
+                (Map&lt;String, Object&gt;) JSON.<span class="met">deserializeUntyped</span>(res.<span class="met">getBody</span>());
+            ord.ERP_Order_Id__c = (String) resp.<span class="met">get</span>(<span class="str">'erpId'</span>);
+            <span class="met">update</span> ord;
+        } <span class="kw">else</span> {
+            <span class="cmt">// Log to custom Error_Log__c object for monitoring</span>
+            <span class="cls">ErrorLogger</span>.<span class="met">log</span>(<span class="str">'ERP Sync'</span>, res.<span class="met">getStatus</span>(), res.<span class="met">getBody</span>(), orderId);
+        }
+    }
+}</pre>
+        </div>
+      </div>
+
+      <!-- PLATFORM EVENTS TAB -->
+      <div class="tab-content" id="tab-events">
+        <div class="int-diagram">
+          <div class="int-node sf">SALESFORCE<br><div class="int-node-label">Publisher</div></div>
+          <div class="int-arrow">
+            <div class="int-arrow-line"></div>
+            <div class="int-arrow-label">Platform Event<br>Order_Created__e</div>
+          </div>
+          <div class="int-node heroku">EVENT BUS<br><div class="int-node-label">Pub/Sub API (gRPC)</div></div>
+          <div class="int-arrow">
+            <div class="int-arrow-line"></div>
+            <div class="int-arrow-label">Subscribe<br>Any language</div>
+          </div>
+          <div class="int-node ext">CONSUMERS<br><div class="int-node-label">MuleSoft · Node · Python</div></div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Publish Platform Event from Apex</span>
+            <span class="code-tag tag-apex">Apex</span>
+          </div>
+          <pre><span class="cmt">// Platform Events: decoupled, reliable, cross-system messaging
+// EventBus.publish() does NOT consume DML statement limits
+// Events are committed only if transaction succeeds</span>
+
+<span class="kw">public class</span> <span class="cls">OrderEventService</span> {
+
+    <span class="kw">public static void</span> <span class="met">publishOrderCreated</span>(List&lt;<span class="cls">Order__c</span>&gt; orders) {
+        List&lt;<span class="cls">Order_Created__e</span>&gt; events = <span class="kw">new</span> List&lt;<span class="cls">Order_Created__e</span>&gt;();
+        <span class="kw">for</span> (<span class="cls">Order__c</span> ord : orders) {
+            events.<span class="met">add</span>(<span class="kw">new</span> <span class="cls">Order_Created__e</span>(
+                Order_Id__c     = ord.Id,
+                Account_Id__c   = ord.AccountId,
+                Total_Amount__c = ord.Total__c,
+                Currency__c     = ord.CurrencyIsoCode,
+                Created_By__c   = UserInfo.<span class="met">getUserId</span>()
+            ));
+        }
+
+        List&lt;<span class="cls">Database.SaveResult</span>&gt; results =
+            EventBus.<span class="met">publish</span>(events);
+
+        <span class="kw">for</span> (Integer i = <span class="num">0</span>; i &lt; results.<span class="met">size</span>(); i++) {
+            <span class="kw">if</span> (!results[i].isSuccess()) {
+                System.<span class="met">debug</span>(<span class="str">'Event publish failed: '</span> +
+                    results[i].getErrors()[<span class="num">0</span>].getMessage());
+            }
+        }
+    }
+
+    <span class="cmt">// Subscribe in Apex trigger on the Platform Event object</span>
+    <span class="cmt">// trigger OrderCreatedTrigger on Order_Created__e (after insert) {</span>
+    <span class="cmt">//     for (Order_Created__e evt : Trigger.new) {</span>
+    <span class="cmt">//         ErpIntegrationService.syncOrderAsync(evt.Order_Id__c);</span>
+    <span class="cmt">//     }                                                            }</span>
+}</pre>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Subscribe via Pub/Sub API (Python gRPC client)</span>
+            <span class="code-tag tag-info">Python</span>
+          </div>
+          <pre><span class="cmt"># Salesforce Pub/Sub API — real-time event stream via gRPC
+# pip install salesforce-pubsub-client grpcio</span>
+
+<span class="kw">import</span> grpc
+<span class="kw">from</span> pubsub_api_pb2_grpc <span class="kw">import</span> PubSubStub
+<span class="kw">from</span> pubsub_api_pb2 <span class="kw">import</span> FetchRequest
+
+<span class="kw">def</span> <span class="met">subscribe_to_orders</span>(access_token: str, instance_url: str):
+    channel = grpc.<span class="met">secure_channel</span>(
+        <span class="str">'api.pubsub.salesforce.com:7443'</span>,
+        grpc.<span class="met">ssl_channel_credentials</span>()
+    )
+    stub = <span class="cls">PubSubStub</span>(channel)
+
+    <span class="kw">def</span> <span class="met">fetch_req_stream</span>():
+        <span class="kw">yield</span> <span class="cls">FetchRequest</span>(
+            topic_name=<span class="str">'/event/Order_Created__e'</span>,
+            replay_preset=<span class="num">2</span>,         <span class="cmt"># LATEST = 2, EARLIEST = 0</span>
+            num_requested=<span class="num">100</span>
+        )
+
+    metadata = [
+        (<span class="str">'accesstoken'</span>, access_token),
+        (<span class="str">'instanceurl'</span>, instance_url),
+        (<span class="str">'tenantid'</span>, <span class="str">'your-org-id'</span>)
+    ]
+
+    <span class="kw">for</span> event <span class="kw">in</span> stub.<span class="met">Subscribe</span>(<span class="met">fetch_req_stream</span>(), metadata=metadata):
+        <span class="cmt"># Decode Avro-encoded payload</span>
+        decoded = avro.<span class="met">decode</span>(event.events[<span class="num">0</span>].event.payload)
+        print(<span class="str">f"Order received: {decoded['Order_Id__c']}"</span>)
+        <span class="cmt"># Route to ERP, warehouse, etc.</span>
+        route_to_erp(decoded)</pre>
+        </div>
+      </div>
+
+      <!-- ETL / 3RD PARTY TAB -->
+      <div class="tab-content" id="tab-etl">
+        <div class="int-diagram">
+          <div class="int-node ext">DATA SOURCE<br><div class="int-node-label">DB · S3 · SaaS API</div></div>
+          <div class="int-arrow">
+            <div class="int-arrow-line"></div>
+            <div class="int-arrow-label">Extract<br>Transform</div>
+          </div>
+          <div class="int-node kafka">MIDDLEWARE<br><div class="int-node-label">Informatica · Boomi · Fivetran</div></div>
+          <div class="int-arrow">
+            <div class="int-arrow-line"></div>
+            <div class="int-arrow-label">Bulk API 2.0<br>Upsert by Ext ID</div>
+          </div>
+          <div class="int-node sf">SALESFORCE<br><div class="int-node-label">Load Target</div></div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">Bulk API 2.0 — Direct HTTP (Python)</span>
+            <span class="code-tag tag-info">Python</span>
+          </div>
+          <pre><span class="kw">import</span> requests, time
+
+<span class="kw">class</span> <span class="cls">BulkAPIClient</span>:
+    <span class="kw">def</span> <span class="met">__init__</span>(self, instance_url: str, access_token: str):
+        self.base = <span class="str">f"{instance_url}/services/data/v62.0/jobs/ingest"</span>
+        self.headers = {
+            <span class="str">'Authorization'</span>: <span class="str">f'Bearer {access_token}'</span>,
+            <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span>
+        }
+
+    <span class="kw">def</span> <span class="met">upsert_records</span>(self, obj: str, ext_id_field: str, csv_data: str):
+        <span class="cmt"># 1. Create Bulk Job</span>
+        job = requests.<span class="met">post</span>(self.base, json={
+            <span class="str">'object'</span>: obj,
+            <span class="str">'operation'</span>: <span class="str">'upsert'</span>,
+            <span class="str">'externalIdFieldName'</span>: ext_id_field,
+            <span class="str">'lineEnding'</span>: <span class="str">'LF'</span>,
+            <span class="str">'contentType'</span>: <span class="str">'CSV'</span>
+        }, headers=self.headers).<span class="met">json</span>()
+        job_id = job[<span class="str">'id'</span>]
+
+        <span class="cmt"># 2. Upload CSV data</span>
+        requests.<span class="met">put</span>(
+            <span class="str">f"{self.base}/{job_id}/batches"</span>,
+            data=csv_data,
+            headers={**self.headers, <span class="str">'Content-Type'</span>: <span class="str">'text/csv'</span>}
+        )
+
+        <span class="cmt"># 3. Close job to start processing</span>
+        requests.<span class="met">patch</span>(<span class="str">f"{self.base}/{job_id}"</span>,
+            json={<span class="str">'state'</span>: <span class="str">'UploadComplete'</span>}, headers=self.headers)
+
+        <span class="cmt"># 4. Poll until complete</span>
+        <span class="kw">while True</span>:
+            status = requests.<span class="met">get</span>(
+                <span class="str">f"{self.base}/{job_id}"</span>, headers=self.headers).<span class="met">json</span>()
+            <span class="kw">if</span> status[<span class="str">'state'</span>] <span class="kw">in</span> [<span class="str">'JobComplete'</span>, <span class="str">'Failed'</span>, <span class="str">'Aborted'</span>]:
+                <span class="kw">break</span>
+            time.<span class="met">sleep</span>(<span class="num">5</span>)
+
+        <span class="cmt"># 5. Get failed records for retry</span>
+        failed = requests.<span class="met">get</span>(
+            <span class="str">f"{self.base}/{job_id}/failedResults"</span>,
+            headers={**self.headers, <span class="str">'Accept'</span>: <span class="str">'text/csv'</span>})
+        <span class="kw">return</span> {<span class="str">'status'</span>: status, <span class="str">'failed_csv'</span>: failed.text}</pre>
+        </div>
+
+        <div class="code-card">
+          <div class="code-header">
+            <span class="code-label">3rd-Party Integration Checklist</span>
+            <span class="code-tag tag-info">Architecture</span>
+          </div>
+          <pre><span class="cmt">// ── Authentication ──────────────────────────────────────────────
+// ✅ Use Connected App + OAuth 2.0 JWT Bearer for server-to-server
+// ✅ Store tokens in Named Credentials — never in Custom Settings
+// ✅ Rotate certificates annually; use short-lived access tokens
+// ✅ Grant minimum required OAuth scopes (api, refresh_token, etc.)
+
+// ── Data Sync Strategy ──────────────────────────────────────────
+// ✅ Always upsert by External ID — never query-then-insert
+// ✅ External ID fields: set externalId=true + unique=true in metadata
+// ✅ Use Bulk API 2.0 for > 2,000 records (not REST /sobjects/...)
+// ✅ Implement retry with exponential backoff for transient failures
+
+// ── Error Handling & Observability ──────────────────────────────
+// ✅ Log all API requests/responses to Integration_Log__c object
+// ✅ Use Platform Events to signal failures to monitoring systems
+// ✅ Never lose data: failed records → retry queue → dead letter queue
+// ✅ Alert on error rate > threshold via flow or Apex Batch
+
+// ── Common 3rd-Party Patterns ───────────────────────────────────
+// Informatica Cloud: Use Salesforce V2 connector; enable bulk mode
+// Boomi AtomSphere:  Use Dynamic Document Properties for Ext IDs
+// Fivetran / Census: Read-only Connected App; SF as sync destination
+// Heroku Connect:    Bidirectional DB sync; set "Write to Salesforce"
+// MuleSoft Anypoint: Use DataWeave for transform; streaming for events
+
+// ── Rate Limits to Know ─────────────────────────────────────────
+// REST API: 1,000 req/user/hour (Enterprise), burst to ~5x
+// Bulk API 2.0: 150MB/job, 15,000 batches/day
+// Streaming/Events: 200,000 event deliveries/24hr (Enterprise)</pre>
+        </div>
+      </div>
+    
+    </section>

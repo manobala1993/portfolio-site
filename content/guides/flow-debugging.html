@@ -1,0 +1,108 @@
+<section class="lg-panel" id="flow">
+
+      
+
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-step-num">1</div>
+          <div>
+            <div class="flow-step-title">Use Debug Mode in Flow Builder</div>
+            <div class="flow-step-desc">In Flow Builder, click the bug icon (🐛) to open Debug panel. Run the flow with specific input values and trace each element's execution path, variable values at each step, and which path was taken at Decision elements.</div>
+            <div class="flow-step-tip">⚡ TIP: Debug runs as your current user — switch to another user's profile in debug to test different permission scenarios.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-num">2</div>
+          <div>
+            <div class="flow-step-title">Check Flow Interview Fault Emails</div>
+            <div class="flow-step-desc">When a Flow hits a fault, Salesforce emails the admin. Go to Setup → Process Automation → Paused and Failed Flow Interviews for a list of all failures. Each entry shows the fault message, the element that failed, and the flow variable state at failure time.</div>
+            <div class="flow-step-tip">⚡ TIP: Add a Fault Path to every element that can fail (Get Records, DML). Route to a custom notification or platform event instead of silent failure.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-num">3</div>
+          <div>
+            <div class="flow-step-title">Enable Flow Logging in Debug Logs</div>
+            <div class="flow-step-desc">Setup → Debug Logs → Add trace flag for your user. Set Workflow to FINEST and Callout to INFO. Run the automation, then search the log for "FLOW_" events to trace every element execution, every variable assignment, and every loop iteration in real time.</div>
+            <div class="flow-step-tip">⚡ TIP: Filter the log with "FLOW_ELEMENT_FAULT" to jump straight to the error line.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-num">4</div>
+          <div>
+            <div class="flow-step-title">Order of Execution — Where Does Your Flow Run?</div>
+            <div class="flow-step-desc">Record-Triggered Flows run in a specific position: Before-Save flows run after Apex before triggers but before validation rules. After-Save flows run after Apex after triggers. Understanding this prevents "record not saved yet" bugs and infinite loop issues.</div>
+            <div class="flow-step-tip">⚡ TIP: Before-Save flows cannot do DML on the triggering record (it's not committed). Use After-Save for cross-object updates.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-num">5</div>
+          <div>
+            <div class="flow-step-title">Prevent Infinite Loops with Entry Conditions</div>
+            <div class="flow-step-desc">A Flow that updates a record can retrigger itself infinitely. Always set Run Conditions to "Only when a record is created, or when a record is edited and meets the condition requirements" — and make your condition check the field value changed from something specific, not just "is not null".</div>
+            <div class="flow-step-tip">⚡ TIP: Use a formula: {!$Record.Status__c} != {!$Record__Prior.Status__c} to trigger only on actual field changes.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-num">6</div>
+          <div>
+            <div class="flow-step-title">Bulkification Pitfalls in Flows</div>
+            <div class="flow-step-desc">Flows are bulkified per transaction — one DML statement handles all records. But loops with Get Records inside them bypass bulkification. Use collection variables and single Get Records elements outside loops. Each DML inside a loop = one SOQL per record.</div>
+            <div class="flow-step-tip">⚡ TIP: "Get Records" inside a Loop is equivalent to SOQL-in-a-loop in Apex. Move it before the loop and store results in a Collection variable.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-num">7</div>
+          <div>
+            <div class="flow-step-title">Governor Limit Errors in Flows</div>
+            <div class="flow-step-desc">Flows share governor limits with Apex triggers in the same transaction. If a trigger calls a flow that calls Apex, all limits are shared. Error: "SOQL 101" or "DML 150 rows" in a flow usually means combined Apex + Flow consumption crossed the limit.</div>
+            <div class="flow-step-tip">⚡ TIP: Use Setup → Platform Events → Event Log Files or Event Monitoring to see governor usage across the full transaction, not just the Apex log.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-num">8</div>
+          <div>
+            <div class="flow-step-title">Version Management & Rollback</div>
+            <div class="flow-step-desc">Salesforce keeps all Flow versions. If a new version breaks something, go to Flow Builder → open the flow → click the version dropdown → Activate the previous version instantly. No deployment needed for rollback.</div>
+            <div class="flow-step-tip">⚡ TIP: Use Flow labels that include version semantics like "Order Fulfillment v3.2 (2026-02)" so rollback history is self-documenting.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-card">
+        <div class="code-header">
+          <span class="code-label">Invoke Flow From Apex (for testing)</span>
+          <span class="code-tag tag-apex">Apex</span>
+        </div>
+        <pre><span class="cmt">// Programmatically invoke a Flow from Apex — useful for unit testing</span>
+Map&lt;String, Object&gt; inputs = <span class="kw">new</span> Map&lt;String, Object&gt;{
+    <span class="str">'inputAccountId'</span> => accId,
+    <span class="str">'inputStatus'</span>    => <span class="str">'Active'</span>
+};
+
+Flow.<span class="cls">Interview</span> myFlow = Flow.<span class="cls">Interview</span>.<span class="met">createInterview</span>(
+    <span class="str">'Account_Enrichment_Flow'</span>, inputs
+);
+myFlow.<span class="met">start</span>();
+
+<span class="cmt">// Read output variables after flow completes</span>
+String result = (String) myFlow.<span class="met">getVariableValue</span>(<span class="str">'outputResult'</span>);
+System.<span class="met">debug</span>(<span class="str">'Flow output: '</span> + result);
+
+<span class="cmt">// In tests: wrap in Test.startTest/stopTest to capture async flows</span>
+<span class="ann">@IsTest</span>
+<span class="kw">static void</span> <span class="met">testFlowExecution</span>() {
+    Account acc = <span class="kw">new</span> <span class="cls">Account</span>(Name=<span class="str">'Test'</span>);
+    <span class="met">insert</span> acc;
+    Test.<span class="met">startTest</span>();
+    <span class="cmt">// Trigger record-triggered flow by updating the record</span>
+    acc.Status__c = <span class="str">'Active'</span>;
+    <span class="met">update</span> acc;
+    Test.<span class="met">stopTest</span>();
+    <span class="cmt">// Assert flow side-effects here</span>
+    acc = [<span class="kw">SELECT</span> Rating <span class="kw">FROM</span> Account <span class="kw">WHERE</span> Id = :acc.Id];
+    System.<span class="met">assertEquals</span>(<span class="str">'Hot'</span>, acc.Rating);
+}</pre>
+      </div>
+    
+    </section>

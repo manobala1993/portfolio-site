@@ -1,0 +1,5 @@
+# Written by "NO_PUBLISH=1 bash scripts/run-check.sh". The live copy is on the api-status branch, not on main.
+/status.json
+/status.json.tmp
+
+.DS_Store

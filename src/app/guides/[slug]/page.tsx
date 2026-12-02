@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { GUIDES } from '@/lib/registry';
 import { readFragment } from '@/lib/content';
 import LegacyContent from '@/components/LegacyContent';
+import ProseContent from '@/components/ProseContent';
 import ReadingProgress from '@/components/ReadingProgress';
 import Toc from '@/components/Toc';
 import { FavButton, RecentTracker } from '@/components/PageTracker';
@@ -55,7 +56,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               <p className="lead">{g.desc}</p>
               <div className="meta-row">
                 <span>⏱ {g.minutes} min read</span><span>{g.kind}</span>
-                {isArticle && <span>Published January 3, 2026</span>}
+                {isArticle && g.date && <span>Published {new Date(g.date).toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'})}</span>}
                 <span className="tags">{g.tags.map((t) => <span key={t} className="chip">{t}</span>)}</span>
               </div>
             </div>
@@ -67,7 +68,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <div>
             <article id="guide-body" className="glass content-card">
               {isArticle
-                ? <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
+                ? <ProseContent html={html} />
                 : <LegacyContent html={html} slug={slug} needsToolkit />}
             </article>
             <nav className="pager" aria-label="More guides">

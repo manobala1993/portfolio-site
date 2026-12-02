@@ -1,0 +1,84 @@
+<div class="ab-layout">
+
+  <!-- Palette -->
+  <div class="ab-palette">
+    <div class="ab-palette-title">Components</div>
+    <div class="ab-item" draggable="true" ondragstart="AB.paletteDragStart(event,'salesforce')">
+      <span class="ab-item-icon">☁️</span><span class="ab-item-label">Salesforce</span>
+    </div>
+    <div class="ab-item" draggable="true" ondragstart="AB.paletteDragStart(event,'mulesoft')">
+      <span class="ab-item-icon">⚡</span><span class="ab-item-label">MuleSoft</span>
+    </div>
+    <div class="ab-item" draggable="true" ondragstart="AB.paletteDragStart(event,'sql')">
+      <span class="ab-item-icon">🗄️</span><span class="ab-item-label">SQL Database</span>
+    </div>
+    <div class="ab-item" draggable="true" ondragstart="AB.paletteDragStart(event,'rest')">
+      <span class="ab-item-icon">🌐</span><span class="ab-item-label">REST API</span>
+    </div>
+    <div class="ab-item" draggable="true" ondragstart="AB.paletteDragStart(event,'soap')">
+      <span class="ab-item-icon">🔌</span><span class="ab-item-label">SOAP Service</span>
+    </div>
+    <div class="ab-item" draggable="true" ondragstart="AB.paletteDragStart(event,'kafka')">
+      <span class="ab-item-icon">📨</span><span class="ab-item-label">Kafka / MQ</span>
+    </div>
+    <div class="ab-item" draggable="true" ondragstart="AB.paletteDragStart(event,'storage')">
+      <span class="ab-item-icon">🗃️</span><span class="ab-item-label">Cloud Storage</span>
+    </div>
+    <div class="ab-item" draggable="true" ondragstart="AB.paletteDragStart(event,'sap')">
+      <span class="ab-item-icon">🔷</span><span class="ab-item-label">SAP</span>
+    </div>
+    <div class="ab-item" draggable="true" ondragstart="AB.paletteDragStart(event,'servicenow')">
+      <span class="ab-item-icon">🎫</span><span class="ab-item-label">ServiceNow</span>
+    </div>
+    <div class="ab-item" draggable="true" ondragstart="AB.paletteDragStart(event,'heroku')">
+      <span class="ab-item-icon">🟣</span><span class="ab-item-label">Heroku</span>
+    </div>
+    <div class="ab-item" draggable="true" ondragstart="AB.paletteDragStart(event,'notification')">
+      <span class="ab-item-icon">🔔</span><span class="ab-item-label">Notifications</span>
+    </div>
+    <div class="ab-item" draggable="true" ondragstart="AB.paletteDragStart(event,'ldap')">
+      <span class="ab-item-icon">🔑</span><span class="ab-item-label">LDAP / AD</span>
+    </div>
+  </div>
+
+  <!-- Canvas area -->
+  <div class="ab-canvas-area">
+    <div class="ab-toolbar">
+      <button class="ab-tool-btn" onclick="AB.deleteSelected()">Delete</button>
+      <button class="ab-tool-btn" onclick="AB.clearAll()">Clear all</button>
+      <span class="ab-hint">Drag components onto the canvas · Drag from the green port to connect · Click a connection to see best practices</span>
+    </div>
+    <svg id="ab-canvas" class="ab-canvas">
+      <defs>
+        <pattern id="ab-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="0.5"/>
+        </pattern>
+        <marker id="ab-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#4a9eff"/>
+        </marker>
+        <marker id="ab-arrow-sel" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#f0b429"/>
+        </marker>
+      </defs>
+      <rect id="ab-grid-bg" width="100%" height="100%" fill="url(#ab-grid)"/>
+      <g id="ab-conns-layer"></g>
+      <g id="ab-nodes-layer"></g>
+      <line id="ab-temp-line" stroke="#4a9eff" stroke-width="2" stroke-dasharray="6 4"
+            x1="0" y1="0" x2="0" y2="0" display="none"/>
+    </svg>
+  </div>
+
+  <!-- Info panel -->
+  <div class="ab-info">
+    <div class="ab-info-title">Best Practices</div>
+    <div id="ab-info-body">
+      <p class="ab-info-empty">Select a connection to see integration best practices, or select a component to learn more about it.</p>
+      <p class="ab-info-tip">
+        → Drag a component from the palette<br>
+        → Hover a node to reveal its port<br>
+        → Drag from the green port to another node to connect
+      </p>
+    </div>
+  </div>
+
+</div>

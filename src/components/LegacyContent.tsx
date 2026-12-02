@@ -2,7 +2,7 @@
 import { useEffect } from 'react';
 
 declare global {
-  interface Window { initToolkitPage?: () => void; ApiExplorer?: { init: (d: Document) => void }; FC?: { init: () => void }; __tmfScripts?: Record<string, Promise<void>>; }
+  interface Window { initToolkitPage?: () => void; ApiExplorer?: { init: (d: Document) => void }; FC?: { init: () => void }; AB?: { init: () => void; deleteSelected: () => void; clearAll: () => void; paletteDragStart: (e: DragEvent, t: string) => void; canvasDrop: (e: DragEvent) => void }; __tmfScripts?: Record<string, Promise<void>>; }
 }
 
 function loadOnce(src: string): Promise<void> {
@@ -22,7 +22,7 @@ function loadOnce(src: string): Promise<void> {
  * The old pages drive themselves with inline onclick handlers that call global functions from toolkit.js, so that file is
  * loaded once and its init hook runs after each client-side navigation.
  */
-export default function LegacyContent({ html, slug, needsToolkit, needsExplorer, needsFileConverter }: { html: string; slug: string; needsToolkit?: boolean; needsExplorer?: boolean; needsFileConverter?: boolean }) {
+export default function LegacyContent({ html, slug, needsToolkit, needsExplorer, needsFileConverter, needsArchBuilder }: { html: string; slug: string; needsToolkit?: boolean; needsExplorer?: boolean; needsFileConverter?: boolean; needsArchBuilder?: boolean }) {
   useEffect(() => {
     let alive = true;
     (async () => {
@@ -36,9 +36,13 @@ export default function LegacyContent({ html, slug, needsToolkit, needsExplorer,
           await loadOnce('/file-converter.js');
           if (alive) window.FC?.init();
         }
+        if (needsArchBuilder) {
+          await loadOnce('/arch-builder.js');
+          if (alive) window.AB?.init();
+        }
       } catch (e) { console.error(e); }
     })();
     return () => { alive = false; };
-  }, [slug, needsToolkit, needsExplorer, needsFileConverter]);
+  }, [slug, needsToolkit, needsExplorer, needsFileConverter, needsArchBuilder]);
   return <div className={`lg pg-${slug}`} dangerouslySetInnerHTML={{ __html: html }} />;
 }

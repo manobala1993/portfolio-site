@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
 import { SITE } from '@/lib/site';
+import { NowYear, YearsWord } from '@/components/Experience';
 
 export const metadata: Metadata = { title: 'About', description: 'The story behind The Mule Force: a developer who bridges Salesforce and MuleSoft.', alternates: { canonical: '/about/' } };
 
@@ -38,7 +39,7 @@ export default function About() {
       </div>
 
       <section className="section tight">
-        <Reveal className="section-head"><span className="eyebrow">Journey</span><h2>Seven years across two platforms</h2></Reveal>
+        <Reveal className="section-head"><span className="eyebrow">Journey</span><h2><YearsWord /> years across two platforms</h2></Reveal>
         <div className="timeline">
           {JOURNEY.map((j, i) => (
             <Reveal key={j.y} delay={i * 40} className="glass tl-item">
@@ -46,6 +47,10 @@ export default function About() {
               <p>{j.p}</p><div className="tags">{j.tags.map((t) => <span className="chip" key={t}>{t}</span>)}</div>
             </Reveal>
           ))}
+          <Reveal className="glass tl-item">
+            <span className="tl-year"><NowYear /></span><h3>Still building</h3><span className="tl-role">Integration Architect &amp; Trailblazer</span>
+            <p>Every year brings new platform releases and new integration problems. This site is where the lessons from them get written down.</p>
+          </Reveal>
         </div>
       </section>
 

@@ -9,13 +9,12 @@ export default function Contact() {
       <header className="page-head">
         <span className="eyebrow">Contact</span>
         <h1>Let's build something good together</h1>
-        <p className="lead">Questions about a guide, a bug in a tool, or an idea for the next one? Reach out through any of these.</p>
+        <p className="lead">Questions about a guide, a bug in a tool, or an idea for the next one? Reach out here.</p>
       </header>
-      <div className="channels">
+      <div className="channels one">
         {SITE.contactEmail && (
           <a className="glass lift channel" href={`mailto:${SITE.contactEmail}`}><h3>✉️ Email</h3><p>{SITE.contactEmail}</p></a>
         )}
-        <a className="glass lift channel" href={SITE.github} target="_blank" rel="noopener"><h3>💻 GitHub</h3><p>Source for this site, plus issues and suggestions for the tools.</p></a>
         <a className="glass lift channel" href={SITE.trailblazer} target="_blank" rel="noopener"><h3>🏔️ Trailblazer</h3><p>Certifications, badges and community activity.</p></a>
       </div>
     </div>

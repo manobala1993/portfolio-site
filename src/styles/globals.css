@@ -429,3 +429,4 @@ html[data-theme='light'] .nav a[aria-current='page'] { background: rgba(20, 40, 
 .prose > h2:first-child { margin-top: 0; padding-top: 0; }
 .icon-btn, .search-trigger { flex: none; }
 @media (max-width: 760px) { .search-trigger { width: 36px; height: 36px; padding: 0; justify-content: center; border-radius: 50%; } .site-header .bar { gap: 10px; padding-left: 14px; } }
+.channels.one { grid-template-columns: minmax(0, 520px); }

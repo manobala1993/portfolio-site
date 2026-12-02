@@ -4,7 +4,6 @@ import FlowVisual from '@/components/FlowVisual';
 import Reveal from '@/components/Reveal';
 import ToolCard from '@/components/ToolCard';
 import { Arrow } from '@/components/Icons';
-import { SITE } from '@/lib/site';
 
 export default function Home() {
   const featured = GUIDES[0];
@@ -113,7 +112,7 @@ export default function Home() {
             <p>Questions, corrections or ideas for the next tool are all welcome.</p>
             <div className="row">
               <Link href="/contact/" className="btn primary">Get in touch</Link>
-              <a href={SITE.github} className="btn" target="_blank" rel="noopener">GitHub</a>
+              <Link href="/about/" className="btn">About me</Link>
             </div>
           </Reveal>
         </div>

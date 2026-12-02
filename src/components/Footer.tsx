@@ -27,7 +27,6 @@ export default function Footer() {
           <div>
             <h4>Elsewhere</h4>
             <ul>
-              <li><a href={SITE.github} target="_blank" rel="noopener">GitHub</a></li>
               <li><a href={SITE.trailblazer} target="_blank" rel="noopener">Trailblazer profile</a></li>
               <li><Link href="/privacy/">Privacy policy</Link></li>
             </ul>

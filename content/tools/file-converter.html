@@ -1,0 +1,142 @@
+<section class="lg-panel" id="file-converter">
+
+  <!-- Tabs -->
+  <div class="fc-tabs">
+    <button class="fc-tab active" onclick="FC.tab('dummy', this)">📁 Dummy File Generator</button>
+    <button class="fc-tab" onclick="FC.tab('image', this)">🖼️ Image Converter</button>
+    <button class="fc-tab" onclick="FC.tab('data', this)">📊 Data Converter</button>
+  </div>
+
+  <!-- ─── Tab 1: Dummy File Generator ─── -->
+  <div class="fc-panel active" id="fc-dummy">
+
+    <div class="fc-info-box">
+      Generate files of an exact (or approximate) size for QA testing — upload limits, size validation,
+      storage quotas. Everything runs in your browser. Nothing leaves your machine.
+    </div>
+
+    <div class="fc-section-label">Output Format</div>
+    <div class="fc-fmt-grid">
+      <button class="fc-fmt-btn active" onclick="FC.selectFmt('txt', this)">.TXT</button>
+      <button class="fc-fmt-btn" onclick="FC.selectFmt('csv', this)">.CSV</button>
+      <button class="fc-fmt-btn" onclick="FC.selectFmt('json', this)">.JSON</button>
+      <button class="fc-fmt-btn" onclick="FC.selectFmt('xml', this)">.XML</button>
+      <button class="fc-fmt-btn" onclick="FC.selectFmt('pdf', this)">.PDF</button>
+      <button class="fc-fmt-btn" onclick="FC.selectFmt('png', this)">.PNG</button>
+      <button class="fc-fmt-btn" onclick="FC.selectFmt('jpg', this)">.JPG</button>
+      <button class="fc-fmt-btn" onclick="FC.selectFmt('webp', this)">.WebP</button>
+      <button class="fc-fmt-btn" onclick="FC.selectFmt('bin', this)">.BIN</button>
+    </div>
+
+    <div class="fc-section-label">Target Size</div>
+    <div class="fc-presets">
+      <button class="fc-preset-btn" onclick="FC.setPreset(1024, this)">1 KB</button>
+      <button class="fc-preset-btn" onclick="FC.setPreset(10240, this)">10 KB</button>
+      <button class="fc-preset-btn" onclick="FC.setPreset(102400, this)">100 KB</button>
+      <button class="fc-preset-btn active" onclick="FC.setPreset(1048576, this)">1 MB</button>
+      <button class="fc-preset-btn" onclick="FC.setPreset(5242880, this)">5 MB</button>
+      <button class="fc-preset-btn" onclick="FC.setPreset(10485760, this)">10 MB</button>
+      <button class="fc-preset-btn" onclick="FC.setPreset(26214400, this)">25 MB</button>
+    </div>
+
+    <div class="fc-custom-row">
+      <label>Custom:</label>
+      <input class="fc-num-input" id="fc-custom-val" type="number" value="1" min="0.1" step="0.1" oninput="FC.updateCustom()" />
+      <select class="fc-select" id="fc-custom-unit" onchange="FC.updateCustom()">
+        <option value="1024">KB</option>
+        <option value="1048576" selected>MB</option>
+      </select>
+      <span class="fc-size-preview">→ <strong id="fc-size-display">1.00 MB</strong></span>
+    </div>
+
+    <button class="fc-generate-btn" id="fc-gen-btn" onclick="FC.generateDummy()">⬇ Generate &amp; Download</button>
+    <div class="fc-status" id="fc-dummy-status"></div>
+
+  </div>
+
+  <!-- ─── Tab 2: Image Converter ─── -->
+  <div class="fc-panel" id="fc-image">
+
+    <div class="fc-info-box">
+      Convert images between PNG, JPEG and WebP, with optional quality and resize controls.
+      Processing is entirely local — no uploads, no server.
+    </div>
+
+    <div class="fc-upload-row">
+      <label class="fc-upload-btn">
+        📂 Choose Image
+        <input id="fc-img-input" type="file" accept="image/*" style="display:none" />
+      </label>
+      <span class="fc-file-info" id="fc-img-info">No file selected</span>
+    </div>
+
+    <div class="fc-options-row">
+      <div class="fc-option-group">
+        <div class="fc-option-label">Output Format</div>
+        <select class="fc-select" id="fc-img-format">
+          <option value="png">PNG (lossless)</option>
+          <option value="jpeg" selected>JPEG (lossy)</option>
+          <option value="webp">WebP (modern)</option>
+        </select>
+      </div>
+
+      <div class="fc-option-group">
+        <div class="fc-option-label">Quality (JPEG / WebP)</div>
+        <div class="fc-quality-row">
+          <input class="fc-range" id="fc-img-quality" type="range" min="1" max="100" value="90"
+            oninput="FC.updateQuality(this.value)" />
+          <span class="fc-quality-val" id="fc-quality-label">90%</span>
+        </div>
+      </div>
+
+      <div class="fc-option-group">
+        <div class="fc-option-label">Max Width (px, optional)</div>
+        <input class="fc-num-input" id="fc-img-maxw" type="number" min="1" placeholder="e.g. 1920" style="width:90px" />
+      </div>
+
+      <div class="fc-option-group">
+        <div class="fc-option-label">Max Height (px, optional)</div>
+        <input class="fc-num-input" id="fc-img-maxh" type="number" min="1" placeholder="e.g. 1080" style="width:90px" />
+      </div>
+    </div>
+
+    <button class="fc-convert-btn" id="fc-img-btn" onclick="FC.convertImage()">🖼️ Convert &amp; Download</button>
+    <div class="fc-status" id="fc-img-status"></div>
+
+  </div>
+
+  <!-- ─── Tab 3: Data Converter ─── -->
+  <div class="fc-panel" id="fc-data">
+
+    <div class="fc-info-box">
+      Convert between CSV and JSON instantly. Paste your data, pick a direction and download or copy the result.
+      Handles quoted fields, commas in values and nested whitespace.
+    </div>
+
+    <div class="fc-dir-toggle">
+      <button class="fc-dir-btn active" onclick="FC.setDataDir('csv2json', this)">CSV → JSON</button>
+      <button class="fc-dir-btn" onclick="FC.setDataDir('json2csv', this)">JSON → CSV</button>
+    </div>
+
+    <div class="fc-data-cols">
+      <div>
+        <div class="fc-col-label" id="fc-data-in-label">CSV Input</div>
+        <textarea class="fc-textarea" id="fc-data-in"
+          placeholder="Paste CSV here…&#10;&#10;id,name,email&#10;1,Alice,alice@example.com"></textarea>
+      </div>
+      <div>
+        <div class="fc-col-label" id="fc-data-out-label">JSON Output</div>
+        <textarea class="fc-textarea" id="fc-data-out" readonly placeholder="Output appears here…"></textarea>
+      </div>
+    </div>
+
+    <div class="fc-action-row">
+      <button class="fc-action-btn" onclick="FC.convertData()">🔄 Convert</button>
+      <button class="fc-secondary-btn" id="fc-copy-btn" onclick="FC.copyOutput()">📋 Copy</button>
+      <button class="fc-secondary-btn" onclick="FC.downloadOutput()">⬇ Download</button>
+    </div>
+    <div class="fc-status" id="fc-data-status"></div>
+
+  </div>
+
+</section>

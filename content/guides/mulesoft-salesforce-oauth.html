@@ -39,7 +39,7 @@
                 <h3>Step 1: Generate Self-Signed Certificate</h3>
                 <p>First, generate a private key and certificate using OpenSSL:</p>
                 
-                <pre><code># Generate private key
+                <pre><code class="language-bash"># Generate private key
 openssl genrsa -out server.key 2048
 
 # Generate certificate signing request
@@ -105,7 +105,7 @@ openssl x509 -req -sha256 -days 365 -in server.csr \
                 <h3>Step 1: Add Salesforce Connector</h3>
                 <p>In your Mule project, add the Salesforce connector dependency:</p>
                 
-                <pre><code>&lt;dependency&gt;
+                <pre><code class="language-xml">&lt;dependency&gt;
     &lt;groupId&gt;com.mulesoft.connectors&lt;/groupId&gt;
     &lt;artifactId&gt;mule-salesforce-connector&lt;/artifactId&gt;
     &lt;version&gt;10.18.0&lt;/version&gt;
@@ -115,7 +115,7 @@ openssl x509 -req -sha256 -days 365 -in server.csr \
                 <h3>Step 2: Configure Global Salesforce Configuration</h3>
                 <p>Create a global configuration with JWT Bearer authentication:</p>
                 
-                <pre><code>&lt;salesforce:sfdc-config name="Salesforce_Config"&gt;
+                <pre><code class="language-xml">&lt;salesforce:sfdc-config name="Salesforce_Config"&gt;
     &lt;salesforce:jwt-bearer-connection 
         consumerKey="${sfdc.consumerKey}"
         keyStore="${sfdc.keystore.path}"
@@ -127,7 +127,7 @@ openssl x509 -req -sha256 -days 365 -in server.csr \
                 <h3>Step 3: Configure Properties File</h3>
                 <p>Add these properties to your <code>config.yaml</code> or properties file:</p>
                 
-                <pre><code>sfdc:
+                <pre><code class="language-yaml">sfdc:
   consumerKey: "YOUR_CONSUMER_KEY_FROM_CONNECTED_APP"
   keystore:
     path: "certificates/server.key"
@@ -143,7 +143,7 @@ openssl x509 -req -sha256 -days 365 -in server.csr \
                 <h3>Step 4: Test the Connection</h3>
                 <p>Create a simple flow to test authentication:</p>
                 
-                <pre><code>&lt;flow name="test-salesforce-auth"&gt;
+                <pre><code class="language-xml">&lt;flow name="test-salesforce-auth"&gt;
     &lt;http:listener config-ref="HTTP_Listener" path="/test"/&gt;
     
     &lt;salesforce:query config-ref="Salesforce_Config"&gt;
@@ -212,7 +212,7 @@ openssl x509 -req -sha256 -days 365 -in server.csr \
                 </ul>
 
                 <h3>2. Error Handling</h3>
-                <pre><code>&lt;error-handler&gt;
+                <pre><code class="language-xml">&lt;error-handler&gt;
     &lt;on-error-propagate type="SALESFORCE:CONNECTIVITY"&gt;
         &lt;logger level="ERROR" 
                 message="Salesforce authentication failed: #[error.description]"/&gt;

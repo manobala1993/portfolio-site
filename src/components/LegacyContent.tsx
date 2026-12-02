@@ -2,7 +2,7 @@
 import { useEffect } from 'react';
 
 declare global {
-  interface Window { initToolkitPage?: () => void; ApiExplorer?: { init: (d: Document) => void }; __tmfScripts?: Record<string, Promise<void>>; }
+  interface Window { initToolkitPage?: () => void; ApiExplorer?: { init: (d: Document) => void }; FC?: { init: () => void }; __tmfScripts?: Record<string, Promise<void>>; }
 }
 
 function loadOnce(src: string): Promise<void> {
@@ -22,7 +22,7 @@ function loadOnce(src: string): Promise<void> {
  * The old pages drive themselves with inline onclick handlers that call global functions from toolkit.js, so that file is
  * loaded once and its init hook runs after each client-side navigation.
  */
-export default function LegacyContent({ html, slug, needsToolkit, needsExplorer }: { html: string; slug: string; needsToolkit?: boolean; needsExplorer?: boolean }) {
+export default function LegacyContent({ html, slug, needsToolkit, needsExplorer, needsFileConverter }: { html: string; slug: string; needsToolkit?: boolean; needsExplorer?: boolean; needsFileConverter?: boolean }) {
   useEffect(() => {
     let alive = true;
     (async () => {
@@ -32,9 +32,13 @@ export default function LegacyContent({ html, slug, needsToolkit, needsExplorer 
           if (window.ApiExplorer) { if (alive) window.ApiExplorer.init(document); }
           else await loadOnce('/api-explorer.js'); // the script starts itself on first load
         }
+        if (needsFileConverter) {
+          await loadOnce('/file-converter.js');
+          if (alive) window.FC?.init();
+        }
       } catch (e) { console.error(e); }
     })();
     return () => { alive = false; };
-  }, [slug, needsToolkit, needsExplorer]);
+  }, [slug, needsToolkit, needsExplorer, needsFileConverter]);
   return <div className={`lg pg-${slug}`} dangerouslySetInnerHTML={{ __html: html }} />;
 }

@@ -9,6 +9,7 @@ import { FavButton, RecentTracker } from '@/components/PageTracker';
 import '@/styles/legacy/soql-builder.css';
 import '@/styles/legacy/apex-builder.css';
 import '@/styles/legacy/api-explorer.css';
+import '@/styles/legacy/file-converter.css';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return TOOLS.map((t) => ({ slug: t.slug })); }
@@ -41,7 +42,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       </header>
       <div className="shell">
         <div className="glass content-card">
-          <LegacyContent html={html} slug={slug} needsToolkit={slug !== 'api-explorer'} needsExplorer={slug === 'api-explorer'} />
+          <LegacyContent html={html} slug={slug} needsToolkit={slug !== 'api-explorer' && slug !== 'file-converter'} needsExplorer={slug === 'api-explorer'} needsFileConverter={slug === 'file-converter'} />
         </div>
         <aside className="aside">
           <div className="glass box">

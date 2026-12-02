@@ -41,6 +41,16 @@ export const TOOLS: Tool[] = [
     icon: "🗂️",
     category: "Testing",
     tags: ["QA", "Testing", "Files"]
+  },
+  {
+    slug: "arch-builder",
+    title: "Architecture Diagram Builder",
+    eyebrow: "Design & Planning Tool",
+    desc: "Drag and drop platform components — Salesforce, MuleSoft, SQL, Kafka and more — onto a canvas, connect them, and instantly see integration best practices and do's & don'ts for each connection.",
+    blurb: "Visual architecture diagrams with built-in integration best practices",
+    icon: "🏗️",
+    category: "Architecture",
+    tags: ["Architecture", "MuleSoft", "Salesforce", "Design"]
   }
 ];
 

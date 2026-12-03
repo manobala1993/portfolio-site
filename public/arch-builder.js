@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var NW = 140, NH = 76; // node dimensions
+  var NW = 64, NH = 64; // icon node bounding box (circle inside)
 
   /* ── Component catalogue ── */
   var COMPS = {
@@ -296,24 +296,27 @@
     var c = COMPS[type];
     var g = mkEl('g', { class: 'ab-node', 'data-id': id, 'data-type': type, transform: 'translate(' + x + ',' + y + ')' });
 
-    var bg = mkEl('rect', { class: 'ab-node-bg', width: NW, height: NH, rx: 10, ry: 10 });
-    bg.style.cssText = 'fill:rgba(8,16,36,0.9);stroke:' + c.color + ';stroke-width:2';
+    // transparent hit rect for consistent mouse events
+    var hitRect = mkEl('rect', { width: NW, height: NH + 20, fill: 'transparent' });
 
-    var icon = mkEl('text', { x: 18, y: NH / 2, 'dominant-baseline': 'middle', 'font-size': 24 });
+    // circle background
+    var bg = mkEl('circle', { class: 'ab-node-bg', cx: NW / 2, cy: NH / 2, r: NW / 2 - 1 });
+    bg.style.cssText = 'fill:rgba(10,20,42,0.95);stroke:' + c.color + ';stroke-width:2.5';
+
+    // emoji icon centered
+    var icon = mkEl('text', { x: NW / 2, y: NH / 2, 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'font-size': 26 });
     icon.textContent = c.icon;
 
-    var lbl = mkEl('text', { x: NW / 2 + 12, y: NH / 2 - 7, 'text-anchor': 'middle', 'dominant-baseline': 'middle',
-      fill: '#dbe8ff', 'font-size': 11.5, 'font-family': 'system-ui,sans-serif', 'font-weight': 700 });
+    // label below the circle
+    var lbl = mkEl('text', { x: NW / 2, y: NH + 14, 'text-anchor': 'middle', 'dominant-baseline': 'middle',
+      fill: '#dbe8ff', 'font-size': 10, 'font-family': 'system-ui,sans-serif', 'font-weight': 600 });
     lbl.textContent = c.label;
 
-    var cat = mkEl('text', { x: NW / 2 + 12, y: NH - 11, 'text-anchor': 'middle', 'dominant-baseline': 'middle',
-      fill: c.color, 'font-size': 9, 'font-family': 'system-ui,sans-serif', opacity: 0.85 });
-    cat.textContent = c.cat;
+    // connection port on right edge
+    var port = mkEl('circle', { class: 'ab-port', cx: NW, cy: NH / 2, r: 6, 'data-nid': id });
+    port.style.cssText = 'fill:#4ade80;stroke:#000;stroke-width:1.5;cursor:crosshair;opacity:0;transition:opacity .15s';
 
-    var port = mkEl('circle', { class: 'ab-port', cx: NW, cy: NH / 2, r: 7, 'data-nid': id });
-    port.style.cssText = 'fill:#4ade80;stroke:#000;stroke-width:2;cursor:crosshair;opacity:0;transition:opacity .15s';
-
-    g.appendChild(bg); g.appendChild(icon); g.appendChild(lbl); g.appendChild(cat); g.appendChild(port);
+    g.appendChild(hitRect); g.appendChild(bg); g.appendChild(icon); g.appendChild(lbl); g.appendChild(port);
     nodesLayer.appendChild(g);
 
     nodes[id] = { type: type, x: x, y: y, el: g };

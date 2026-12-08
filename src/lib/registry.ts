@@ -51,6 +51,16 @@ export const TOOLS: Tool[] = [
     icon: "🏗️",
     category: "Architecture",
     tags: ["Architecture", "MuleSoft", "Salesforce", "Design"]
+  },
+  {
+    slug: "mule-visualizer",
+    title: "Mule Flow Visualizer",
+    eyebrow: "MuleSoft Developer Tool",
+    desc: "Paste or upload a Mule 4 XML file and instantly see your flows rendered as visual processor chains — sources, transforms, routers, error handlers and all. No sign-in, nothing uploaded.",
+    blurb: "Render Mule 4 XML flows as visual processor diagrams in-browser",
+    icon: "⚡",
+    category: "MuleSoft",
+    tags: ["MuleSoft", "XML", "Visualizer", "Integration"]
   }
 ];
 

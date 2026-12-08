@@ -11,6 +11,7 @@ import '@/styles/legacy/apex-builder.css';
 import '@/styles/legacy/api-explorer.css';
 import '@/styles/legacy/file-converter.css';
 import '@/styles/legacy/arch-builder.css';
+import '@/styles/legacy/mule-visualizer.css';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return TOOLS.map((t) => ({ slug: t.slug })); }
@@ -43,7 +44,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       </header>
       <div className="shell">
         <div className="glass content-card">
-          <LegacyContent html={html} slug={slug} needsToolkit={slug !== 'api-explorer' && slug !== 'file-converter' && slug !== 'arch-builder'} needsExplorer={slug === 'api-explorer'} needsFileConverter={slug === 'file-converter'} needsArchBuilder={slug === 'arch-builder'} />
+          <LegacyContent html={html} slug={slug} needsToolkit={slug !== 'api-explorer' && slug !== 'file-converter' && slug !== 'arch-builder' && slug !== 'mule-visualizer'} needsExplorer={slug === 'api-explorer'} needsFileConverter={slug === 'file-converter'} needsArchBuilder={slug === 'arch-builder'} needsMuleVisualizer={slug === 'mule-visualizer'} />
         </div>
         <aside className="aside">
           <div className="glass box">

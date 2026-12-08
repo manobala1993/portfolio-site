@@ -2,7 +2,7 @@
 import { useEffect } from 'react';
 
 declare global {
-  interface Window { initToolkitPage?: () => void; ApiExplorer?: { init: (d: Document) => void }; FC?: { init: () => void }; AB?: { init: () => void; deleteSelected: () => void; clearAll: () => void; paletteDragStart: (e: DragEvent, t: string) => void; canvasDrop: (e: DragEvent) => void }; __tmfScripts?: Record<string, Promise<void>>; }
+  interface Window { initToolkitPage?: () => void; ApiExplorer?: { init: (d: Document) => void }; FC?: { init: () => void }; AB?: { init: () => void; deleteSelected: () => void; clearAll: () => void; paletteDragStart: (e: DragEvent, t: string) => void; canvasDrop: (e: DragEvent) => void }; MV?: { init: () => void; switchTab: (t: string, b: HTMLElement) => void; parseInput: () => void; handleFile: (i: HTMLInputElement) => void }; __tmfScripts?: Record<string, Promise<void>>; }
 }
 
 function loadOnce(src: string): Promise<void> {
@@ -22,7 +22,7 @@ function loadOnce(src: string): Promise<void> {
  * The old pages drive themselves with inline onclick handlers that call global functions from toolkit.js, so that file is
  * loaded once and its init hook runs after each client-side navigation.
  */
-export default function LegacyContent({ html, slug, needsToolkit, needsExplorer, needsFileConverter, needsArchBuilder }: { html: string; slug: string; needsToolkit?: boolean; needsExplorer?: boolean; needsFileConverter?: boolean; needsArchBuilder?: boolean }) {
+export default function LegacyContent({ html, slug, needsToolkit, needsExplorer, needsFileConverter, needsArchBuilder, needsMuleVisualizer }: { html: string; slug: string; needsToolkit?: boolean; needsExplorer?: boolean; needsFileConverter?: boolean; needsArchBuilder?: boolean; needsMuleVisualizer?: boolean }) {
   useEffect(() => {
     let alive = true;
     (async () => {
@@ -40,9 +40,13 @@ export default function LegacyContent({ html, slug, needsToolkit, needsExplorer,
           await loadOnce('/arch-builder.js');
           if (alive) window.AB?.init();
         }
+        if (needsMuleVisualizer) {
+          await loadOnce('/mule-visualizer.js');
+          if (alive) window.MV?.init();
+        }
       } catch (e) { console.error(e); }
     })();
     return () => { alive = false; };
-  }, [slug, needsToolkit, needsExplorer, needsFileConverter, needsArchBuilder]);
+  }, [slug, needsToolkit, needsExplorer, needsFileConverter, needsArchBuilder, needsMuleVisualizer]);
   return <div className={`lg pg-${slug}`} dangerouslySetInnerHTML={{ __html: html }} />;
 }

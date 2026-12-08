@@ -1,0 +1,28 @@
+<!-- Input -->
+<div class="mv-tabs">
+  <button class="mv-tab mv-tab-active" onclick="MV.switchTab('paste', this)">Paste XML</button>
+  <button class="mv-tab" onclick="MV.switchTab('upload', this)">Upload File</button>
+</div>
+
+<div id="mv-paste-panel">
+  <textarea id="mv-xml-input" class="mv-textarea"
+    placeholder="Paste your Mule 4 XML here (e.g. the contents of a .xml flow file from Anypoint Studio)…"></textarea>
+  <div class="mv-row">
+    <button class="mv-btn" onclick="MV.parseInput()">Visualize flows</button>
+    <span class="mv-hint">Ctrl + Enter to run</span>
+  </div>
+</div>
+
+<div id="mv-upload-panel" style="display:none">
+  <div class="mv-upload-zone" id="mv-upload-zone">
+    <label>
+      <input type="file" accept=".xml" onchange="MV.handleFile(this)">
+      <div class="mv-upload-icon">📂</div>
+      <div class="mv-upload-primary">Drop a .xml file here or click to browse</div>
+      <div class="mv-upload-secondary" id="mv-upload-label-text">Accepts Mule 4 application XML files</div>
+    </label>
+  </div>
+</div>
+
+<!-- Output -->
+<div id="mv-output"></div>
